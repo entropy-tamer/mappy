@@ -88,17 +88,7 @@ impl HybridStorage {
                 continue;
             }
 
-            let entry: AOFEntry = serde_json::from_str(&line)
-                .map_err(|e| MapletError::Internal(format!("Failed to parse AOF entry: {e}")))?;
-
-            match entry {
-                AOFEntry::Set { key, value } => {
-                    self.cache.insert(key, value);
-                }
-                AOFEntry::Delete { key } => {
-                    self.cache.remove(&key);
-                }
-            }
+            super::aof::apply_aof_line(&self.cache, &line);
         }
 
         Ok(())
@@ -134,10 +124,11 @@ impl HybridStorage {
             })?;
 
         for entry in buffer.iter() {
-            let line = serde_json::to_string(entry).map_err(|e| {
+            let mut line = serde_json::to_string(entry).map_err(|e| {
                 MapletError::Internal(format!("Failed to serialize AOF entry: {e}"))
             })?;
-            writeln!(file, "{line}")
+            line.push('\n');
+            file.write_all(line.as_bytes())
                 .map_err(|e| MapletError::Internal(format!("Failed to write to AOF file: {e}")))?;
         }
 
@@ -230,10 +221,11 @@ impl HybridStorage {
             })?;
 
         for entry in buffer.iter() {
-            let line = serde_json::to_string(entry).map_err(|e| {
+            let mut line = serde_json::to_string(entry).map_err(|e| {
                 MapletError::Internal(format!("Failed to serialize AOF entry: {e}"))
             })?;
-            writeln!(file, "{line}")
+            line.push('\n');
+            file.write_all(line.as_bytes())
                 .map_err(|e| MapletError::Internal(format!("Failed to write to AOF file: {e}")))?;
         }
 

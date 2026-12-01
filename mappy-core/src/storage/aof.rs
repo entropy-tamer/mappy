@@ -38,6 +38,37 @@ enum AOFEntry {
     Delete { key: String },
 }
 
+/// Replay every intact entry on one AOF line.
+///
+/// A concurrent appender can leave two complete JSON objects on one line when
+/// it writes before the first writer's newline lands. The stream deserializer
+/// replays both. A genuinely broken line is skipped with a warning: one bad
+/// record must not make the whole log unavailable.
+pub(crate) fn apply_aof_line(cache: &DashMap<String, Vec<u8>>, line: &str) {
+    let mut entries = serde_json::Deserializer::from_str(line).into_iter::<AOFEntry>();
+    let mut applied = 0usize;
+    loop {
+        match entries.next() {
+            Some(Ok(AOFEntry::Set { key, value })) => {
+                cache.insert(key, value);
+                applied += 1;
+            }
+            Some(Ok(AOFEntry::Delete { key })) => {
+                cache.remove(&key);
+                applied += 1;
+            }
+            Some(Err(e)) => {
+                tracing::warn!(error = %e, "skipping malformed AOF entry");
+                break;
+            }
+            None => break,
+        }
+    }
+    if applied == 0 {
+        tracing::warn!("skipping unparseable AOF line");
+    }
+}
+
 impl AOFStorage {
     /// Create a new AOF storage
     ///
@@ -86,17 +117,7 @@ impl AOFStorage {
                 continue;
             }
 
-            let entry: AOFEntry = serde_json::from_str(&line)
-                .map_err(|e| MapletError::Internal(format!("Failed to parse AOF entry: {e}")))?;
-
-            match entry {
-                AOFEntry::Set { key, value } => {
-                    self.cache.insert(key, value);
-                }
-                AOFEntry::Delete { key } => {
-                    self.cache.remove(&key);
-                }
-            }
+            apply_aof_line(&self.cache, &line);
         }
 
         Ok(())
@@ -104,8 +125,9 @@ impl AOFStorage {
 
     /// Append entry to AOF file
     fn append_to_aof(&self, entry: &AOFEntry) -> MapletResult<()> {
-        let line = serde_json::to_string(&entry)
+        let mut line = serde_json::to_string(&entry)
             .map_err(|e| MapletError::Internal(format!("Failed to serialize AOF entry: {e}")))?;
+        line.push('\n');
 
         let mut file = OpenOptions::new()
             .create(true)
@@ -115,7 +137,10 @@ impl AOFStorage {
                 MapletError::Internal(format!("Failed to open AOF file for append: {e}"))
             })?;
 
-        writeln!(file, "{line}")
+        // One buffer, one logical append: `writeln!` can issue the JSON and the
+        // newline as separate writes, which lets another process's entry land
+        // between them and leave two objects on one line.
+        file.write_all(line.as_bytes())
             .map_err(|e| MapletError::Internal(format!("Failed to write to AOF file: {e}")))?;
 
         Ok(())
@@ -268,9 +293,17 @@ fn scan_live_offsets(path: &Path) -> MapletResult<LiveOffsets> {
             continue;
         }
 
-        let entry: CompactionEntry = serde_json::from_str(&line).map_err(|e| {
-            MapletError::Internal(format!("Failed to parse AOF entry at byte {offset}: {e}"))
-        })?;
+        let Ok(entry) = serde_json::from_str::<CompactionEntry>(&line) else {
+            // One damaged record must not make the whole log uncompactable.
+            // Dropping it is conservative: a skipped delete only leaves an
+            // extra (harmless) cached value behind.
+            tracing::warn!(
+                byte_offset = offset,
+                "skipping malformed AOF line during compaction"
+            );
+            offset += read as u64;
+            continue;
+        };
         records_read += 1;
         match entry {
             CompactionEntry::Set { key, value: _ } => {
@@ -294,7 +327,7 @@ fn scan_live_offsets(path: &Path) -> MapletResult<LiveOffsets> {
 /// Report what a compaction would keep without changing the file.
 ///
 /// # Errors
-/// Returns an error when the file cannot be read or a non-empty line is not a valid AOF entry.
+/// Returns an error when the file cannot be read. Malformed lines are skipped.
 pub fn analyze_aof(path: &Path) -> MapletResult<AofCompactionReport> {
     let input_bytes = std::fs::metadata(path)
         .map_err(|e| MapletError::Internal(format!("Failed to stat AOF: {e}")))?
@@ -414,8 +447,8 @@ fn sync_parent_dir(path: &Path) -> MapletResult<()> {
 /// This is offline-only. Stop every writer before calling it.
 ///
 /// # Errors
-/// Returns an error if the AOF is malformed, changes while being copied, or
-/// the backup/rename cannot be completed.
+/// Returns an error if the AOF changes while being copied or the
+/// backup/rename cannot be completed. Malformed lines are skipped.
 pub fn compact_aof(
     path: impl AsRef<Path>,
     options: CompactOptions,
@@ -707,6 +740,79 @@ mod tests {
     }
 
     #[tokio::test]
+    async fn test_aof_load_replays_concatenated_entries() {
+        let temp_dir = TempDir::new().unwrap();
+        let mut body = String::new();
+        for key in ["survivor", "first", "second"] {
+            body.push_str(
+                &serde_json::to_string(&AOFEntry::Set {
+                    key: key.to_string(),
+                    value: b"v".to_vec(),
+                })
+                .unwrap(),
+            );
+            body.push('\n');
+        }
+        // Two appenders landed before the first newline: two complete records,
+        // one line. Both deletes must still take effect, and loading continues.
+        for key in ["first", "second"] {
+            body.push_str(
+                &serde_json::to_string(&AOFEntry::Delete {
+                    key: key.to_string(),
+                })
+                .unwrap(),
+            );
+        }
+        body.push('\n');
+        body.push_str(
+            &serde_json::to_string(&AOFEntry::Set {
+                key: "last".to_string(),
+                value: b"v".to_vec(),
+            })
+            .unwrap(),
+        );
+        body.push('\n');
+        std::fs::write(temp_dir.path().join("mappy.aof"), body).unwrap();
+
+        let storage = AOFStorage::new(StorageConfig {
+            data_dir: temp_dir.path().to_string_lossy().to_string(),
+            sync_interval: 1,
+            ..Default::default()
+        })
+        .unwrap();
+        assert_eq!(storage.get("survivor").await.unwrap(), Some(b"v".to_vec()));
+        assert_eq!(storage.get("last").await.unwrap(), Some(b"v".to_vec()));
+        assert_eq!(storage.get("first").await.unwrap(), None);
+        assert_eq!(storage.get("second").await.unwrap(), None);
+    }
+
+    #[tokio::test]
+    async fn test_aof_load_skips_garbage_line() {
+        let temp_dir = TempDir::new().unwrap();
+        let set = |key: &str| {
+            format!(
+                "{}\n",
+                serde_json::to_string(&AOFEntry::Set {
+                    key: key.to_string(),
+                    value: b"v".to_vec(),
+                })
+                .unwrap()
+            )
+        };
+        let body = format!("{}{}not json\n{}", set("before"), "{}\n", set("after"));
+        std::fs::write(temp_dir.path().join("mappy.aof"), body).unwrap();
+
+        let storage = AOFStorage::new(StorageConfig {
+            data_dir: temp_dir.path().to_string_lossy().to_string(),
+            sync_interval: 1,
+            ..Default::default()
+        })
+        .unwrap();
+        assert_eq!(storage.get("before").await.unwrap(), Some(b"v".to_vec()));
+        assert_eq!(storage.get("after").await.unwrap(), Some(b"v".to_vec()));
+    }
+
+    #[tokio::test]
     async fn test_compact_aof_keeps_last_set_and_honors_delete() {
         let temp_dir = TempDir::new().unwrap();
         let aof_path = temp_dir.path().join("mappy.aof");
@@ -752,21 +858,31 @@ mod tests {
         assert_eq!(storage.get("dead").await.unwrap(), None);
     }
 
-    #[test]
-    fn test_compact_aof_rejects_malformed_line_without_touching_original() {
+    #[tokio::test]
+    async fn test_compact_aof_skips_malformed_line() {
         let temp_dir = TempDir::new().unwrap();
         let aof_path = temp_dir.path().join("mappy.aof");
-        let body = "not json\n";
-        std::fs::write(&aof_path, body).unwrap();
-
-        let error = compact_aof(&aof_path, CompactOptions::default()).unwrap_err();
-        assert!(
-            error
-                .to_string()
-                .contains("Failed to parse AOF entry at byte 0")
+        let body = format!(
+            "not json\n{}\n",
+            serde_json::to_string(&AOFEntry::Set {
+                key: "kept".to_string(),
+                value: b"v".to_vec(),
+            })
+            .unwrap()
         );
-        assert_eq!(std::fs::read_to_string(&aof_path).unwrap(), body);
-        assert!(!aof_path.with_extension("aof.pre-compact").exists());
+        std::fs::write(&aof_path, &body).unwrap();
+
+        let report = compact_aof(&aof_path, CompactOptions::default()).unwrap();
+        assert_eq!(report.records_read, 1);
+        assert_eq!(report.records_written, 1);
+        assert!(aof_path.with_extension("aof.pre-compact").exists());
+        let storage = AOFStorage::new(StorageConfig {
+            data_dir: temp_dir.path().to_string_lossy().to_string(),
+            sync_interval: 1,
+            ..Default::default()
+        })
+        .unwrap();
+        assert_eq!(storage.get("kept").await.unwrap(), Some(b"v".to_vec()));
     }
 
     #[tokio::test]
