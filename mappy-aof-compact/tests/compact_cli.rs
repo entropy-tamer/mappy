@@ -1,6 +1,6 @@
 use std::fs;
 
-use mappy_aof_compact::{RunOptions, run};
+use mappy_aof_compact::{RunMode, RunOptions, run};
 use mappy_core::{Storage, StorageConfig};
 use tempfile::TempDir;
 
@@ -19,7 +19,7 @@ async fn e2e_compacted_aof_reloads_with_last_values() {
 
     let mut options = RunOptions::new(&aof_path);
     options.confirm_offline = true;
-    let report = run(options).unwrap();
+    let report = run(&options).unwrap();
     assert_eq!(report.records_read, 4);
     assert_eq!(report.records_written, 1);
     let compacted = fs::read_to_string(&aof_path).unwrap();
@@ -54,8 +54,8 @@ fn analysis_reports_kept_bytes_without_changing_the_file() {
     fs::write(&aof_path, body).unwrap();
 
     let mut options = RunOptions::new(&aof_path);
-    options.dry_run = true;
-    let report = run(options).unwrap();
+    options.mode = RunMode::Analyze;
+    let report = run(&options).unwrap();
     assert_eq!(report.records_read, 2);
     assert_eq!(report.records_written, 1);
     assert_eq!(report.keys_retained, 1);
@@ -70,7 +70,7 @@ fn compaction_refuses_without_explicit_offline_confirmation() {
     let body = "{\"Set\":{\"key\":\"live\",\"value\":[1]}}\n";
     fs::write(&aof_path, body).unwrap();
 
-    let error = run(RunOptions::new(&aof_path)).unwrap_err();
+    let error = run(&RunOptions::new(&aof_path)).unwrap_err();
     assert!(
         error
             .to_string()

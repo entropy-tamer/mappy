@@ -1,21 +1,20 @@
 use std::env;
 
 use anyhow::{Result, bail};
-use mappy_aof_compact::{RunOptions, run};
+use mappy_aof_compact::{BackupMode, RunMode, RunOptions, run};
 
 fn main() -> Result<()> {
     let mut path = None;
-    let mut skip_backup = false;
-    let mut overwrite_backup = false;
+    let mut backup = BackupMode::Link;
     let mut confirm_offline = false;
-    let mut dry_run = false;
+    let mut mode = RunMode::Compact;
     let args = env::args().skip(1);
     for arg in args {
         match arg.as_str() {
-            "--skip-backup" => skip_backup = true,
-            "--overwrite-backup" => overwrite_backup = true,
+            "--skip-backup" => backup = BackupMode::Skip,
+            "--overwrite-backup" => backup = BackupMode::Overwrite,
             "--offline" => confirm_offline = true,
-            "--dry-run" => dry_run = true,
+            "--dry-run" => mode = RunMode::Analyze,
             "--help" | "-h" => {
                 println!(
                     "usage: mappy-aof-compact <AOF> [--offline | --dry-run] [--skip-backup] [--overwrite-backup]"
@@ -37,11 +36,10 @@ fn main() -> Result<()> {
         )
     })?;
     let mut options = RunOptions::new(path);
-    options.skip_backup = skip_backup;
-    options.overwrite_backup = overwrite_backup;
+    options.backup = backup;
     options.confirm_offline = confirm_offline;
-    options.dry_run = dry_run;
-    let report = run(options)?;
+    options.mode = mode;
+    let report = run(&options)?;
     println!(
         "input_bytes={} output_bytes={} records_read={} records_written={} keys_retained={} tombstones_dropped={}",
         report.input_bytes,
