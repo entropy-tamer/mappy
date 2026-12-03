@@ -392,10 +392,13 @@ impl Storage for HybridStorage {
             self.flush_buffer_internal(&mut buffer)?;
         }
 
-        // Force sync AOF file to disk
-        std::fs::File::open(&self.aof_path)
-            .and_then(|f| f.sync_all())
-            .map_err(|e| MapletError::Internal(format!("Failed to sync AOF file: {e}")))?;
+        // Force sync AOF file to disk. A fresh data dir may have no AOF yet
+        // before the first write; nothing to sync in that case.
+        if self.aof_path.exists() {
+            std::fs::File::open(&self.aof_path)
+                .and_then(|f| f.sync_all())
+                .map_err(|e| MapletError::Internal(format!("Failed to sync AOF file: {e}")))?;
+        }
 
         let latency = u64::try_from(start.elapsed().as_micros()).unwrap_or(u64::MAX);
 
@@ -764,5 +767,20 @@ mod tests {
         storage.delete("key2").await.unwrap();
 
         assert_eq!(storage.keys().await.unwrap().len(), 0);
+    }
+
+    #[tokio::test]
+    async fn test_hybrid_flush_on_fresh_dir_without_writes() {
+        let temp_dir = TempDir::new().unwrap();
+        let config = StorageConfig {
+            data_dir: temp_dir.path().to_string_lossy().to_string(),
+            sync_interval: 1,
+            write_buffer_size: 10,
+            ..Default::default()
+        };
+        let storage = HybridStorage::new(config).unwrap();
+
+        // No writes: AOF file may not exist yet. Flush should be a no-op.
+        storage.flush().await.unwrap();
     }
 }

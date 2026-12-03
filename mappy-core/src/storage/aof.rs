@@ -668,10 +668,13 @@ impl Storage for AOFStorage {
     async fn flush(&self) -> MapletResult<()> {
         let start = Instant::now();
 
-        // Force sync AOF file to disk
-        std::fs::File::open(&self.aof_path)
-            .and_then(|f| f.sync_all())
-            .map_err(|e| MapletError::Internal(format!("Failed to sync AOF file: {e}")))?;
+        // Force sync AOF file to disk. A fresh data dir may have no AOF yet
+        // before the first write; nothing to sync in that case.
+        if self.aof_path.exists() {
+            std::fs::File::open(&self.aof_path)
+                .and_then(|f| f.sync_all())
+                .map_err(|e| MapletError::Internal(format!("Failed to sync AOF file: {e}")))?;
+        }
 
         #[allow(clippy::cast_possible_truncation)] // Microseconds won't exceed u64
         let latency = start.elapsed().as_micros() as u64;
@@ -1160,5 +1163,19 @@ mod tests {
             }
             AOFEntry::Set { .. } => panic!("Expected Delete entry"),
         }
+    }
+
+    #[tokio::test]
+    async fn test_aof_flush_on_fresh_dir_without_writes() {
+        let temp_dir = TempDir::new().unwrap();
+        let config = StorageConfig {
+            data_dir: temp_dir.path().to_string_lossy().to_string(),
+            sync_interval: 1,
+            ..Default::default()
+        };
+        let storage = AOFStorage::new(config).unwrap();
+
+        // No writes: AOF file may not exist yet. Flush should be a no-op.
+        storage.flush().await.unwrap();
     }
 }
