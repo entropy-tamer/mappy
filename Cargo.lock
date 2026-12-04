@@ -7,7 +7,6 @@ name = "ahash"
 version = "0.8.10"
 source = "git+https://git.sly.so/kade/ahash#f8f0438ef77bc3934f021c8c9b7943d98751df7b"
 dependencies = [
- "getrandom",
  "once_cell",
  "version_check",
  "zerocopy",
@@ -1190,7 +1189,7 @@ dependencies = [
 [[package]]
 name = "mappy-core"
 version = "0.3.2"
-source = "git+https://git.sly.so/kade/mappy#ea9059c645899330757108e6a204045c3c14f009"
+source = "git+https://git.sly.so/kade/mappy#90387526a7be76bccaff5d92d813c434323c549f"
 dependencies = [
  "ahash",
  "async-channel",
@@ -1204,7 +1203,6 @@ dependencies = [
  "serde_json",
  "sled",
  "smol",
- "tempfile",
  "thiserror",
  "tracing",
  "twox-hash",
