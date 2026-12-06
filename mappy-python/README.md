@@ -5,7 +5,7 @@
 [![Build Status](https://img.shields.io/badge/build-passing-brightgreen.svg)](https://github.com/entropy-tamer/mappy)
 [![PyPI Version](https://img.shields.io/badge/pypi-0.1.0-blue.svg)](https://pypi.org/project/reynard-mappy/)
 
-High-performance Python bindings for **Mappy** - space-efficient maplet data structures for approximate key-value mappings. Built with PyO3 and Rust for maximum performance.
+High-performance Python bindings for Mappy - space-efficient maplet data structures for approximate key-value mappings. Built with PyO3 and Rust for maximum performance.
 
 ## 🚀 Quick Start
 
@@ -44,23 +44,23 @@ print(f"Error rate: {maplet.error_rate():.4f}")
 
 ## 📖 Overview
 
-**Mappy** is a revolutionary data structure that provides space-efficient approximate key-value mappings with one-sided error guarantees. Unlike traditional filters (Bloom, Cuckoo, Quotient) that only support set membership queries, maplets allow you to associate values with keys and retrieve them during queries.
+Mappy is a revolutionary data structure that provides space-efficient approximate key-value mappings with one-sided error guarantees. Unlike traditional filters (Bloom, Cuckoo, Quotient) that only support set membership queries, maplets allow you to associate values with keys and retrieve them during queries.
 
 ### Key Features
 
-- **🎯 Space Efficiency**: `O(log 1/ε + v)` bits per item where ε is false-positive rate and v is value size
-- **🔗 Value Support**: Native key-value associations with configurable merge operators
-- **⚡ High Performance**: 10-60M operations/second with Rust-powered backend
-- **🛡️ One-Sided Errors**: Guarantees `M[k] ≺ m[k]` for application-specific ordering relations
-- **🗑️ Deletion Support**: Full support for removing key-value pairs
-- **🔄 Merging**: Combine maplets using associative/commutative operators
-- **📈 Resizing**: Dynamic growth with efficient rehashing
-- **🧵 Concurrency**: Thread-safe operations with lock-free reads
-- **🔍 Advanced Features**: Quotient filter with slot finding and run detection
+- 🎯 Space Efficiency: `O(log 1/ε + v)` bits per item where ε is false-positive rate and v is value size
+- 🔗 Value Support: Native key-value associations with configurable merge operators
+- ⚡ High Performance: 10-60M operations/second with Rust-powered backend
+- 🛡️ One-Sided Errors: Guarantees `M[k] ≺ m[k]` for application-specific ordering relations
+- 🗑️ Deletion Support: Full support for removing key-value pairs
+- 🔄 Merging: Combine maplets using associative/commutative operators
+- 📈 Resizing: Dynamic growth with efficient rehashing
+- 🧵 Concurrency: Thread-safe operations with lock-free reads
+- 🔍 Advanced Features: Quotient filter with slot finding and run detection
 
 ### Mathematical Guarantee
 
-Maplets provide the **strong maplet property**:
+Maplets provide the strong maplet property:
 
 ```math
 m[k] = M[k] ⊕ (⊕ᵢ₌₁ˡ M[kᵢ])
@@ -72,8 +72,8 @@ Where `Pr[ℓ ≥ L] ≤ ε^L`, meaning even when wrong, the result is close to 
 
 The Python bindings provide two main interfaces:
 
-- **`PyMaplet`**: Simple maplet for counting and basic operations
-- **`PyEngine`**: Full-featured engine with persistence, TTL, and advanced features
+- `PyMaplet`: Simple maplet for counting and basic operations
+- `PyEngine`: Full-featured engine with persistence, TTL, and advanced features
 
 ```mermaid
 graph TB
@@ -116,7 +116,7 @@ Simple maplet for counting and basic key-value operations.
 PyMaplet(capacity: int, false_positive_rate: float)
 ```
 
-**Parameters:**
+Parameters:
 
 - `capacity`: Initial capacity of the maplet
 - `false_positive_rate`: Target false positive rate (0.0 to 1.0)
@@ -279,7 +279,7 @@ PyEngineConfig(
 
 ### Embedding an answer cache
 
-[`examples/answer_cache.py`](examples/answer_cache.py) is a small, reusable wrapper for the pattern used in front of a request/response daemon. It stores a reply under a hash of the query and wraps the reply bytes with the query hash, so a key collision or a mismatched cache row becomes a miss rather than a wrong answer. A two-second TTL floor keeps a zero or one-second policy from turning the cache into a write amplifier.
+[`examples/answer_cache.py`](examples/answer_cache.py) is a small, reusable wrapper for the pattern used in front of a request/response daemon. It stores a reply under a hash of the query and wraps the reply bytes with the query hash, so a key collision or a mismatched cache row becomes a miss, not a wrong answer. A two-second TTL floor keeps a zero or one-second policy from turning the cache into a write amplifier.
 
 ```python
 from answer_cache import AnswerCache
@@ -365,11 +365,11 @@ config = mappy_python.PyEngineConfig(
 # Full persistence with ACID guarantees
 ```
 
-**Important Note on Disk Persistence:**
+Important Note on Disk Persistence:
 
-The Engine uses a **maplet-first design** where `get()` first checks the maplet for approximate membership. If a key doesn't exist in the maplet, `get()` returns `None` immediately, even if the value exists in persistent storage.
+The Engine uses a maplet-first design where `get()` first checks the maplet for approximate membership. If a key doesn't exist in the maplet, `get()` returns `None` immediately, even if the value exists in persistent storage.
 
-**Behavior:**
+Behavior:
 
 - Data written to disk storage is persisted and can survive engine restarts
 - Keys can be listed via `engine.keys()` from any engine instance
@@ -377,7 +377,7 @@ The Engine uses a **maplet-first design** where `get()` first checks the maplet 
 - When a new Engine instance is created, it starts with an empty maplet
 - Therefore, keys persisted to disk won't be accessible via `get()` until they're re-inserted
 
-**Example:**
+Example:
 
 ```python
 # First engine instance
@@ -400,7 +400,7 @@ engine2.set("key1", b"value1")
 value = engine2.get("key1")  # Now returns b"value1"
 ```
 
-**Future Enhancement:** The Engine could be enhanced to reconstruct the maplet from storage when loading from disk, or provide a method to load existing keys into the maplet.
+Future Enhancement: The Engine could be enhanced to reconstruct the maplet from storage when loading from disk, or provide a method to load existing keys into the maplet.
 
 #### AOF Mode
 
@@ -593,11 +593,11 @@ if not allowed:
 
 ### Performance Tips
 
-1. **Choose appropriate capacity**: Start with expected size + 20% buffer
-2. **Tune false positive rate**: Lower rates use more memory but fewer false positives
-3. **Use hybrid persistence**: Best balance of performance and durability
-4. **Monitor load factor**: Keep below 0.8 for optimal performance
-5. **Batch operations**: Use `expire_many()` for multiple TTL operations
+1. Choose appropriate capacity: Start with expected size + 20% buffer
+2. Tune false positive rate: Lower rates use more memory but fewer false positives
+3. Use hybrid persistence: Best balance of performance and durability
+4. Monitor load factor: Keep below 0.8 for optimal performance
+5. Batch operations: Use `expire_many()` for multiple TTL operations
 
 ## 🧪 Testing
 
@@ -615,14 +615,14 @@ pytest test_mappy_python.py -v
 
 The Python bindings include comprehensive tests:
 
-- **Basic Operations**: Insert, query, delete with various data types
-- **False Positive Rate**: Validation of probabilistic accuracy
-- **Multiset Operations**: Counter and aggregation operations
-- **Run Detection**: Advanced slot finding with run handling
-- **Capacity Management**: Load factor and resizing behavior
-- **Concurrency**: Thread-safe operations and race condition testing
-- **Edge Cases**: Boundary conditions and error scenarios
-- **Performance**: Benchmarking and memory analysis
+- Basic Operations: Insert, query, delete with various data types
+- False Positive Rate: Validation of probabilistic accuracy
+- Multiset Operations: Counter and aggregation operations
+- Run Detection: Advanced slot finding with run handling
+- Capacity Management: Load factor and resizing behavior
+- Concurrency: Thread-safe operations and race condition testing
+- Edge Cases: Boundary conditions and error scenarios
+- Performance: Benchmarking and memory analysis
 
 ## 🔧 Development
 
@@ -720,13 +720,13 @@ print(f"Key stored at slot: {slot}")
 
 ## 📚 Documentation
 
-- **[Main Documentation](../README.md)** - Complete Mappy documentation
-- **[Technical Guide](../docs/TECHNICAL_README.md)** - Detailed technical documentation
-- **[API Reference](../docs/API.md)** - Complete API reference
-- **[Quotient Filter](../docs/QUOTIENT_FILTER.md)** - Advanced quotient filter features
-- **[Testing Guide](../docs/TESTING.md)** - Comprehensive testing guide
-- **[Documentation Index](../docs/DOCUMENTATION_INDEX.md)** - Index of all documentation
-- **[Research Paper](../../.cursor/research/maplets/)** - Original research papers
+- [Main Documentation](../README.md) - Complete Mappy documentation
+- [Technical Guide](../docs/TECHNICAL_README.md) - Detailed technical documentation
+- [API Reference](../docs/API.md) - Complete API reference
+- [Quotient Filter](../docs/QUOTIENT_FILTER.md) - Advanced quotient filter features
+- [Testing Guide](../docs/TESTING.md) - Comprehensive testing guide
+- [Documentation Index](../docs/DOCUMENTATION_INDEX.md) - Index of all documentation
+- [Research Paper](../../.cursor/research/maplets/) - Original research papers
 
 ## 🤝 Contributing
 
@@ -763,10 +763,10 @@ Based on the groundbreaking research paper:
 
 ## 🔗 Links
 
-- **GitHub Repository**: [https://github.com/entropy-tamer/mappy](https://github.com/entropy-tamer/mappy)
-- **PyPI Package**: [https://pypi.org/project/reynard-mappy/](https://pypi.org/project/reynard-mappy/)
-- **Documentation**: [https://docs.reynard.dev/mappy](https://docs.reynard.dev/mappy)
-- **Research Paper**: [https://arxiv.org/abs/2510.05518](https://arxiv.org/abs/2510.05518)
+- GitHub Repository: [https://github.com/entropy-tamer/mappy](https://github.com/entropy-tamer/mappy)
+- PyPI Package: [https://pypi.org/project/reynard-mappy/](https://pypi.org/project/reynard-mappy/)
+- Documentation: [https://docs.reynard.dev/mappy](https://docs.reynard.dev/mappy)
+- Research Paper: [https://arxiv.org/abs/2510.05518](https://arxiv.org/abs/2510.05518)
 
 ---
 

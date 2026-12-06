@@ -10,19 +10,19 @@ Mappy is a high-performance, space-efficient key-value store built on maplet tec
 
 A maplet is a space-efficient data structure that provides approximate key-value mappings. It uses quotient filters and perfect hashing to achieve:
 
-- **Space efficiency**: Uses significantly less memory than traditional hash tables
-- **Configurable accuracy**: Adjustable false positive rates
-- **Fast operations**: O(1) average case for insert, query, and delete operations
-- **Merge operations**: Built-in support for value merging (counters, sets, etc.)
+- Space efficiency: Uses significantly less memory than traditional hash tables
+- Configurable accuracy: Adjustable false positive rates
+- Fast operations: O(1) average case for insert, query, and delete operations
+- Merge operations: Built-in support for value merging (counters, sets, etc.)
 
 ### Storage Backends
 
 Mappy supports multiple storage backends:
 
-- **Memory**: In-memory only, fastest but not persistent
-- **Disk**: Full persistence using Sled database
-- **AOF**: Append-only file logging for durability
-- **Hybrid**: Combines memory cache with AOF logging
+- Memory: In-memory only, fastest but not persistent
+- Disk: Full persistence using Sled database
+- AOF: Append-only file logging for durability
+- Hybrid: Combines memory cache with AOF logging
 
 ## API Reference
 
@@ -194,9 +194,9 @@ pub struct TTLConfig {
 
 #### Memory
 
-- **Use case**: Temporary data, testing, high-performance scenarios
-- **Pros**: Fastest operations, no disk I/O
-- **Cons**: Data lost on restart, limited by RAM
+- Use case: Temporary data, testing, high-performance scenarios
+- Pros: Fastest operations, no disk I/O
+- Cons: Data lost on restart, limited by RAM
 
 ```rust
 let config = EngineConfig {
@@ -207,9 +207,9 @@ let config = EngineConfig {
 
 #### Disk
 
-- **Use case**: Persistent data with ACID guarantees
-- **Pros**: Full durability, crash recovery
-- **Cons**: Slower than memory, disk space usage
+- Use case: Persistent data with ACID guarantees
+- Pros: Full durability, crash recovery
+- Cons: Slower than memory, disk space usage
 
 ```rust
 let config = EngineConfig {
@@ -221,9 +221,9 @@ let config = EngineConfig {
 
 #### AOF (Append-Only File)
 
-- **Use case**: Durability with good performance
-- **Pros**: Fast writes, crash recovery, compact logs
-- **Cons**: Slower reads, log file growth
+- Use case: Durability with good performance
+- Pros: Fast writes, crash recovery, compact logs
+- Cons: Slower reads, log file growth
 
 ```rust
 let config = EngineConfig {
@@ -239,9 +239,9 @@ let config = EngineConfig {
 
 #### Hybrid
 
-- **Use case**: Best of both worlds
-- **Pros**: Fast reads from memory, durable writes
-- **Cons**: More complex, higher memory usage
+- Use case: Best of both worlds
+- Pros: Fast reads from memory, durable writes
+- Cons: More complex, higher memory usage
 
 ```rust
 let config = EngineConfig {
@@ -302,10 +302,10 @@ match engine.set("key".to_string(), b"value".to_vec()).await {
 
 ### Storage Backend Selection
 
-- **Memory**: Use for temporary data or when persistence isn't needed
-- **Disk**: Use when you need full ACID guarantees
-- **AOF**: Use for good balance of performance and durability
-- **Hybrid**: Use when you need both fast reads and durability
+- Memory: Use for temporary data or when persistence isn't needed
+- Disk: Use when you need full ACID guarantees
+- AOF: Use for good balance of performance and durability
+- Hybrid: Use when you need both fast reads and durability
 
 ## Best Practices
 

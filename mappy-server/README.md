@@ -1,17 +1,17 @@
 # Mappy Server - Network Server for Mappy Service
 
-A high-performance HTTP server that provides network access to the Mappy Engine. Built with Axum and designed for production deployment with comprehensive error handling, monitoring, and real-time error tracking.
+A high-performance HTTP server that provides network access to the Mappy Engine. Built with Axum and designed for production deployment with comprehensive error handling and real-time error tracking.
 
 ## 🚀 Features
 
-- **🌐 HTTP API**: RESTful endpoints for Engine operations (get/set)
-- **⚡ High Performance**: Built with Axum for maximum throughput
-- **🔐 Security**: TLS support and authentication ready
-- **📊 Monitoring**: Built-in health checks, metrics, and error tracking
-- **🔧 Configuration**: Environment-based configuration management
-- **📝 Logging**: Comprehensive structured logging with tracing
-- **🗺️ Engine Support**: Full support for Mappy Engine with error tracking and one-sided error guarantee monitoring
-- **📡 Real-time Updates**: Server-Sent Events (SSE) for streaming error updates
+- 🌐 HTTP API: RESTful endpoints for Engine operations (get/set)
+- ⚡ High Performance: Built with Axum for maximum throughput
+- 🔐 Security: TLS support and authentication ready
+- 📊 Monitoring: Built-in health checks, metrics, and error tracking
+- 🔧 Configuration: Environment-based configuration management
+- 📝 Logging: Comprehensive structured logging with tracing
+- 🗺️ Engine Support: Full support for Mappy Engine with error tracking and one-sided error guarantee monitoring
+- 📡 Real-time Updates: Server-Sent Events (SSE) for streaming error updates
 
 ## 📦 Installation
 
@@ -80,17 +80,17 @@ RUST_LOG="mappy=info"
 
 Mappy Server supports two communication methods:
 
-1. **Unix Domain Sockets (Default)**: Fast, secure local communication
+1. Unix Domain Sockets (Default): Fast, secure local communication
    - Socket path: `/var/run/reynard/mappy.sock` (configurable via `MAPPY_SOCKET_PATH`)
    - No network overhead, better performance
    - Only accessible from the same machine
 
-2. **HTTP Server (Optional)**: Network-accessible API
+2. HTTP Server (Optional): Network-accessible API
    - Enabled via `MAPPY_ENABLE_HTTP=true`
    - Listens on `MAPPY_HOST:MAPPY_PORT` (default: `0.0.0.0:8003`)
    - Can run simultaneously with Unix socket
 
-**Examples:**
+Examples:
 
 ```bash
 # Unix socket only (default)
@@ -150,7 +150,7 @@ GET /health
 
 Returns server health status.
 
-**Response:**
+Response:
 
 ```json
 {
@@ -166,7 +166,7 @@ GET /status
 
 Returns server and engine status.
 
-**Response:**
+Response:
 
 ```json
 {
@@ -187,7 +187,7 @@ Content-Type: application/json
 }
 ```
 
-**Response:** `200 OK` on success, `500 Internal Server Error` on failure, `503 Service Unavailable` if engine is not ready.
+Response: `200 OK` on success, `500 Internal Server Error` on failure, `503 Service Unavailable` if engine is not ready.
 
 ### Get Value
 
@@ -195,7 +195,7 @@ Content-Type: application/json
 GET /get/{key}
 ```
 
-**Response:**
+Response:
 
 ```json
 {
@@ -229,7 +229,7 @@ Query parameters:
 - `severity`: Filter by severity (Low, Medium, High, Critical)
 - `since`: Only return errors after this timestamp (Unix seconds)
 
-**Response:**
+Response:
 
 ```json
 {
@@ -254,7 +254,7 @@ DELETE /api/errors
 
 Clears all logged errors.
 
-**Response:** `200 OK`
+Response: `200 OK`
 
 #### Get Error Statistics
 
@@ -264,7 +264,7 @@ GET /api/errors/stats
 
 Returns aggregated error statistics.
 
-**Response:**
+Response:
 
 ```json
 {
@@ -297,7 +297,7 @@ GET /api/errors/one-sided
 
 Returns errors related to one-sided error guarantees.
 
-**Response:**
+Response:
 
 ```json
 {
@@ -323,7 +323,7 @@ GET /api/metrics
 
 Returns system metrics and performance data.
 
-**Response:**
+Response:
 
 ```json
 {
@@ -342,15 +342,15 @@ GET /api/errors/stream
 
 Server-Sent Events (SSE) stream for real-time error updates.
 
-**Response:** SSE event stream with error events.
+Response: SSE event stream with error events.
 
 ## 🔐 Security
 
-- **TLS Support**: HTTPS with configurable certificates
-- **Authentication**: Ready for JWT or API key authentication
-- **Input Validation**: Comprehensive request validation
-- **Rate Limiting**: Built-in protection against abuse
-- **CORS**: Configurable cross-origin resource sharing
+- TLS Support: HTTPS with configurable certificates
+- Authentication: Ready for JWT or API key authentication
+- Input Validation: Comprehensive request validation
+- Rate Limiting: Built-in protection against abuse
+- CORS: Configurable cross-origin resource sharing
 
 ## 📊 Monitoring
 

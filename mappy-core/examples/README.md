@@ -10,13 +10,13 @@ This directory contains comprehensive examples demonstrating the capabilities of
 
 Demonstrates using Mappy for bioinformatics applications, specifically k-mer counting in DNA sequences.
 
-**Key Features:**
+Key Features:
 
 - Approximate counting with space efficiency
 - Merge operations for duplicate k-mers
 - Performance comparison with HashMap
 
-**Usage:**
+Usage:
 
 ```bash
 cargo run --example counter
@@ -26,13 +26,13 @@ cargo run --example counter
 
 Shows how to use Mappy for network routing table management with prefix matching.
 
-**Key Features:**
+Key Features:
 
 - Set operations for route aggregation
 - Longest prefix matching
 - Network topology simulation
 
-**Usage:**
+Usage:
 
 ```bash
 cargo run --example routing
@@ -51,7 +51,7 @@ Comprehensive demonstration of all Mappy features including:
 - Concurrent operations
 - Real-world use cases
 
-**Usage:**
+Usage:
 
 ```bash
 cargo run --example comprehensive_demo
@@ -66,7 +66,7 @@ Detailed performance comparison between Mappy and standard Rust collections:
 - Concurrent operation benchmarks
 - False positive rate impact
 
-**Usage:**
+Usage:
 
 ```bash
 cargo run --example performance_comparison
@@ -82,7 +82,7 @@ Production-ready caching service example with:
 - Performance monitoring
 - Database integration simulation
 
-**Usage:**
+Usage:
 
 ```bash
 cargo run --example caching_service
@@ -331,10 +331,10 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 
 ### Common Issues
 
-1. **Out of Memory**: Reduce maplet capacity or use disk persistence
-2. **Slow Performance**: Use release mode and optimize false positive rate
-3. **Data Loss**: Ensure proper persistence mode and TTL settings
-4. **Compilation Errors**: Check dependencies and Rust version
+1. Out of Memory: Reduce maplet capacity or use disk persistence
+2. Slow Performance: Use release mode and optimize false positive rate
+3. Data Loss: Ensure proper persistence mode and TTL settings
+4. Compilation Errors: Check dependencies and Rust version
 
 ### Getting Help
 

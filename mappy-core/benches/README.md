@@ -10,15 +10,15 @@ This directory contains comprehensive benchmarks for the Mappy key-value store, 
 
 Comprehensive comparison between Mappy and standard Rust collections:
 
-**Benchmarks:**
+Benchmarks:
 
-- **Insert Operations**: HashMap, BTreeMap, Maplet (Counter), Maplet (Set)
-- **Query Operations**: Read performance comparison
-- **Memory Usage**: Space efficiency analysis
-- **Merge Operations**: Automatic vs manual merging
-- **Concurrent Operations**: Thread-safe performance
+- Insert Operations: HashMap, BTreeMap, Maplet (Counter), Maplet (Set)
+- Query Operations: Read performance comparison
+- Memory Usage: Space efficiency analysis
+- Merge Operations: Automatic vs manual merging
+- Concurrent Operations: Thread-safe performance
 
-**Usage:**
+Usage:
 
 ```bash
 cargo bench --bench maplet_vs_std
@@ -28,15 +28,15 @@ cargo bench --bench maplet_vs_std
 
 Performance analysis of different storage backends:
 
-**Benchmarks:**
+Benchmarks:
 
-- **Write Performance**: Memory, Disk, AOF, Hybrid storage
-- **Read Performance**: Read speed comparison
-- **TTL Operations**: TTL setting and checking performance
-- **Concurrent Operations**: Multi-threaded performance
-- **Memory Usage**: Memory consumption analysis
+- Write Performance: Memory, Disk, AOF, Hybrid storage
+- Read Performance: Read speed comparison
+- TTL Operations: TTL setting and checking performance
+- Concurrent Operations: Multi-threaded performance
+- Memory Usage: Memory consumption analysis
 
-**Usage:**
+Usage:
 
 ```bash
 cargo bench --bench storage_benchmarks
@@ -48,30 +48,30 @@ cargo bench --bench storage_benchmarks
 
 Comprehensive comparison between Mappy and Redis:
 
-**Benchmarks:**
+Benchmarks:
 
-- **Basic Operations**: SET/INSERT, GET/QUERY performance comparison
-- **Counter Operations**: INCR vs Counter operator performance
-- **Delete Operations**: DEL vs DELETE performance
-- **Existence Checks**: EXISTS vs CONTAINS performance
-- **Concurrent Operations**: Multi-threaded performance comparison
-- **Memory Usage**: Memory consumption analysis
-- **Mixed Workloads**: Realistic usage pattern simulation
+- Basic Operations: SET/INSERT, GET/QUERY performance comparison
+- Counter Operations: INCR vs Counter operator performance
+- Delete Operations: DEL vs DELETE performance
+- Existence Checks: EXISTS vs CONTAINS performance
+- Concurrent Operations: Multi-threaded performance comparison
+- Memory Usage: Memory consumption analysis
+- Mixed Workloads: Realistic usage pattern simulation
 
-**Usage:**
+Usage:
 
 ```bash
 cargo bench --bench redis_comparison
 ```
 
-**Prerequisites:**
+Prerequisites:
 
 - Redis server running on localhost:6379
 - Redis client library (automatically included)
 
-**Documentation:**
+Documentation:
 
-- **[Redis Benchmarks Guide](REDIS_BENCHMARKS.md)** - Comprehensive Redis comparison guide
+- [Redis Benchmarks Guide](REDIS_BENCHMARKS.md) - Comprehensive Redis comparison guide
 
 ### 3. Legacy Benchmarks
 
@@ -97,9 +97,9 @@ Make sure you have the required dependencies installed:
 cargo build --release
 ```
 
-**For Redis benchmarks:**
+For Redis benchmarks:
 
-1. **Install and start Redis:**
+1. Install and start Redis:
 
    ```bash
    # Ubuntu/Debian
@@ -111,7 +111,7 @@ cargo build --release
    redis-server
    ```
 
-2. **Verify Redis is running:**
+2. Verify Redis is running:
 
    ```bash
    redis-cli ping
@@ -161,31 +161,31 @@ cargo bench --bench maplet_vs_std -- --warm-up-time 10
 
 #### Insert Operations
 
-- **HashMap**: Fastest for small datasets, O(1) average case
-- **BTreeMap**: Slower than HashMap, O(log n) guaranteed
-- **Maplet**: Competitive with HashMap, space-efficient
-- **Storage Backends**: Memory > Hybrid > AOF > Disk
+- HashMap: Fastest for small datasets, O(1) average case
+- BTreeMap: Slower than HashMap, O(log n) guaranteed
+- Maplet: Competitive with HashMap, space-efficient
+- Storage Backends: Memory > Hybrid > AOF > Disk
 
 #### Query Operations
 
-- **HashMap**: O(1) average case, fastest for exact matches
-- **BTreeMap**: O(log n) guaranteed, good for range queries
-- **Maplet**: O(1) average case, may have false positives
-- **Storage Backends**: Memory > Hybrid > AOF > Disk
+- HashMap: O(1) average case, fastest for exact matches
+- BTreeMap: O(log n) guaranteed, good for range queries
+- Maplet: O(1) average case, may have false positives
+- Storage Backends: Memory > Hybrid > AOF > Disk
 
 #### Memory Usage
 
-- **HashMap**: High memory usage, grows with load factor
-- **BTreeMap**: Moderate memory usage, balanced structure
-- **Maplet**: Low memory usage, space-efficient design
-- **Storage Backends**: Memory < Hybrid < AOF < Disk
+- HashMap: High memory usage, grows with load factor
+- BTreeMap: Moderate memory usage, balanced structure
+- Maplet: Low memory usage, space-efficient design
+- Storage Backends: Memory < Hybrid < AOF < Disk
 
 #### Concurrent Operations
 
-- **HashMap**: Requires external synchronization
-- **BTreeMap**: Requires external synchronization
-- **Maplet**: Built-in thread safety, good concurrent performance
-- **Storage Backends**: All support concurrent access
+- HashMap: Requires external synchronization
+- BTreeMap: Requires external synchronization
+- Maplet: Built-in thread safety, good concurrent performance
+- Storage Backends: All support concurrent access
 
 ### Sample Results
 
@@ -240,50 +240,50 @@ memory_usage/Maplet/10,000
 
 #### Throughput
 
-- **Higher is better**: More operations per second
-- **Units**: Operations per second (ops/s) or elements per second (elem/s)
-- **Comparison**: Compare relative performance between implementations
+- Higher is better: More operations per second
+- Units: Operations per second (ops/s) or elements per second (elem/s)
+- Comparison: Compare relative performance between implementations
 
 #### Latency
 
-- **Lower is better**: Less time per operation
-- **Units**: Nanoseconds (ns), microseconds (μs), or milliseconds (ms)
-- **Comparison**: Compare absolute performance between implementations
+- Lower is better: Less time per operation
+- Units: Nanoseconds (ns), microseconds (μs), or milliseconds (ms)
+- Comparison: Compare absolute performance between implementations
 
 #### Memory Usage
 
-- **Lower is better**: Less memory consumption
-- **Units**: Bytes, kilobytes (KB), or megabytes (MB)
-- **Comparison**: Compare space efficiency between implementations
+- Lower is better: Less memory consumption
+- Units: Bytes, kilobytes (KB), or megabytes (MB)
+- Comparison: Compare space efficiency between implementations
 
 ### Statistical Analysis
 
 #### Confidence Intervals
 
-- **95% confidence interval**: Range of likely performance values
-- **Lower bound**: Conservative performance estimate
-- **Upper bound**: Optimistic performance estimate
-- **Mean**: Expected performance value
+- 95% confidence interval: Range of likely performance values
+- Lower bound: Conservative performance estimate
+- Upper bound: Optimistic performance estimate
+- Mean: Expected performance value
 
 #### Outliers
 
-- **Outliers**: Unusual performance measurements
-- **Causes**: System load, garbage collection, cache misses
-- **Handling**: Benchmark multiple times, use median values
+- Outliers: Unusual performance measurements
+- Causes: System load, garbage collection, cache misses
+- Handling: Benchmark multiple times, use median values
 
 ### Performance Trends
 
 #### Scalability
 
-- **Linear scaling**: Performance scales linearly with data size
-- **Logarithmic scaling**: Performance scales logarithmically with data size
-- **Constant scaling**: Performance remains constant with data size
+- Linear scaling: Performance scales linearly with data size
+- Logarithmic scaling: Performance scales logarithmically with data size
+- Constant scaling: Performance remains constant with data size
 
 #### Load Factor Impact
 
-- **HashMap**: Performance degrades with high load factors
-- **BTreeMap**: Performance remains consistent
-- **Maplet**: Performance remains consistent, false positive rate may increase
+- HashMap: Performance degrades with high load factors
+- BTreeMap: Performance remains consistent
+- Maplet: Performance remains consistent, false positive rate may increase
 
 ## Customizing Benchmarks
 
@@ -376,10 +376,10 @@ group.warm_up_time(Duration::from_secs(10));
 
 #### System Requirements
 
-- **CPU**: Multi-core processor for concurrent benchmarks
-- **Memory**: Sufficient RAM for large datasets
-- **Storage**: Fast SSD for disk-based benchmarks
-- **OS**: Linux/macOS for best performance
+- CPU: Multi-core processor for concurrent benchmarks
+- Memory: Sufficient RAM for large datasets
+- Storage: Fast SSD for disk-based benchmarks
+- OS: Linux/macOS for best performance
 
 #### Environment Setup
 
@@ -396,10 +396,10 @@ nice -n -20 cargo bench
 
 #### Benchmark Isolation
 
-- **Close other applications**: Minimize system load
-- **Use dedicated hardware**: Avoid shared resources
-- **Run multiple times**: Average results over multiple runs
-- **Monitor system metrics**: CPU, memory, disk usage
+- Close other applications: Minimize system load
+- Use dedicated hardware: Avoid shared resources
+- Run multiple times: Average results over multiple runs
+- Monitor system metrics: CPU, memory, disk usage
 
 ### Code Optimization
 
@@ -423,9 +423,9 @@ panic = "abort"
 
 #### Memory Allocation
 
-- **Pre-allocate**: Use `Vec::with_capacity()` for known sizes
-- **Avoid allocations**: Reuse buffers when possible
-- **Use stack allocation**: Prefer stack over heap when possible
+- Pre-allocate: Use `Vec::with_capacity()` for known sizes
+- Avoid allocations: Reuse buffers when possible
+- Use stack allocation: Prefer stack over heap when possible
 
 ## Troubleshooting
 
@@ -433,38 +433,38 @@ panic = "abort"
 
 #### Benchmark Failures
 
-- **Check dependencies**: Ensure all required crates are available
-- **Verify configuration**: Check benchmark configuration in `Cargo.toml`
-- **Review code**: Look for compilation errors or runtime panics
+- Check dependencies: Ensure all required crates are available
+- Verify configuration: Check benchmark configuration in `Cargo.toml`
+- Review code: Look for compilation errors or runtime panics
 
 #### Inconsistent Results
 
-- **System load**: Ensure minimal system load during benchmarks
-- **Thermal throttling**: Monitor CPU temperature and frequency
-- **Memory pressure**: Ensure sufficient available memory
+- System load: Ensure minimal system load during benchmarks
+- Thermal throttling: Monitor CPU temperature and frequency
+- Memory pressure: Ensure sufficient available memory
 
 #### Performance Regression
 
-- **Compare commits**: Use `git bisect` to find performance regressions
-- **Profile code**: Use profiling tools to identify bottlenecks
-- **Review changes**: Check recent code changes for performance impact
+- Compare commits: Use `git bisect` to find performance regressions
+- Profile code: Use profiling tools to identify bottlenecks
+- Review changes: Check recent code changes for performance impact
 
 ### Getting Help
 
-- **Check logs**: Review benchmark output for error messages
-- **Profile code**: Use `perf` or `flamegraph` for performance analysis
-- **Compare results**: Compare with previous benchmark runs
-- **Review documentation**: Check Criterion.rs documentation
+- Check logs: Review benchmark output for error messages
+- Profile code: Use `perf` or `flamegraph` for performance analysis
+- Compare results: Compare with previous benchmark runs
+- Review documentation: Check Criterion.rs documentation
 
 ## Contributing
 
 When adding new benchmarks:
 
-1. **Follow naming conventions**: Use descriptive names for benchmarks
-2. **Include comprehensive tests**: Test multiple scenarios and data sizes
-3. **Document results**: Explain expected performance characteristics
-4. **Update documentation**: Update this README with new benchmarks
-5. **Test thoroughly**: Ensure benchmarks run successfully on different systems
+1. Follow naming conventions: Use descriptive names for benchmarks
+2. Include comprehensive tests: Test multiple scenarios and data sizes
+3. Document results: Explain expected performance characteristics
+4. Update documentation: Update this README with new benchmarks
+5. Test thoroughly: Ensure benchmarks run successfully on different systems
 
 ## License
 

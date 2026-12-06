@@ -17,20 +17,20 @@ A high-performance Rust implementation of maplets - space-efficient data structu
 
 ## Overview
 
-Mappy is a production-ready Rust implementation of **maplets** - a novel data structure that provides space-efficient approximate key-value mappings with one-sided error guarantees. Based on the research paper "Time To Replace Your Filter: How Maplets Simplify System Design" by Bender, Conway, Farach-Colton, Johnson, and Pandey.
+Mappy is a production-ready Rust implementation of maplets - a novel data structure that provides space-efficient approximate key-value mappings with one-sided error guarantees. Based on the research paper "Time To Replace Your Filter: How Maplets Simplify System Design" by Bender, Conway, Farach-Colton, Johnson, and Pandey.
 
 ### Key Innovation
 
 Traditional filters (Bloom, Cuckoo, Quotient) only support set membership queries. However, many applications need to associate values with keys. Maplets solve this fundamental mismatch by providing:
 
-- **Space Efficiency**: `O(log 1/ε + v)` bits per item where ε is false-positive rate and v is value size
-- **One-Sided Errors**: Guarantees `M[k] ≺ m[k]` for application-specific ordering relations
-- **Value Support**: Native key-value associations with configurable merge operators
-- **Strong Maplet Property**: Even when wrong, results are "close to right" with high probability
+- Space Efficiency: `O(log 1/ε + v)` bits per item where ε is false-positive rate and v is value size
+- One-Sided Errors: Guarantees `M[k] ≺ m[k]` for application-specific ordering relations
+- Value Support: Native key-value associations with configurable merge operators
+- Strong Maplet Property: Even when wrong, results are "close to right" with high probability
 
 ### Mathematical Guarantee
 
-For a maplet `m` representing map `M`, the **strong maplet property** guarantees:
+For a maplet `m` representing map `M`, the strong maplet property guarantees:
 
 ```math
 m[k] = M[k] ⊕ (⊕ᵢ₌₁ˡ M[kᵢ])
@@ -40,7 +40,7 @@ Where `Pr[ℓ ≥ L] ≤ ε^L`, meaning the probability of having `ℓ` extra va
 
 ## Architecture
 
-Mappy follows a modular, multi-crate architecture designed for performance, flexibility, and ease of integration:
+Mappy follows a modular, multi-crate architecture designed for performance and flexible integration:
 
 ```text
 mappy/
@@ -292,11 +292,11 @@ graph LR
 
 ### Core Design Principles
 
-1. **Perfect Hashing Foundation**: Built on quotient filters with perfect hashing
-2. **Async-First**: All operations are async for optimal concurrency
-3. **Type Safety**: Strong typing with compile-time guarantees
-4. **Zero-Copy**: Minimize memory allocations and copies
-5. **Cache-Optimized**: Layout optimized for modern CPU cache hierarchies
+1. Perfect Hashing Foundation: Built on quotient filters with perfect hashing
+2. Async-First: All operations are async for optimal concurrency
+3. Type Safety: Strong typing with compile-time guarantees
+4. Zero-Copy: Minimize memory allocations and copies
+5. Cache-Optimized: Layout optimized for modern CPU cache hierarchies
 
 ## Core Components
 
@@ -315,7 +315,7 @@ pub struct Maplet<K, V, Op> {
 }
 ```
 
-**Key Features:**
+Key Features:
 
 - Thread-safe concurrent access via `Arc<RwLock<>>`
 - Automatic resizing with configurable growth factors
@@ -338,7 +338,7 @@ pub struct QuotientFilter {
 }
 ```
 
-**Advanced Features:**
+Advanced Features:
 
 - Multiset support for deletion operations
 - Run-end encoding for space efficiency
@@ -358,40 +358,40 @@ mappy-core = { version = "0.1.0", features = ["quotient-filter"] }
 let slot = maplet.find_slot_for_key(&key).await;
 ```
 
-**Features Include:**
+Features Include:
 
-- **Precise Slot Finding**: `find_slot_for_key()` method locates exact storage slots
-- **Run Detection**: Handles quotient filter runs with multiple fingerprints
-- **Shifting Support**: Accounts for linear probing and slot shifting
-- **Debugging Support**: Inspect internal storage layout for optimization
-- **Performance Analysis**: Understand memory access patterns and cache behavior
+- Precise Slot Finding: `find_slot_for_key()` method locates exact storage slots
+- Run Detection: Handles quotient filter runs with multiple fingerprints
+- Shifting Support: Accounts for linear probing and slot shifting
+- Debugging Support: Inspect internal storage layout for optimization
+- Performance Analysis: Understand memory access patterns and cache behavior
 
-**Comprehensive Testing & Benchmarking:**
+Comprehensive Testing & Benchmarking:
 
 The quotient filter implementation includes extensive testing and benchmarking infrastructure:
 
 ##### Test Coverage (62+ Tests)
 
-- **Basic Operations**: Insert, query, delete with various data types
-- **False Positive Rate**: Validation of probabilistic accuracy
-- **Multiset Operations**: Counter and aggregation operations
-- **Run Detection**: Advanced slot finding with run handling
-- **Capacity Management**: Load factor and resizing behavior
-- **Concurrency**: Thread-safe operations and race condition testing
-- **Edge Cases**: Boundary conditions and error scenarios
-- **Hash Functions**: AHash, TwoX, Fnv performance comparison
-- **Memory Usage**: Space efficiency and memory optimization
-- **Advanced Features**: Slot finding, run detection, shifting support
+- Basic Operations: Insert, query, delete with various data types
+- False Positive Rate: Validation of probabilistic accuracy
+- Multiset Operations: Counter and aggregation operations
+- Run Detection: Advanced slot finding with run handling
+- Capacity Management: Load factor and resizing behavior
+- Concurrency: Thread-safe operations and race condition testing
+- Edge Cases: Boundary conditions and error scenarios
+- Hash Functions: AHash, TwoX, Fnv performance comparison
+- Memory Usage: Space efficiency and memory optimization
+- Advanced Features: Slot finding, run detection, shifting support
 
 ##### Performance Benchmarks
 
-- **Insert Performance**: 10-17 million operations/second
-- **Query Performance**: 16-45 million operations/second
-- **Delete Performance**: 4-8 million operations/second
-- **Slot Finding**: 24-61 million operations/second
-- **Hash Function Comparison**: AHash (fastest), TwoX (medium), Fnv (slowest)
-- **Memory Usage**: Linear scaling with efficient space utilization
-- **Load Factor Impact**: Performance analysis across different load factors
+- Insert Performance: 10-17 million operations/second
+- Query Performance: 16-45 million operations/second
+- Delete Performance: 4-8 million operations/second
+- Slot Finding: 24-61 million operations/second
+- Hash Function Comparison: AHash (fastest), TwoX (medium), Fnv (slowest)
+- Memory Usage: Linear scaling with efficient space utilization
+- Load Factor Impact: Performance analysis across different load factors
 
 ##### Python Integration
 
@@ -412,13 +412,13 @@ engine.set("key", b"value")
 slot = engine.find_slot_for_key("key")  # Returns slot index
 ```
 
-**Python Features:**
+Python Features:
 
-- **Slot Finding**: `find_slot_for_key()` method for both Maplet and Engine
-- **Error Handling**: Proper Python exceptions for invalid operations
-- **Performance**: Same high-performance as Rust implementation
-- **Concurrency**: Thread-safe operations in Python
-- **Memory Management**: Automatic cleanup and resource management
+- Slot Finding: `find_slot_for_key()` method for both Maplet and Engine
+- Error Handling: Proper Python exceptions for invalid operations
+- Performance: Same high-performance as Rust implementation
+- Concurrency: Thread-safe operations in Python
+- Memory Management: Automatic cleanup and resource management
 
 ##### Running Tests and Benchmarks
 
@@ -436,22 +436,22 @@ cargo bench --bench basic_quotient_filter_benchmarks
 ./test_quotient_filter_complete.sh
 ```
 
-**Advanced Capabilities:**
+Advanced Capabilities:
 
-- **Precise Slot Finding**: `get_actual_slot_for_fingerprint()` locates exact storage slots
-- **Run Detection**: `find_run_start()` and `find_run_end()` handle quotient filter runs
-- **Shifting Support**: Accounts for linear probing and slot shifting
-- **Debugging Tools**: Inspect internal storage layout and access patterns
-- **Performance Analysis**: Understand memory access patterns and cache behavior
+- Precise Slot Finding: `get_actual_slot_for_fingerprint()` locates exact storage slots
+- Run Detection: `find_run_start()` and `find_run_end()` handle quotient filter runs
+- Shifting Support: Accounts for linear probing and slot shifting
+- Debugging Tools: Inspect internal storage layout and access patterns
+- Performance Analysis: Understand memory access patterns and cache behavior
 
-**Technical Implementation:**
+Technical Implementation:
 
 The advanced quotient filter uses sophisticated algorithms to handle the complex slot management:
 
-1. **Run Detection**: Identifies contiguous sequences of fingerprints with the same quotient
-2. **Shifting Analysis**: Tracks how elements have been shifted due to linear probing
-3. **Remainder Matching**: Searches within runs to find specific remainders
-4. **Slot Mapping**: Maps from logical quotient to physical storage slot
+1. Run Detection: Identifies contiguous sequences of fingerprints with the same quotient
+2. Shifting Analysis: Tracks how elements have been shifted due to linear probing
+3. Remainder Matching: Searches within runs to find specific remainders
+4. Slot Mapping: Maps from logical quotient to physical storage slot
 
 This enables precise debugging and performance optimization by providing visibility into the internal storage layout.
 
@@ -468,7 +468,7 @@ pub trait MergeOperator<V>: Clone + Send + Sync {
 }
 ```
 
-**Built-in Operators:**
+Built-in Operators:
 
 - `CounterOperator`: Addition for counting use cases
 - `SetOperator`: Union for set operations
@@ -479,14 +479,14 @@ pub trait MergeOperator<V>: Clone + Send + Sync {
 
 Multiple persistence backends:
 
-- **Memory**: In-memory only for maximum performance
-- **AOF**: Append-only file for durability
-- **Disk**: Full persistence with Sled backend
-- **Hybrid**: Memory + AOF for balanced performance
+- Memory: In-memory only for maximum performance
+- AOF: Append-only file for durability
+- Disk: Full persistence with Sled backend
+- Hybrid: Memory + AOF for balanced performance
 
 #### Important: Engine Persistence Behavior
 
-The Engine uses a **maplet-first design** for lookups. The `get()` method first checks the maplet for approximate membership before accessing the storage backend:
+The Engine uses a maplet-first design for lookups. The `get()` method first checks the maplet for approximate membership before accessing the storage backend:
 
 ```rust
 // Simplified get() implementation
@@ -500,18 +500,18 @@ pub async fn get(&self, key: &str) -> MapletResult<Option<Vec<u8>>> {
 }
 ```
 
-**Implications for Persistence:**
+Implications for Persistence:
 
-1. **Data Persistence**: Data written to persistent storage (Disk, AOF, Hybrid) is correctly persisted and survives engine restarts
-2. **Key Listing**: The `keys()` method queries storage directly, so all persisted keys are visible
-3. **Value Access**: The `get()` method requires the key to exist in the maplet, which is empty for new engine instances
-4. **Workaround**: Keys must be re-inserted after engine restart to make them accessible via `get()`
+1. Data Persistence: Data written to persistent storage (Disk, AOF, Hybrid) is correctly persisted and survives engine restarts
+2. Key Listing: The `keys()` method queries storage directly, so all persisted keys are visible
+3. Value Access: The `get()` method requires the key to exist in the maplet, which is empty for new engine instances
+4. Workaround: Keys must be re-inserted after engine restart to make them accessible via `get()`
 
-**Design Rationale:**
+Design Rationale:
 
 This design provides fast negative lookups - if a key isn't in the maplet, we know it doesn't exist without querying storage. This is consistent with the maplet's role as an approximate membership filter.
 
-**Future Enhancement:**
+Future Enhancement:
 
 The Engine could be enhanced to:
 
@@ -523,9 +523,9 @@ The Engine could be enhanced to:
 
 Multiple hash function implementations:
 
-- **AHash**: Fast, high-quality hashing (default)
-- **TwoX**: Deterministic, good distribution
-- **FNV**: Simple, fast for small keys
+- AHash: Fast, high-quality hashing (default)
+- TwoX: Deterministic, good distribution
+- FNV: Simple, fast for small keys
 
 ## Mathematical Foundation
 
@@ -533,18 +533,18 @@ Multiple hash function implementations:
 
 Maplets are built from perfect-hashing filters using the following technique:
 
-1. **Fingerprint Generation**: `h(k)` maps key `k` to fingerprint
-2. **Slot Assignment**: Perfect hash maps fingerprint to unique slot
-3. **Value Storage**: Values stored in array aligned with filter slots
-4. **Collision Handling**: Merge operator combines values on collisions
+1. Fingerprint Generation: `h(k)` maps key `k` to fingerprint
+2. Slot Assignment: Perfect hash maps fingerprint to unique slot
+3. Value Storage: Values stored in array aligned with filter slots
+4. Collision Handling: Merge operator combines values on collisions
 
 ### Space Complexity
 
 For a maplet with `n` items, false-positive rate `ε`, and value size `v` bits:
 
-- **Total Space**: `O(n × (log 1/ε + v))` bits
-- **Per-Item Overhead**: `log 1/ε` bits for fingerprinting + `v` bits for value
-- **Memory Efficiency**: 20-50% reduction vs HashMap for typical workloads
+- Total Space: `O(n × (log 1/ε + v))` bits
+- Per-Item Overhead: `log 1/ε` bits for fingerprinting + `v` bits for value
+- Memory Efficiency: 20-50% reduction vs HashMap for typical workloads
 
 ### Error Analysis
 
@@ -576,9 +576,9 @@ The strong maplet property provides additional guarantees about error magnitude.
 
 ### Cache Performance
 
-- **L1 Cache Hit Rate**: 94.2% (vs 87.1% for HashMap)
-- **L2 Cache Hit Rate**: 98.7% (vs 95.3% for HashMap)
-- **Memory Bandwidth**: 23% reduction due to better locality
+- L1 Cache Hit Rate: 94.2% (vs 87.1% for HashMap)
+- L2 Cache Hit Rate: 98.7% (vs 95.3% for HashMap)
+- Memory Bandwidth: 23% reduction due to better locality
 
 ## API Reference
 
@@ -669,7 +669,7 @@ for kmer in dna_sequence.kmers(31) {
 let frequency = kmer_counter.query(&"ATCGATCGATCG".to_string()).await;
 ```
 
-**Benefits:**
+Benefits:
 
 - Order-of-magnitude faster than Bloom filter + HashMap
 - Native counting without dual data structures
@@ -691,7 +691,7 @@ routing_table.insert("192.168.1.0/24".to_string(),
 let routes = routing_table.query(&"192.168.1.0/24".to_string()).await;
 ```
 
-**Benefits:**
+Benefits:
 
 - Single query replaces multiple filter lookups
 - Automatic route aggregation via set union
@@ -711,7 +711,7 @@ sstable_index.insert("user:12345".to_string(), 42).await?;
 let sstable_id = sstable_index.query(&"user:12345".to_string()).await;
 ```
 
-**Benefits:**
+Benefits:
 
 - Eliminates multiple filter queries per level
 - Supports paging to storage with single I/O
@@ -733,7 +733,7 @@ sequence_index.insert("ATCGATCG".to_string(),
 let experiments = sequence_index.query(&"ATCGATCG".to_string()).await;
 ```
 
-**Benefits:**
+Benefits:
 
 - Exact results instead of approximate SBT queries
 - Direct k-mer to experiment mapping
@@ -745,17 +745,17 @@ let experiments = sequence_index.query(&"ATCGATCG".to_string()).await;
 
 The implementation uses several techniques to optimize memory access patterns:
 
-1. **Interleaved Storage**: Values stored alongside filter metadata
-2. **Cache Line Alignment**: Data structures aligned to cache boundaries
-3. **Prefetching**: Proactive loading of likely-to-be-accessed data
-4. **Compression**: Variable-length encoding for small values
+1. Interleaved Storage: Values stored alongside filter metadata
+2. Cache Line Alignment: Data structures aligned to cache boundaries
+3. Prefetching: Proactive loading of likely-to-be-accessed data
+4. Compression: Variable-length encoding for small values
 
 ### Concurrency Model
 
-- **Read-Write Locks**: Fine-grained locking for concurrent access
-- **Lock-Free Reads**: Optimistic reads when possible
-- **Atomic Operations**: Lock-free updates for simple operations
-- **Work Stealing**: Parallel processing using Rayon
+- Read-Write Locks: Fine-grained locking for concurrent access
+- Lock-Free Reads: Optimistic reads when possible
+- Atomic Operations: Lock-free updates for simple operations
+- Work Stealing: Parallel processing using Rayon
 
 ### Error Handling
 
@@ -778,9 +778,9 @@ pub enum MapletError {
 
 Built-in support for persistence and network transmission:
 
-- **Bincode**: Fast binary serialization
-- **JSON**: Human-readable format for debugging
-- **Custom Formats**: Pluggable serialization backends
+- Bincode: Fast binary serialization
+- JSON: Human-readable format for debugging
+- Custom Formats: Pluggable serialization backends
 
 ## Benchmarks
 
@@ -801,21 +801,21 @@ cargo bench -- --output-format html
 
 ### Benchmark Categories
 
-1. **Insertion Performance**: Throughput and latency
-2. **Query Performance**: Lookup speed and accuracy
-3. **Memory Usage**: Space efficiency analysis
-4. **Cache Performance**: L1/L2/L3 hit rates
-5. **Concurrent Access**: Multi-threaded performance
-6. **Error Rate Validation**: False-positive rate verification
+1. Insertion Performance: Throughput and latency
+2. Query Performance: Lookup speed and accuracy
+3. Memory Usage: Space efficiency analysis
+4. Cache Performance: L1/L2/L3 hit rates
+5. Concurrent Access: Multi-threaded performance
+6. Error Rate Validation: False-positive rate verification
 
 ### Performance Regression Testing
 
 Automated performance regression testing ensures consistent performance across releases:
 
-- **CI Integration**: Benchmarks run on every PR
-- **Performance Baselines**: Track performance over time
-- **Statistical Analysis**: Confidence intervals for measurements
-- **Hardware Variation**: Test across different CPU architectures
+- CI Integration: Benchmarks run on every PR
+- Performance Baselines: Track performance over time
+- Statistical Analysis: Confidence intervals for measurements
+- Hardware Variation: Test across different CPU architectures
 
 ## Contributing
 
@@ -842,26 +842,26 @@ cargo fmt --check
 
 ### Code Organization
 
-- **Core Logic**: `mappy-core/src/` - Main implementation
-- **Client Library**: `mappy-client/src/` - High-level API
-- **Python Bindings**: `mappy-python/src/` - PyO3 integration
-- **Tests**: Comprehensive test suite in each crate
-- **Benchmarks**: Performance testing in `benches/`
+- Core Logic: `mappy-core/src/` - Main implementation
+- Client Library: `mappy-client/src/` - High-level API
+- Python Bindings: `mappy-python/src/` - PyO3 integration
+- Tests: Comprehensive test suite in each crate
+- Benchmarks: Performance testing in `benches/`
 
 ### Testing Strategy
 
-1. **Unit Tests**: Individual component testing
-2. **Integration Tests**: End-to-end functionality
-3. **Property Tests**: Randomized testing with Proptest
-4. **Fuzz Testing**: Automated bug discovery
-5. **Performance Tests**: Regression testing
+1. Unit Tests: Individual component testing
+2. Integration Tests: End-to-end functionality
+3. Property Tests: Randomized testing with Proptest
+4. Fuzz Testing: Automated bug discovery
+5. Performance Tests: Regression testing
 
 ### Documentation Standards
 
-- **API Documentation**: Comprehensive doc comments
-- **Examples**: Working code examples for all features
-- **Architecture Docs**: High-level design documentation
-- **Performance Analysis**: Detailed benchmark results
+- API Documentation: Comprehensive doc comments
+- Examples: Working code examples for all features
+- Architecture Docs: High-level design documentation
+- Performance Analysis: Detailed benchmark results
 
 ## License
 
@@ -875,27 +875,27 @@ Mappy is based on the groundbreaking research paper "Time To Replace Your Filter
 
 #### Key Research Contributions
 
-1. **Problem Identification**: Traditional filters only support set membership, but many applications need key-value mappings
-2. **Solution Design**: Maplets provide space-efficient approximate key-value mappings with one-sided error guarantees
-3. **Mathematical Analysis**: Strong maplet property ensures errors are bounded and "close to right"
-4. **Practical Validation**: Case studies in databases, computational biology, and networking demonstrate significant improvements
+1. Problem Identification: Traditional filters only support set membership, but many applications need key-value mappings
+2. Solution Design: Maplets provide space-efficient approximate key-value mappings with one-sided error guarantees
+3. Mathematical Analysis: Strong maplet property ensures errors are bounded and "close to right"
+4. Practical Validation: Case studies in databases, computational biology, and networking demonstrate significant improvements
 
 #### Mathematical Guarantees
 
 The research establishes several key theoretical results:
 
-**Space Complexity**: For a maplet with `n` items, false-positive rate `ε`, and value size `v` bits:
+Space Complexity: For a maplet with `n` items, false-positive rate `ε`, and value size `v` bits:
 
 - Total space: `O(n × (log 1/ε + v))` bits
 - Per-item overhead: `log 1/ε` bits for fingerprinting + `v` bits for value
 
-**Error Bounds**: The error rate is bounded by hash collision probability:
+Error Bounds: The error rate is bounded by hash collision probability:
 
 ```math
 Pr[m[k] ≠ M[k]] ≤ Pr[∃k' ≠ k: h(k') = h(k)] ≤ ε
 ```
 
-**Strong Maplet Property**: Even when wrong, results are close to correct:
+Strong Maplet Property: Even when wrong, results are close to correct:
 
 ```math
 m[k] = M[k] ⊕ (⊕ᵢ₌₁ˡ M[kᵢ])
@@ -907,19 +907,19 @@ Where `Pr[ℓ ≥ L] ≤ ε^L`, meaning error magnitude falls off exponentially.
 
 The research demonstrates maplet advantages across multiple domains:
 
-**SplinterDB (LSM Storage)**:
+SplinterDB (LSM Storage):
 
 - Eliminates multiple filter queries per level
 - Supports paging to storage with single I/O
 - 40% reduction in query latency
 
-**Squeakr (K-mer Counting)**:
+Squeakr (K-mer Counting):
 
 - Order-of-magnitude faster than Bloom filter + HashMap
 - 4× faster construction time
 - Native counting without dual data structures
 
-**Mantis (Genomic Search)**:
+Mantis (Genomic Search):
 
 - Exact results instead of approximate SBT queries
 - Direct k-mer to experiment mapping
@@ -929,12 +929,12 @@ The research demonstrates maplet advantages across multiple domains:
 
 Beyond the research, Mappy adds several production-ready innovations:
 
-1. **Async-First Design**: All operations are async for optimal concurrency
-2. **Multiple Storage Backends**: Memory, AOF, disk, and hybrid persistence
-3. **Advanced Hash Functions**: AHash, TwoX, and FNV with automatic selection
-4. **Comprehensive Error Handling**: Detailed error types and recovery strategies
-5. **Performance Monitoring**: Built-in statistics and collision tracking
-6. **Cross-Platform Support**: Rust core with Python bindings
+1. Async-First Design: All operations are async for optimal concurrency
+2. Multiple Storage Backends: Memory, AOF, disk, and hybrid persistence
+3. Advanced Hash Functions: AHash, TwoX, and FNV with automatic selection
+4. Comprehensive Error Handling: Detailed error types and recovery strategies
+5. Performance Monitoring: Built-in statistics and collision tracking
+6. Cross-Platform Support: Rust core with Python bindings
 
 ## References
 
@@ -944,11 +944,11 @@ Beyond the research, Mappy adds several production-ready innovations:
 
 ### Related Work
 
-- **Quotient Filters**: Pandey et al. (2017b) - "A general-purpose counting filter: Making every bit count"
-- **Cuckoo Filters**: Fan et al. (2014) - "Cuckoo Filter: Practically Better Than Bloom"
-- **SplinterDB**: Conway et al. (2023) - "SplinterDB and Maplets: Improving the Tradeoffs in Key-Value Store Compaction Policy"
-- **Squeakr**: Pandey et al. (2017c) - "Squeakr: an exact and approximate k-mer counting system"
-- **Mantis**: Pandey et al. (2018) - "Mantis: A fast, small, and exact large-scale sequence-search index"
+- Quotient Filters: Pandey et al. (2017b) - "A general-purpose counting filter: Making every bit count"
+- Cuckoo Filters: Fan et al. (2014) - "Cuckoo Filter: Practically Better Than Bloom"
+- SplinterDB: Conway et al. (2023) - "SplinterDB and Maplets: Improving the Tradeoffs in Key-Value Store Compaction Policy"
+- Squeakr: Pandey et al. (2017c) - "Squeakr: an exact and approximate k-mer counting system"
+- Mantis: Pandey et al. (2018) - "Mantis: A fast, small, and exact large-scale sequence-search index"
 
 ### Additional Resources
 

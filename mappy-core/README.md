@@ -8,24 +8,24 @@ Maplets provide the same space benefits as filters while natively supporting key
 
 ## Key Features
 
-- **Space Efficiency**: Achieves `O(log 1/ε + v)` bits per item where ε is the false-positive rate and v is the value size
-- **Value Support**: Native key-value associations with configurable merge operators
-- **One-Sided Errors**: Guarantees `M[k] ≺ m[k]` for application-specific ordering relations
-- **Deletion Support**: Full support for removing key-value pairs
-- **Merging**: Combine maplets using associative/commutative operators
-- **Resizing**: Dynamic growth with efficient rehashing
-- **Cache Locality**: Optimized memory layout for performance
-- **Concurrency**: Thread-safe operations with lock-free reads
-- **Quotient Filter**: Enhanced slot finding with run detection and shifting support
+- Space Efficiency: Achieves `O(log 1/ε + v)` bits per item where ε is the false-positive rate and v is the value size
+- Value Support: Native key-value associations with configurable merge operators
+- One-Sided Errors: Guarantees `M[k] ≺ m[k]` for application-specific ordering relations
+- Deletion Support: Full support for removing key-value pairs
+- Merging: Combine maplets using associative/commutative operators
+- Resizing: Dynamic growth with efficient rehashing
+- Cache Locality: Optimized memory layout for performance
+- Concurrency: Thread-safe operations with lock-free reads
+- Quotient Filter: Enhanced slot finding with run detection and shifting support
 
 ## Architecture
 
 The implementation follows a multi-crate workspace structure:
 
-- **mappy-core**: Core maplet data structure implementation
-- **mappy-client**: Client library for Rust applications
-- **mappy-python**: Python bindings via PyO3
-- **mappy-server**: HTTP server for network access to Mappy service
+- mappy-core: Core maplet data structure implementation
+- mappy-client: Client library for Rust applications
+- mappy-python: Python bindings via PyO3
+- mappy-server: HTTP server for network access to Mappy service
 
 ## Quick Start
 
@@ -85,16 +85,16 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 }
 ```
 
-**Quotient Filter Benefits:**
+Quotient Filter Benefits:
 
-- **Precise Slot Finding**: Locate exact storage slots considering runs and shifting
-- **Run Detection**: Handle quotient filter runs with multiple fingerprints
-- **Shifting Support**: Account for linear probing and slot shifting
-- **Debugging Support**: Inspect internal storage layout for optimization
-- **Performance Analysis**: Understand memory access patterns and cache behavior
-- **Comprehensive Testing**: 62+ test cases covering all edge cases and scenarios
-- **Performance Benchmarks**: Detailed benchmarks showing 10-60M operations/second
-- **Python Integration**: Full Python bindings for quotient filter features
+- Precise Slot Finding: Locate exact storage slots considering runs and shifting
+- Run Detection: Handle quotient filter runs with multiple fingerprints
+- Shifting Support: Account for linear probing and slot shifting
+- Debugging Support: Inspect internal storage layout for optimization
+- Performance Analysis: Understand memory access patterns and cache behavior
+- Comprehensive Testing: 62+ test cases covering all edge cases and scenarios
+- Performance Benchmarks: Detailed benchmarks showing 10-60M operations/second
+- Python Integration: Full Python bindings for quotient filter features
 
 ### Comprehensive Testing & Benchmarking
 
@@ -102,26 +102,26 @@ The quotient filter implementation includes extensive testing and benchmarking i
 
 #### Test Coverage (62+ Tests)
 
-- **Basic Operations**: Insert, query, delete with various data types
-- **False Positive Rate**: Validation of probabilistic accuracy
-- **Multiset Operations**: Counter and aggregation operations
-- **Run Detection**: Advanced slot finding with run handling
-- **Capacity Management**: Load factor and resizing behavior
-- **Concurrency**: Thread-safe operations and race condition testing
-- **Edge Cases**: Boundary conditions and error scenarios
-- **Hash Functions**: AHash, TwoX, Fnv performance comparison
-- **Memory Usage**: Space efficiency and memory optimization
-- **Advanced Features**: Slot finding, run detection, shifting support
+- Basic Operations: Insert, query, delete with various data types
+- False Positive Rate: Validation of probabilistic accuracy
+- Multiset Operations: Counter and aggregation operations
+- Run Detection: Advanced slot finding with run handling
+- Capacity Management: Load factor and resizing behavior
+- Concurrency: Thread-safe operations and race condition testing
+- Edge Cases: Boundary conditions and error scenarios
+- Hash Functions: AHash, TwoX, Fnv performance comparison
+- Memory Usage: Space efficiency and memory optimization
+- Advanced Features: Slot finding, run detection, shifting support
 
 #### Performance Benchmarks
 
-- **Insert Performance**: 10-17 million operations/second
-- **Query Performance**: 16-45 million operations/second
-- **Delete Performance**: 4-8 million operations/second
-- **Slot Finding**: 24-61 million operations/second
-- **Hash Function Comparison**: AHash (fastest), TwoX (medium), Fnv (slowest)
-- **Memory Usage**: Linear scaling with efficient space utilization
-- **Load Factor Impact**: Performance analysis across different load factors
+- Insert Performance: 10-17 million operations/second
+- Query Performance: 16-45 million operations/second
+- Delete Performance: 4-8 million operations/second
+- Slot Finding: 24-61 million operations/second
+- Hash Function Comparison: AHash (fastest), TwoX (medium), Fnv (slowest)
+- Memory Usage: Linear scaling with efficient space utilization
+- Load Factor Impact: Performance analysis across different load factors
 
 #### Running Tests and Benchmarks
 
@@ -158,13 +158,13 @@ engine.set("key", b"value")
 slot = engine.find_slot_for_key("key")  # Returns slot index
 ```
 
-**Python Features:**
+Python Features:
 
-- **Slot Finding**: `find_slot_for_key()` method for both Maplet and Engine
-- **Error Handling**: Proper Python exceptions for invalid operations
-- **Performance**: Same high-performance as Rust implementation
-- **Concurrency**: Thread-safe operations in Python
-- **Memory Management**: Automatic cleanup and resource management
+- Slot Finding: `find_slot_for_key()` method for both Maplet and Engine
+- Error Handling: Proper Python exceptions for invalid operations
+- Performance: Same high-performance as Rust implementation
+- Concurrency: Thread-safe operations in Python
+- Memory Management: Automatic cleanup and resource management
 
 ## Use Cases
 
@@ -209,15 +209,15 @@ Our comprehensive benchmarks show Mappy significantly outperforms Redis for appr
 
 ### Performance Highlights
 
-- **Query Throughput**: 200-300x faster than Redis for insert operations
-- **Memory Efficiency**: Space-efficient design with configurable false-positive rates
-- **Error Control**: False-positive rate within 1.5x of configured ε
-- **Cache Performance**: Optimized for sequential access patterns
-- **Concurrent Access**: Thread-safe operations with stable performance under load
+- Query Throughput: 200-300x faster than Redis for insert operations
+- Memory Efficiency: Space-efficient design with configurable false-positive rates
+- Error Control: False-positive rate within 1.5x of configured ε
+- Cache Performance: Optimized for sequential access patterns
+- Concurrent Access: Thread-safe operations with stable performance under load
 
 ### ML Benchmarks: Machine Learning with Compressed Tags
 
-Mappy's approximate nature has been proven **not to hurt ML performance** when using Huffman-compressed tags. Comprehensive benchmarks demonstrate production-ready performance for all ML tasks:
+Mappy's approximate nature has been proven not to hurt ML performance when using Huffman-compressed tags. Comprehensive benchmarks demonstrate production-ready performance for all ML tasks:
 
 | Task | Accuracy | Speed Ratio | Status | Improvement |
 |------|----------|-------------|--------|-------------|
@@ -228,25 +228,25 @@ Mappy's approximate nature has been proven **not to hurt ML performance** when u
 
 *Clustering accuracy varies by test data, but exact and approximate match perfectly.
 
-**Key Findings:**
+Key Findings:
 
-- ✅ **Perfect accuracy preservation** - All tasks maintain exact accuracy with approximate storage
-- ✅ **No degradation** - Mappy's 1% false positive rate doesn't impact ML task accuracy
-- ✅ **Production-ready** - All 4 ML tasks achieve excellent or acceptable performance
-- ✅ **Optimization techniques** - Cache-first strategy and vocabulary caching eliminate bottlenecks
+- ✅ Perfect accuracy preservation - All tasks maintain exact accuracy with approximate storage
+- ✅ No degradation - Mappy's 1% false positive rate doesn't impact ML task accuracy
+- ✅ Production-ready - All 4 ML tasks achieve excellent or acceptable performance
+- ✅ Optimization techniques - Cache-first strategy and vocabulary caching eliminate bottlenecks
 
-**Optimization Strategy:**
-The critical optimization was **moving mappy operations out of the hot path**:
+Optimization Strategy:
+The critical optimization was moving mappy operations out of the hot path:
 
-1. **Setup Phase:** Store in mappy, pre-decompress into cache
-2. **Hot Path:** Only ML computation (similarity, embedding, etc.)
-3. **Result:** Minimal overhead, excellent performance
+1. Setup Phase: Store in mappy, pre-decompress into cache
+2. Hot Path: Only ML computation (similarity, embedding, etc.)
+3. Result: Minimal overhead, excellent performance
 
-**Storage Efficiency:**
+Storage Efficiency:
 
-- **90% storage reduction** with Huffman compression
-- **Memory usage:** 8.74% of original size
-- **Compression ratio:** 0.0977 (9.77% of original)
+- 90% storage reduction with Huffman compression
+- Memory usage: 8.74% of original size
+- Compression ratio: 0.0977 (9.77% of original)
 
 For detailed ML benchmark results and optimization techniques, see the [Stilts ML Benchmarks documentation](https://git.sly.so/kade/stilts#ml-benchmarks).
 
@@ -271,7 +271,7 @@ cd ..
 
 ## Error Guarantees
 
-Maplets provide the **strong maplet property**:
+Maplets provide the strong maplet property:
 
 ```math
 m[k] = M[k] ⊕ (⊕ᵢ₌₁ˡ M[kᵢ])
@@ -281,13 +281,13 @@ Where `Pr[ℓ ≥ L] ≤ ε^L`, meaning even when wrong, the result is close to 
 
 ## Documentation
 
-- **[Technical Documentation](https://github.com/entropy-tamer/mappy/blob/main/docs/TECHNICAL_README.md)** - Comprehensive technical guide with architecture diagrams, API reference, and implementation details
-- **[Quotient Filter](https://github.com/entropy-tamer/mappy/blob/main/docs/QUOTIENT_FILTER.md)** - Complete guide to quotient filter features, testing, and Python integration
-- **[Documentation Index](https://github.com/entropy-tamer/mappy/blob/main/docs/DOCUMENTATION_INDEX.md)** - Comprehensive index of all documentation and resources
-- **[API Reference](https://github.com/entropy-tamer/mappy/blob/main/docs/API.md)** - Complete API reference and usage examples
-- **[Testing Guide](https://github.com/entropy-tamer/mappy/blob/main/docs/TESTING.md)** - Comprehensive testing guide for Python bindings
-- **[Benchmark Documentation](https://github.com/entropy-tamer/mappy/blob/main/mappy-core/benches/QUOTIENT_FILTER_BENCHMARKS.md)** - Detailed benchmark results and performance analysis
-- **[API Documentation](https://docs.rs/mappy-core)** - Auto-generated API documentation
+- [Technical Documentation](https://github.com/entropy-tamer/mappy/blob/main/docs/TECHNICAL_README.md) - Comprehensive technical guide with architecture diagrams, API reference, and implementation details
+- [Quotient Filter](https://github.com/entropy-tamer/mappy/blob/main/docs/QUOTIENT_FILTER.md) - Complete guide to quotient filter features, testing, and Python integration
+- [Documentation Index](https://github.com/entropy-tamer/mappy/blob/main/docs/DOCUMENTATION_INDEX.md) - Comprehensive index of all documentation and resources
+- [API Reference](https://github.com/entropy-tamer/mappy/blob/main/docs/API.md) - Complete API reference and usage examples
+- [Testing Guide](https://github.com/entropy-tamer/mappy/blob/main/docs/TESTING.md) - Comprehensive testing guide for Python bindings
+- [Benchmark Documentation](https://github.com/entropy-tamer/mappy/blob/main/mappy-core/benches/QUOTIENT_FILTER_BENCHMARKS.md) - Detailed benchmark results and performance analysis
+- [API Documentation](https://docs.rs/mappy-core) - Auto-generated API documentation
 
 ## License
 

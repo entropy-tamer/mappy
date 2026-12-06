@@ -20,19 +20,19 @@ The Quotient Filter feature provides enhanced slot finding capabilities with run
 
 ### Core Features
 
-- **Precise Slot Finding**: Locate exact storage slots considering runs and shifting
-- **Run Detection**: Handle quotient filter runs with multiple fingerprints
-- **Shifting Support**: Account for linear probing and slot shifting
-- **Debugging Support**: Inspect internal storage layout for optimization
-- **Performance Analysis**: Understand memory access patterns and cache behavior
+- Precise Slot Finding: Locate exact storage slots considering runs and shifting
+- Run Detection: Handle quotient filter runs with multiple fingerprints
+- Shifting Support: Account for linear probing and slot shifting
+- Debugging Support: Inspect internal storage layout for optimization
+- Performance Analysis: Understand memory access patterns and cache behavior
 
 ### Comprehensive Testing & Benchmarking
 
-- **62+ Test Cases**: Covering all edge cases and scenarios
-- **Performance Benchmarks**: Detailed benchmarks showing 10-60M operations/second
-- **Python Integration**: Full Python bindings for features
-- **Memory Analysis**: Space efficiency and memory optimization testing
-- **Concurrency Testing**: Thread-safe operations and race condition testing
+- 62+ Test Cases: Covering all edge cases and scenarios
+- Performance Benchmarks: Detailed benchmarks showing 10-60M operations/second
+- Python Integration: Full Python bindings for features
+- Memory Analysis: Space efficiency and memory optimization testing
+- Concurrency Testing: Thread-safe operations and race condition testing
 
 ## Installation
 
@@ -365,40 +365,40 @@ pip install -e . --features advanced-quotient-filter
 
 ### Python Features
 
-- **Slot Finding**: `find_slot_for_key()` method for both Maplet and Engine
-- **Error Handling**: Proper Python exceptions for invalid operations
-- **Performance**: Same high-performance as Rust implementation
-- **Concurrency**: Thread-safe operations in Python
-- **Memory Management**: Automatic cleanup and resource management
+- Slot Finding: `find_slot_for_key()` method for both Maplet and Engine
+- Error Handling: Proper Python exceptions for invalid operations
+- Performance: Same high-performance as Rust implementation
+- Concurrency: Thread-safe operations in Python
+- Memory Management: Automatic cleanup and resource management
 
 ### Python Test Suite
 
 The Python test suite includes:
 
-- **Basic Functionality**: Maplet and Engine operations
-- **Advanced Features**: Slot finding and run detection
-- **Performance Testing**: Benchmarking and memory analysis
-- **Concurrent Operations**: Multi-threaded testing
-- **Error Handling**: Exception handling and edge cases
+- Basic Functionality: Maplet and Engine operations
+- Advanced Features: Slot finding and run detection
+- Performance Testing: Benchmarking and memory analysis
+- Concurrent Operations: Multi-threaded testing
+- Error Handling: Exception handling and edge cases
 
 ## Performance Characteristics
 
 ### Key Performance Metrics
 
-- **Insert Performance**: 10-17 million operations/second
-- **Query Performance**: 16-45 million operations/second
-- **Delete Performance**: 4-8 million operations/second
-- **Slot Finding**: 24-61 million operations/second
-- **Memory Efficiency**: Linear scaling with 8 bytes/item overhead
-- **Cache Performance**: Optimized for sequential access patterns
+- Insert Performance: 10-17 million operations/second
+- Query Performance: 16-45 million operations/second
+- Delete Performance: 4-8 million operations/second
+- Slot Finding: 24-61 million operations/second
+- Memory Efficiency: Linear scaling with 8 bytes/item overhead
+- Cache Performance: Optimized for sequential access patterns
 
 ### Optimization Features
 
-- **Run Detection**: Efficient handling of quotient filter runs
-- **Shifting Support**: Optimized linear probing
-- **Memory Layout**: Cache-friendly data structures
-- **Concurrent Access**: Lock-free read operations
-- **Hash Function Selection**: Multiple hash functions for different use cases
+- Run Detection: Efficient handling of quotient filter runs
+- Shifting Support: Optimized linear probing
+- Memory Layout: Cache-friendly data structures
+- Concurrent Access: Lock-free read operations
+- Hash Function Selection: Multiple hash functions for different use cases
 
 ## Troubleshooting
 
@@ -503,7 +503,7 @@ MIT License - see LICENSE file for details.
 
 ## References
 
-- **Research Paper**: Bender, M. A., Conway, A., Farach-Colton, M., Johnson, R., & Pandey, P. (2025). Time To Replace Your Filter: How Maplets Simplify System Design.
-- **Quotient Filters**: Pandey et al. (2017b) - "A general-purpose counting filter: Making every bit count"
-- **Cuckoo Filters**: Fan et al. (2014) - "Cuckoo Filter: Practically Better Than Bloom"
-- **API Documentation**: [https://docs.rs/mappy-core](https://docs.rs/mappy-core)
+- Research Paper: Bender, M. A., Conway, A., Farach-Colton, M., Johnson, R., & Pandey, P. (2025). Time To Replace Your Filter: How Maplets Simplify System Design.
+- Quotient Filters: Pandey et al. (2017b) - "A general-purpose counting filter: Making every bit count"
+- Cuckoo Filters: Fan et al. (2014) - "Cuckoo Filter: Practically Better Than Bloom"
+- API Documentation: [https://docs.rs/mappy-core](https://docs.rs/mappy-core)

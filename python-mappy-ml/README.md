@@ -4,11 +4,11 @@ High-performance Rust-native ML data pipeline for mappy with image decoding and 
 
 ## Features
 
-- **Rust-native image decoding**: JPEG/PNG/raw bytes decoding using the `image` crate
-- **Zero-copy tensor export**: DLPack and libtorch support for efficient tensor sharing
-- **Async GPU transfer**: Non-blocking GPU transfers using PyTorch C API
-- **ML-optimized operators**: `ByteArrayOperator` and `VectorConcatOperator` for efficient data storage
-- **MappyMLDataset**: PyTorch Dataset that always returns `(tensor, label)` tuples (fixes MNIST unpacking issues)
+- Rust-native image decoding: JPEG/PNG/raw bytes decoding using the `image` crate
+- Zero-copy tensor export: DLPack and libtorch support for efficient tensor sharing
+- Async GPU transfer: Non-blocking GPU transfers using PyTorch C API
+- ML-optimized operators: `ByteArrayOperator` and `VectorConcatOperator` for efficient data storage
+- MappyMLDataset: PyTorch Dataset that always returns `(tensor, label)` tuples (fixes MNIST unpacking issues)
 
 ## Installation
 
@@ -52,7 +52,7 @@ image, label = dataset[0]
 
 PyTorch Dataset that loads data from mappy, decodes images in Rust, and returns zero-copy tensors.
 
-**Always returns `(tensor, int)` tuple** - fixes MNIST unpacking errors.
+Always returns a `(tensor, int)` tuple, which fixes MNIST unpacking errors.
 
 ### Image Decoding
 
@@ -67,9 +67,9 @@ PyTorch Dataset that loads data from mappy, decodes images in Rust, and returns 
 
 ## Performance
 
-- **>1.5× throughput** vs PIL+numpy+torch baseline for large batches
-- **Zero-copy** tensor creation via DLPack/libtorch
-- **Async GPU transfer** with pinned memory support
+- >1.5× throughput vs PIL+numpy+torch baseline for large batches
+- Zero-copy tensor creation via DLPack/libtorch
+- Async GPU transfer with pinned memory support
 
 ## Requirements
 

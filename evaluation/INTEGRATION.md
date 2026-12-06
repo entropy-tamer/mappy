@@ -9,11 +9,11 @@ This document describes the expanded validation system and benchmark infrastruct
 ### Validation Module (`validation.py`)
 
 Comprehensive validation for:
-- **Task configurations**: Validates task-specific parameters (batch size, epochs, dataset names, etc.)
-- **Maplet configuration**: Validates capacity, false positive rate, and dataset size compatibility
-- **DataLoader configuration**: Validates batch size, num_workers, and dataset compatibility
-- **Data format**: Validates data type compatibility for different tasks
-- **Benchmark configuration**: Validates complete benchmark setup
+- Task configurations: Validates task-specific parameters (batch size, epochs, dataset names, etc.)
+- Maplet configuration: Validates capacity, false positive rate, and dataset size compatibility
+- DataLoader configuration: Validates batch size, num_workers, and dataset compatibility
+- Data format: Validates data type compatibility for different tasks
+- Benchmark configuration: Validates complete benchmark setup
 
 ### Usage
 
@@ -36,8 +36,8 @@ if not result.is_valid:
 ### Benchmark Module (`benchmarks/dataset_comparison.py`)
 
 Compares mappy DataLoader against:
-- **Standard PyTorch DataLoader**: Baseline comparison
-- **HuggingFace datasets**: Alternative data loading approach
+- Standard PyTorch DataLoader: Baseline comparison
+- HuggingFace datasets: Alternative data loading approach
 
 ### Metrics Collected
 
@@ -65,11 +65,11 @@ results = run_dataset_comparison_benchmark(
 ### Analysis Module (`benchmarks/analysis.py`)
 
 Provides:
-- **Statistical summary**: Mean, std, min, max, median for all metrics
-- **Performance comparisons**: Ratios and improvements vs baseline
-- **Statistical tests**: T-test approximations for significance
-- **Insights**: Human-readable recommendations
-- **Visualizations**: Plotly charts for throughput, memory, latency
+- Statistical summary: Mean, std, min, max, median for all metrics
+- Performance comparisons: Ratios and improvements vs baseline
+- Statistical tests: T-test approximations for significance
+- Insights: Human-readable recommendations
+- Visualizations: Plotly charts for throughput, memory, latency
 
 ### Usage
 

@@ -24,7 +24,7 @@ systemctl --user stop remi-daemon.service remi-watcher.service
 systemctl --user start remi-watcher.service remi-daemon.service
 ```
 
-On the mesh, [compact-mappy-aof.yml](file:///home/kade/ansible/playbooks/compact-mappy-aof.yml) wraps the whole window and waits for the wg0 health endpoint after restart.
+In a deployment, the `compact-mappy-aof.yml` playbook wraps the whole window and waits for the WireGuard health endpoint after restart.
 
 The command prints one report line with these fields:
 

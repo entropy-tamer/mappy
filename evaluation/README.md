@@ -6,11 +6,11 @@ Comprehensive evaluation suite for testing `mappy` as a PyTorch DataLoader acros
 
 This evaluation suite provides:
 
-- **PyTorch DataLoader Integration**: Seamless integration with PyTorch's DataLoader API
-- **Multiple ML Tasks**: Image classification, NLP, recommendation systems, image diffusion, image captioning
-- **Comprehensive Metrics**: Throughput, latency, memory, GPU utilization, and accuracy tracking
-- **Comparison Benchmarks**: Compare mappy vs standard DataLoader performance
-- **Rich Reporting**: HTML and JSON reports with interactive visualizations
+- PyTorch DataLoader integration: works with PyTorch's DataLoader API
+- Multiple ML Tasks: Image classification, NLP, recommendation systems, image diffusion, image captioning
+- Comprehensive Metrics: Throughput, latency, memory, GPU utilization, and accuracy tracking
+- Comparison Benchmarks: Compare mappy vs standard DataLoader performance
+- Rich Reporting: HTML and JSON reports with interactive visualizations
 
 ## Installation
 
@@ -107,40 +107,40 @@ results = runner.run_all_tasks(task_configs=task_configs)
 
 ### Core Components
 
-- **`dataloader.py`**: PyTorch DataLoader wrapper with caching support
-- **`metrics.py`**: Comprehensive metrics collection
-- **`benchmark_runner.py`**: Orchestration and task management
-- **`reporting.py`**: HTML/JSON report generation
+- `dataloader.py`: PyTorch DataLoader wrapper with caching support
+- `metrics.py`: Comprehensive metrics collection
+- `benchmark_runner.py`: Orchestration and task management
+- `reporting.py`: HTML/JSON report generation
 
 ### Task Implementations
 
-- **`tasks/image_classification.py`**: Image classification tasks
-- **`tasks/nlp_tasks.py`**: NLP tasks (classification, language modeling)
-- **`tasks/recommendation.py`**: Recommendation systems
-- **`tasks/image_diffusion.py`**: Image diffusion training
-- **`tasks/image_captioning.py`**: Image captioning
+- `tasks/image_classification.py`: Image classification tasks
+- `tasks/nlp_tasks.py`: NLP tasks (classification, language modeling)
+- `tasks/recommendation.py`: Recommendation systems
+- `tasks/image_diffusion.py`: Image diffusion training
+- `tasks/image_captioning.py`: Image captioning
 
 ### Utilities
 
-- **`utils/data_utils.py`**: Data preprocessing helpers
-- **`utils/gpu_utils.py`**: GPU monitoring utilities
+- `utils/data_utils.py`: Data preprocessing helpers
+- `utils/gpu_utils.py`: GPU monitoring utilities
 
 ## Metrics Collected
 
 ### Performance Metrics
 
-- **Throughput**: Samples/second, batches/second
-- **Latency**: First batch time, average batch time, min/max batch times
-- **Memory**: Peak memory, average memory, memory per sample
-- **GPU**: Utilization percentage, memory usage, idle time
+- Throughput: Samples/second, batches/second
+- Latency: First batch time, average batch time, min/max batch times
+- Memory: Peak memory, average memory, memory per sample
+- GPU: Utilization percentage, memory usage, idle time
 
 ### Accuracy Metrics
 
-- **Classification**: Accuracy, precision, recall, F1 score
-- **Language Modeling**: Perplexity
-- **Captioning**: BLEU, METEOR, CIDEr scores
-- **Diffusion**: FID score (proxy)
-- **Recommendation**: RMSE, precision@k, recall@k
+- Classification: Accuracy, precision, recall, F1 score
+- Language Modeling: Perplexity
+- Captioning: BLEU, METEOR, CIDEr scores
+- Diffusion: FID score (proxy)
+- Recommendation: RMSE, precision@k, recall@k
 
 ### DataLoader Metrics
 
@@ -153,9 +153,9 @@ results = runner.run_all_tasks(task_configs=task_configs)
 
 Following the stilts optimization pattern:
 
-1. **Cache-First Strategy**: Pre-decompress and cache all data before training
-2. **Move Mappy Out of Hot Path**: Only use mappy for storage, not during training
-3. **Efficient Batch Processing**: Support variable batch sizes and dynamic batching
+1. Cache-First Strategy: Pre-decompress and cache all data before training
+2. Move Mappy Out of Hot Path: Only use mappy for storage, not during training
+3. Efficient Batch Processing: Support variable batch sizes and dynamic batching
 
 This ensures minimal overhead while maintaining the benefits of mappy's approximate storage.
 
@@ -163,8 +163,8 @@ This ensures minimal overhead while maintaining the benefits of mappy's approxim
 
 Reports are generated in both HTML and JSON formats:
 
-- **HTML Reports**: Interactive visualizations with Plotly charts
-- **JSON Reports**: Machine-readable format for programmatic analysis
+- HTML Reports: Interactive visualizations with Plotly charts
+- JSON Reports: Machine-readable format for programmatic analysis
 
 Reports include:
 

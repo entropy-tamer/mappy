@@ -21,7 +21,7 @@ pytest test_mappy_python.py --cov=mappy_python --cov-report=html
 
 The main test suite with complete coverage of all mappy-python functionalities:
 
-- **TestPyMaplet**: Tests for PyMaplet class
+- TestPyMaplet: Tests for PyMaplet class
   - Creation and initialization
   - Insert, query, contains operations
   - Length and emptiness checks
@@ -29,13 +29,13 @@ The main test suite with complete coverage of all mappy-python functionalities:
   - Slot finding (quotient filter features)
   - Unicode and edge case handling
 
-- **TestPyEngineConfig**: Tests for configuration
+- TestPyEngineConfig: Tests for configuration
   - Default and custom configurations
   - All persistence modes
   - Property modification
   - Invalid configurations
 
-- **TestPyEngine**: Tests for PyEngine class
+- TestPyEngine: Tests for PyEngine class
   - Basic CRUD operations
   - TTL (Time-To-Live) operations
   - Statistics and monitoring
@@ -43,26 +43,26 @@ The main test suite with complete coverage of all mappy-python functionalities:
   - Persistence modes
   - Slot finding (quotient filter features)
 
-- **TestPersistence**: Tests for persistence features
+- TestPersistence: Tests for persistence features
   - Disk persistence (with note on maplet-first design behavior)
   - AOF persistence
   - Hybrid persistence
 
-- **TestTTL**: Tests for TTL features
+- TestTTL: Tests for TTL features
   - Expiration handling
   - TTL extension
   - Cleanup intervals
 
-- **TestConcurrency**: Tests for concurrent operations
+- TestConcurrency: Tests for concurrent operations
   - Thread-safe insertions
   - Concurrent engine operations
 
-- **TestPerformance**: Performance benchmarks
+- TestPerformance: Performance benchmarks
   - Insertion performance
   - Query performance
   - Slot finding performance
 
-- **TestEdgeCases**: Edge cases and error handling
+- TestEdgeCases: Edge cases and error handling
   - Invalid parameters
   - Special characters
   - Large values
@@ -237,13 +237,13 @@ When contributing tests:
 
 Current test coverage:
 
-- **PyMaplet**: ~20 tests
-- **PyEngine**: ~30 tests
-- **PyEngineConfig**: ~10 tests
-- **Persistence**: ~5 tests
-- **TTL**: ~5 tests
-- **Concurrency**: ~2 tests
-- **Performance**: ~5 tests
-- **Edge Cases**: ~10 tests
+- PyMaplet: ~20 tests
+- PyEngine: ~30 tests
+- PyEngineConfig: ~10 tests
+- Persistence: ~5 tests
+- TTL: ~5 tests
+- Concurrency: ~2 tests
+- Performance: ~5 tests
+- Edge Cases: ~10 tests
 
-**Total**: ~90+ comprehensive tests
+Total: ~90+ comprehensive tests
