@@ -1,6 +1,6 @@
 # Mappy
 
-![A red fox in a forest, holding a map divided into rectangular sections. The word MAPPY is drawn in large orange letters.](docs/mappy_header_text.webp)
+![A red fox cartographer in a lantern-lit forest den, holding up a map divided into rectangular sections, with the MAPPY wordmark lettered at the top right.](docs/mappy_header_text.webp)
 
 Mappy is a Rust implementation of **maplets**, the approximate key-value structure described by Bender, Conway, Farach-Colton, Johnson and Pandey in *Time To Replace Your Filter: How Maplets Simplify System Design*. A maplet keeps a fingerprint of each key alongside its value, at `O(log 1/ε + v)` bits per item for false-positive rate ε and value size v; a Bloom filter needs `O(log 1/ε)` bits for the key alone, so the extra cost is the value. Reads are fast and usually exact; when two fingerprints collide, the value returned is the true value combined with the colliding values through an associative operator the application supplies. For a counter the value can only be too large; for a set it can only be a superset; for a maximum it can only be an upper bound. That is the one-sided error the paper promises, and it is why an approximate structure can still answer value queries.
 
