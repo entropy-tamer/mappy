@@ -23,7 +23,7 @@ Mappy is a production-ready Rust implementation of maplets - a novel data struct
 
 Traditional filters (Bloom, Cuckoo, Quotient) only support set membership queries. However, many applications need to associate values with keys. Maplets solve this fundamental mismatch by providing:
 
-- Space Efficiency: `O(log 1/ε + v)` bits per item where ε is false-positive rate and v is value size
+- Space Efficiency: $O(\log 1/\varepsilon + v)$ bits per item where $\varepsilon$ is false-positive rate and $v$ is value size
 - One-Sided Errors: Guarantees `M[k] ≺ m[k]` for application-specific ordering relations
 - Value Support: Native key-value associations with configurable merge operators
 - Strong Maplet Property: Even when wrong, results are "close to right" with high probability
@@ -32,11 +32,11 @@ Traditional filters (Bloom, Cuckoo, Quotient) only support set membership querie
 
 For a maplet `m` representing map `M`, the strong maplet property guarantees:
 
-```math
-m[k] = M[k] ⊕ (⊕ᵢ₌₁ˡ M[kᵢ])
-```
+$$
+m[k] = M[k] \oplus \left(\bigoplus_{i=1}^{\ell} M[k_i]\right)
+$$
 
-Where `Pr[ℓ ≥ L] ≤ ε^L`, meaning the probability of having `ℓ` extra values falls off exponentially.
+Where $\Pr[\ell \ge L] \le \varepsilon^L$, meaning the probability of having `ℓ` extra values falls off exponentially.
 
 ## Architecture
 
@@ -540,19 +540,19 @@ Maplets are built from perfect-hashing filters using the following technique:
 
 ### Space Complexity
 
-For a maplet with `n` items, false-positive rate `ε`, and value size `v` bits:
+For a maplet with $n$ items, false-positive rate $\varepsilon$, and value size $v$ bits:
 
-- Total Space: `O(n × (log 1/ε + v))` bits
-- Per-Item Overhead: `log 1/ε` bits for fingerprinting + `v` bits for value
+- Total Space: $O(n \times (\log 1/\varepsilon + v))$ bits
+- Per-Item Overhead: $\log 1/\varepsilon$ bits for fingerprinting + `v` bits for value
 - Memory Efficiency: 20-50% reduction vs HashMap for typical workloads
 
 ### Error Analysis
 
 The error rate is bounded by the hash collision probability:
 
-```math
-Pr[m[k] ≠ M[k]] ≤ Pr[∃k' ≠ k: h(k') = h(k)] ≤ ε
-```
+$$
+\Pr[m[k] \ne M[k]] \le \Pr[\exists k' \ne k : h(k') = h(k)] \le \varepsilon
+$$
 
 The strong maplet property provides additional guarantees about error magnitude.
 
@@ -884,24 +884,24 @@ Mappy is based on the groundbreaking research paper "Time To Replace Your Filter
 
 The research establishes several key theoretical results:
 
-Space Complexity: For a maplet with `n` items, false-positive rate `ε`, and value size `v` bits:
+Space Complexity: For a maplet with $n$ items, false-positive rate $\varepsilon$, and value size $v$ bits:
 
-- Total space: `O(n × (log 1/ε + v))` bits
-- Per-item overhead: `log 1/ε` bits for fingerprinting + `v` bits for value
+- Total space: $O(n \times (\log 1/\varepsilon + v))$ bits
+- Per-item overhead: $\log 1/\varepsilon$ bits for fingerprinting + `v` bits for value
 
 Error Bounds: The error rate is bounded by hash collision probability:
 
-```math
-Pr[m[k] ≠ M[k]] ≤ Pr[∃k' ≠ k: h(k') = h(k)] ≤ ε
-```
+$$
+\Pr[m[k] \ne M[k]] \le \Pr[\exists k' \ne k : h(k') = h(k)] \le \varepsilon
+$$
 
 Strong Maplet Property: Even when wrong, results are close to correct:
 
-```math
-m[k] = M[k] ⊕ (⊕ᵢ₌₁ˡ M[kᵢ])
-```
+$$
+m[k] = M[k] \oplus \left(\bigoplus_{i=1}^{\ell} M[k_i]\right)
+$$
 
-Where `Pr[ℓ ≥ L] ≤ ε^L`, meaning error magnitude falls off exponentially.
+Where $\Pr[\ell \ge L] \le \varepsilon^L$, meaning error magnitude falls off exponentially.
 
 #### Case Study Results
 
@@ -916,7 +916,7 @@ SplinterDB (LSM Storage):
 Squeakr (K-mer Counting):
 
 - Order-of-magnitude faster than Bloom filter + HashMap
-- 4× faster construction time
+- $4\times$ faster construction time
 - Native counting without dual data structures
 
 Mantis (Genomic Search):

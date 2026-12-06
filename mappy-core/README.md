@@ -8,7 +8,7 @@ Maplets provide the same space benefits as filters while natively supporting key
 
 ## Key Features
 
-- Space Efficiency: Achieves `O(log 1/ε + v)` bits per item where ε is the false-positive rate and v is the value size
+- Space Efficiency: Achieves $O(\log 1/\varepsilon + v)$ bits per item where $\varepsilon$ is the false-positive rate and $v$ is the value size
 - Value Support: Native key-value associations with configurable merge operators
 - One-Sided Errors: Guarantees `M[k] ≺ m[k]` for application-specific ordering relations
 - Deletion Support: Full support for removing key-value pairs
@@ -22,10 +22,10 @@ Maplets provide the same space benefits as filters while natively supporting key
 
 The implementation follows a multi-crate workspace structure:
 
-- mappy-core: Core maplet data structure implementation
-- mappy-client: Client library for Rust applications
-- mappy-python: Python bindings via PyO3
-- mappy-server: HTTP server for network access to Mappy service
+- `mappy-core` holds the core maplet data structure.
+- `mappy-client` is the client library for Rust applications.
+- `mappy-python` provides the Python bindings via PyO3.
+- `mappy-server` is the HTTP server for network access to the Mappy service.
 
 ## Quick Start
 
@@ -211,7 +211,7 @@ Our comprehensive benchmarks show Mappy significantly outperforms Redis for appr
 
 - Query Throughput: 200-300x faster than Redis for insert operations
 - Memory Efficiency: Space-efficient design with configurable false-positive rates
-- Error Control: False-positive rate within 1.5x of configured ε
+- Error Control: False-positive rate within $1.5\times$ of configured $\varepsilon$
 - Cache Performance: Optimized for sequential access patterns
 - Concurrent Access: Thread-safe operations with stable performance under load
 
@@ -273,11 +273,11 @@ cd ..
 
 Maplets provide the strong maplet property:
 
-```math
-m[k] = M[k] ⊕ (⊕ᵢ₌₁ˡ M[kᵢ])
-```
+$$
+m[k] = M[k] \oplus \left(\bigoplus_{i=1}^{\ell} M[k_i]\right)
+$$
 
-Where `Pr[ℓ ≥ L] ≤ ε^L`, meaning even when wrong, the result is close to correct.
+Where $\Pr[\ell \ge L] \le \varepsilon^L$, meaning even when wrong, the value it returns stays close to the true one.
 
 ## Documentation
 

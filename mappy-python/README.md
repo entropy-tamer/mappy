@@ -48,7 +48,7 @@ Mappy is a revolutionary data structure that provides space-efficient approximat
 
 ### Key Features
 
-- 🎯 Space Efficiency: `O(log 1/ε + v)` bits per item where ε is false-positive rate and v is value size
+- 🎯 Space Efficiency: $O(\log 1/\varepsilon + v)$ bits per item where $\varepsilon$ is false-positive rate and $v$ is value size
 - 🔗 Value Support: Native key-value associations with configurable merge operators
 - ⚡ High Performance: 10-60M operations/second with Rust-powered backend
 - 🛡️ One-Sided Errors: Guarantees `M[k] ≺ m[k]` for application-specific ordering relations
@@ -62,11 +62,11 @@ Mappy is a revolutionary data structure that provides space-efficient approximat
 
 Maplets provide the strong maplet property:
 
-```math
-m[k] = M[k] ⊕ (⊕ᵢ₌₁ˡ M[kᵢ])
-```
+$$
+m[k] = M[k] \oplus \left(\bigoplus_{i=1}^{\ell} M[k_i]\right)
+$$
 
-Where `Pr[ℓ ≥ L] ≤ ε^L`, meaning even when wrong, the result is close to correct.
+Where $\Pr[\ell \ge L] \le \varepsilon^L$, meaning even when wrong, the value it returns stays close to the true one.
 
 ## 🏗️ Architecture
 
@@ -299,7 +299,7 @@ export PYTHONPATH="$(pwd)/target/release"
 python3 -m unittest -v examples/test_answer_cache.py
 ```
 
-The `disk` persistence mode has a stricter restart rule documented below: stored keys can be listed, but a fresh engine's maplet does not admit them until they are re-inserted. `hybrid` and `aof` restore membership in this binding, which is why the answer-cache example uses `hybrid`.
+The `disk` persistence mode has a stricter restart rule documented below: stored keys can be listed, but a fresh engine's maplet does not admit them until they are re-inserted. `hybrid` and `aof` restore membership in this binding, which is why the example cache uses `hybrid`.
 
 ### PyEngineStats
 

@@ -6,7 +6,7 @@ An HTTP proxy service that provides a TCP endpoint for the Mappy service. This s
 
 This service acts as a translation layer between HTTP clients and the Mappy service. The Mappy service communicates over Unix domain sockets for security and performance, which makes it inaccessible to external TCP clients. The proxy solves this by listening on a TCP port and forwarding HTTP requests to the Mappy service via the mappy-client library.
 
-The proxy accepts HTTP requests on a configurable TCP port, extracts the method, path, headers, and body, then uses the mappy-client to communicate with the Mappy service over its Unix socket. The response from Mappy is returned to the HTTP client with appropriate headers.
+The proxy accepts HTTP requests on a configurable TCP port, extracts the method and path along with the headers and body, then uses the mappy-client to communicate with the Mappy service over its Unix socket. The response from Mappy is returned to the HTTP client with appropriate headers.
 
 ## Architecture Overview
 
@@ -107,7 +107,7 @@ sequenceDiagram
     P->>C: HTTP 200 OK with body
 ```
 
-The proxy uses the mappy-client library to handle the Unix socket communication. This abstraction simplifies the proxy implementation and ensures consistent protocol handling. The client is configured with the Unix socket path and provides a simple request method that takes the HTTP method, path, and optional body.
+The proxy uses the mappy-client library to handle the Unix socket communication. This abstraction simplifies the proxy implementation and ensures consistent protocol handling. The client is configured with the Unix socket path and provides a simple request method that takes the HTTP method and path, with an optional body.
 
 Request body handling uses the `http-body-util` crate to collect the complete body from the incoming request. The body is then passed to the mappy-client as a byte slice. Empty bodies are represented as `None` to optimize the request.
 
@@ -141,9 +141,9 @@ graph TB
     style I fill:#e1ffe1
 ```
 
-When a request arrives, Axum routes it through the CORS layer first. The proxy handler then extracts the HTTP method, URI, path, and headers from the request. The request body is collected using the `http-body-util` crate, which handles streaming bodies and converts them to a byte buffer.
+When a request arrives, Axum routes it through the CORS layer first. The proxy handler then extracts the HTTP method and URI along with the headers and path from the request. The request body is collected using the `http-body-util` crate, which handles streaming bodies and converts them to a byte buffer.
 
-The handler creates a mappy-client instance configured with the Unix socket path from the environment. The client handles the connection to the Unix socket and protocol translation. The request is forwarded to Mappy with the method, path, and optional body.
+The handler creates a mappy-client instance configured with the Unix socket path from the environment. The client handles the connection to the Unix socket and protocol translation. The request is forwarded to Mappy with the method and path plus an optional body.
 
 When Mappy returns the response bytes, the proxy converts them to a UTF-8 string and builds an HTTP response with a 200 status code. The response includes the original `accept` header to preserve content negotiation. Any errors during this process result in a 502 Bad Gateway response to the client.
 

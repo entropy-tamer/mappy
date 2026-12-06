@@ -116,7 +116,7 @@
     "self_label": 0.0,
     "stage_direction": 0.0,
     "tellwords": 0.0,
-    "triad": 1.91,
+    "triad": 1.88,
     "warrant_tail": 0.0
   },
   "docs/TESTING.md": {
@@ -153,7 +153,7 @@
     "retract_lead": 0.0,
     "rhet_neg": 0.0,
     "self_correct": 0.0,
-    "self_label": 2.97,
+    "self_label": 0.0,
     "stage_direction": 0.0,
     "tellwords": 0.0,
     "triad": 0.0,
@@ -176,7 +176,7 @@
     "self_label": 0.0,
     "stage_direction": 0.0,
     "tellwords": 0.0,
-    "triad": 3.73,
+    "triad": 0.0,
     "warrant_tail": 0.0
   },
   "evaluation/README.md": {
@@ -240,7 +240,7 @@
     "warrant_tail": 0.0
   },
   "mappy-core/README.md": {
-    "aphorism": 1.06,
+    "aphorism": 0.0,
     "assumed_antithesis": 0.0,
     "bold_lead_lines": 0.0,
     "bold_spans": 0.0,
@@ -253,10 +253,10 @@
     "retract_lead": 0.0,
     "rhet_neg": 0.0,
     "self_correct": 0.0,
-    "self_label": 2.12,
+    "self_label": 0.0,
     "stage_direction": 0.0,
     "tellwords": 0.0,
-    "triad": 1.06,
+    "triad": 1.04,
     "warrant_tail": 0.0
   },
   "mappy-core/benches/QUOTIENT_FILTER_BENCHMARKS.md": {
@@ -336,7 +336,7 @@
     "self_label": 0.0,
     "stage_direction": 0.0,
     "tellwords": 0.0,
-    "triad": 4.04,
+    "triad": 0.0,
     "warrant_tail": 0.0
   },
   "mappy-python-client/README.md": {
@@ -360,7 +360,7 @@
     "warrant_tail": 0.0
   },
   "mappy-python/README.md": {
-    "aphorism": 1.77,
+    "aphorism": 0.0,
     "assumed_antithesis": 0.0,
     "bold_lead_lines": 0.0,
     "bold_spans": 0.0,
@@ -376,7 +376,7 @@
     "self_label": 0.0,
     "stage_direction": 0.0,
     "tellwords": 0.0,
-    "triad": 1.77,
+    "triad": 1.75,
     "warrant_tail": 0.0
   },
   "mappy-server/README.md": {

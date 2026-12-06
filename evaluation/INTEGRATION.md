@@ -11,7 +11,7 @@ This document describes the expanded validation system and benchmark infrastruct
 Comprehensive validation for:
 - Task configurations: Validates task-specific parameters (batch size, epochs, dataset names, etc.)
 - Maplet configuration: Validates capacity, false positive rate, and dataset size compatibility
-- DataLoader configuration: Validates batch size, num_workers, and dataset compatibility
+- DataLoader configuration: Validates batch size and worker count against the dataset
 - Data format: Validates data type compatibility for different tasks
 - Benchmark configuration: Validates complete benchmark setup
 

@@ -161,16 +161,16 @@ cargo bench --bench maplet_vs_std -- --warm-up-time 10
 
 #### Insert Operations
 
-- HashMap: Fastest for small datasets, O(1) average case
-- BTreeMap: Slower than HashMap, O(log n) guaranteed
+- HashMap: Fastest for small datasets, $O(1)$ average case
+- BTreeMap: Slower than HashMap, $O(\log n)$ guaranteed
 - Maplet: Competitive with HashMap, space-efficient
 - Storage Backends: Memory > Hybrid > AOF > Disk
 
 #### Query Operations
 
-- HashMap: O(1) average case, fastest for exact matches
-- BTreeMap: O(log n) guaranteed, good for range queries
-- Maplet: O(1) average case, may have false positives
+- HashMap: $O(1)$ average case, fastest for exact matches
+- BTreeMap: $O(\log n)$ guaranteed, good for range queries
+- Maplet: $O(1)$ average case, may have false positives
 - Storage Backends: Memory > Hybrid > AOF > Disk
 
 #### Memory Usage

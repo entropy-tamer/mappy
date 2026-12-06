@@ -67,7 +67,7 @@ Always returns a `(tensor, int)` tuple, which fixes MNIST unpacking errors.
 
 ## Performance
 
-- >1.5× throughput vs PIL+numpy+torch baseline for large batches
+- $> 1.5\times$ throughput vs PIL+numpy+torch baseline for large batches
 - Zero-copy tensor creation via DLPack/libtorch
 - Async GPU transfer with pinned memory support
 

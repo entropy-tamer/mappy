@@ -9,9 +9,7 @@ All critical issues identified in the evaluation have been systematically fixed.
 ### 1. ✅ mappy_python API Usage
 Issue: Using `PyMaplet` with `PyVectorOperator()` which doesn't support vector operations.
 
-Fix: Changed all task files to use:
-- `mappy_python.Maplet()` instead of `mappy_python.PyMaplet()`
-- `mappy_python.VectorOperator()` instead of `mappy_python.PyVectorOperator()`
+Fix: All task files now use `mappy_python.Maplet()` in place of `mappy_python.PyMaplet()`, and `mappy_python.VectorOperator()` in place of `mappy_python.PyVectorOperator()`.
 
 Files fixed:
 - `tasks/image_classification.py`
