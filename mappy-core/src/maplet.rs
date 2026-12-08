@@ -122,9 +122,13 @@ where
         Self: Send + Sync,
     {
         let current_len = *self.len.read().await;
-        if current_len >= self.config.capacity {
+        // Compare against the filter's real capacity: `resize` cannot update
+        // `config.capacity` through `&self`, so the config value goes stale after
+        // the first growth and would keep asking for the same size forever.
+        let current_capacity = self.filter.read().await.capacity();
+        if current_len >= current_capacity {
             if self.config.auto_resize {
-                Arc::clone(&self).resize(self.config.capacity * 2).await?;
+                Arc::clone(&self).resize(current_capacity * 2).await?;
             } else {
                 return Err(MapletError::CapacityExceeded);
             }
@@ -372,7 +376,8 @@ where
     where
         Self: Send + Sync,
     {
-        if new_capacity <= self.config.capacity {
+        let current_capacity = self.filter.read().await.capacity();
+        if new_capacity <= current_capacity {
             return Err(MapletError::ResizeFailed(
                 "New capacity must be larger".to_string(),
             ));
@@ -381,10 +386,20 @@ where
         // Create new filter with larger capacity
         let fingerprint_bits =
             FingerprintHasher::optimal_fingerprint_size(self.config.false_positive_rate);
-        let new_filter =
+        let mut new_filter =
             QuotientFilter::new(new_capacity, fingerprint_bits, HashFunction::default())?;
 
-        // Replace the filter and resize values array
+        // A fresh filter is empty, so every key already stored has to be replayed
+        // into it. The values map holds one full fingerprint per live key and is
+        // the only record of them; dropping it would turn every key into a false
+        // negative (and auto-resize calls this on the insert path).
+        let values_guard = self.values.read().await;
+        for &fingerprint in values_guard.keys() {
+            new_filter.insert(fingerprint)?;
+        }
+        drop(values_guard);
+
+        // Replace the filter; the values map needs no resizing of its own.
         {
             let mut filter_guard = self.filter.write().await;
             *filter_guard = new_filter;

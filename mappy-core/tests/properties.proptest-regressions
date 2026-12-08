@@ -1,0 +1,11 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc 50d97e9a42c822f2f656ce245115f9e6b1ff7043ee3864be0e6ae92894e1f2cf # shrinks to capacity = 1, rate = NaN, max_load = 1.189955856035015e-308
+cc 183b46258e38775d8589abd84d793abea28624258f8bdeb62f8830110201ab57 # shrinks to capacity = 1, ops = [Insert("a")]
+cc 6777cd03e0347992635aff5fcb656023547d5175aeb5d5b7ea951bef74f522b2 # shrinks to capacity = 1, ops = [Insert("b"), Insert("a")]
+cc d27546951d7efd7c68ba6e3b0a7c48d266cb62c6522264d5a0418a96b3035789 # shrinks to capacity = 1, ops = [Resize(11), Insert("d"), Remove("d"), Remove("a"), Remove("b"), Insert("d"), Insert("a"), Contains("a"), Resize(41), Resize(2)]
+cc 7450a295c12e80cf44266f17d93d0a826452f26b2cb7fb0f1cbb9cb9714af4bd # shrinks to capacity = 1, ops = [Insert("a"), Insert("b"), Resize(31), Insert("c"), Contains("b"), Resize(3), Resize(57)]

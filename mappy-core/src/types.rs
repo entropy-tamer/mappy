@@ -170,11 +170,17 @@ impl MapletConfig {
             return Err(MapletError::InvalidCapacity(self.capacity));
         }
 
-        if self.false_positive_rate <= 0.0 || self.false_positive_rate >= 1.0 {
+        if !self.false_positive_rate.is_finite()
+            || self.false_positive_rate <= 0.0
+            || self.false_positive_rate >= 1.0
+        {
             return Err(MapletError::InvalidErrorRate(self.false_positive_rate));
         }
 
-        if self.max_load_factor <= 0.0 || self.max_load_factor > 1.0 {
+        if !self.max_load_factor.is_finite()
+            || self.max_load_factor <= 0.0
+            || self.max_load_factor > 1.0
+        {
             return Err(MapletError::InvalidErrorRate(self.max_load_factor));
         }
 
