@@ -7,7 +7,7 @@ use async_lock::RwLock;
 use async_trait::async_trait;
 use dashmap::DashMap;
 use serde_json;
-use std::collections::HashMap;
+use std::collections::{BTreeMap, HashMap};
 use std::fs::{File, OpenOptions};
 use std::io::{BufRead, BufReader, BufWriter, Write};
 use std::path::{Path, PathBuf};
@@ -38,6 +38,30 @@ enum AOFEntry {
     Delete { key: String },
 }
 
+/// Feed each intact entry on one AOF line to `apply`, in order, and stop at
+/// the first malformed record.
+///
+/// Replay and compaction both go through here so they agree on what counts
+/// as a valid entry: a concurrent appender can leave two complete JSON
+/// objects on one line, and a truncated record only discards what follows it.
+fn apply_entries(
+    line: &str,
+    mut apply: impl FnMut(AOFEntry),
+) -> (usize, Option<serde_json::Error>) {
+    let mut entries = serde_json::Deserializer::from_str(line).into_iter::<AOFEntry>();
+    let mut applied = 0usize;
+    loop {
+        match entries.next() {
+            Some(Ok(entry)) => {
+                apply(entry);
+                applied += 1;
+            }
+            Some(Err(error)) => return (applied, Some(error)),
+            None => return (applied, None),
+        }
+    }
+}
+
 /// Replay every intact entry on one AOF line.
 ///
 /// A concurrent appender can leave two complete JSON objects on one line when
@@ -45,24 +69,16 @@ enum AOFEntry {
 /// replays both. A genuinely broken line is skipped with a warning: one bad
 /// record must not make the whole log unavailable.
 pub(crate) fn apply_aof_line(cache: &DashMap<String, Vec<u8>>, line: &str) {
-    let mut entries = serde_json::Deserializer::from_str(line).into_iter::<AOFEntry>();
-    let mut applied = 0usize;
-    loop {
-        match entries.next() {
-            Some(Ok(AOFEntry::Set { key, value })) => {
-                cache.insert(key, value);
-                applied += 1;
-            }
-            Some(Ok(AOFEntry::Delete { key })) => {
-                cache.remove(&key);
-                applied += 1;
-            }
-            Some(Err(e)) => {
-                tracing::warn!(error = %e, "skipping malformed AOF entry");
-                break;
-            }
-            None => break,
+    let (applied, error) = apply_entries(line, |entry| match entry {
+        AOFEntry::Set { key, value } => {
+            cache.insert(key, value);
         }
+        AOFEntry::Delete { key } => {
+            cache.remove(&key);
+        }
+    });
+    if let Some(error) = error {
+        tracing::warn!(error = %error, "skipping malformed AOF entry");
     }
     if applied == 0 {
         tracing::warn!("skipping unparseable AOF line");
@@ -251,18 +267,6 @@ pub struct AofCompactionReport {
     pub tombstones_dropped: u64,
 }
 
-#[derive(serde::Deserialize)]
-enum CompactionEntry {
-    Set {
-        key: String,
-        #[allow(dead_code)]
-        value: serde::de::IgnoredAny,
-    },
-    Delete {
-        key: String,
-    },
-}
-
 struct LiveOffsets {
     by_key: HashMap<String, u64>,
     records_read: u64,
@@ -293,26 +297,22 @@ fn scan_live_offsets(path: &Path) -> MapletResult<LiveOffsets> {
             continue;
         }
 
-        let Ok(entry) = serde_json::from_str::<CompactionEntry>(&line) else {
-            // One damaged record must not make the whole log uncompactable.
-            // Dropping it is conservative: a skipped delete only leaves an
-            // extra (harmless) cached value behind.
-            tracing::warn!(
-                byte_offset = offset,
-                "skipping malformed AOF line during compaction"
-            );
-            offset += read as u64;
-            continue;
-        };
-        records_read += 1;
-        match entry {
-            CompactionEntry::Set { key, value: _ } => {
+        let (applied, error) = apply_entries(&line, |entry| match entry {
+            AOFEntry::Set { key, .. } => {
                 by_key.insert(key, offset);
             }
-            CompactionEntry::Delete { key } => {
+            AOFEntry::Delete { key } => {
                 by_key.remove(&key);
                 tombstones_dropped += 1;
             }
+        });
+        records_read += applied as u64;
+        if let Some(error) = error {
+            tracing::warn!(
+                byte_offset = offset,
+                error = %error,
+                "stopping at malformed AOF entry; later lines still load"
+            );
         }
         offset += read as u64;
     }
@@ -322,6 +322,40 @@ fn scan_live_offsets(path: &Path) -> MapletResult<LiveOffsets> {
         records_read,
         tombstones_dropped,
     })
+}
+
+/// Rewrite one kept line as just the records that still belong to the final
+/// state, one `Set` per surviving key, and hand back the bytes and their
+/// record count.
+///
+/// A line can hold several concatenated records and a record for a key that a
+/// later line overwrites or deletes. Copying the raw line would resurrect
+/// those keys, so a kept line is filtered down to the entries whose key still
+/// points at this line in `surviving`.
+fn compacted_line(
+    line: &str,
+    offset: u64,
+    surviving: &HashMap<String, u64>,
+) -> MapletResult<(Vec<u8>, u64)> {
+    let mut kept: BTreeMap<String, Vec<u8>> = BTreeMap::new();
+    apply_entries(line, |entry| {
+        if let AOFEntry::Set { key, value } = entry
+            && surviving.get(&key) == Some(&offset)
+        {
+            kept.insert(key, value);
+        }
+    });
+
+    let mut output = Vec::new();
+    let mut records = 0_u64;
+    for (key, value) in kept {
+        let record = serde_json::to_string(&AOFEntry::Set { key, value })
+            .map_err(|e| MapletError::Internal(format!("Failed to serialize AOF entry: {e}")))?;
+        output.extend_from_slice(record.as_bytes());
+        output.push(b'\n');
+        records += 1;
+    }
+    Ok((output, records))
 }
 
 /// Report what a compaction would keep without changing the file.
@@ -334,7 +368,7 @@ pub fn analyze_aof(path: &Path) -> MapletResult<AofCompactionReport> {
         .len();
     let scan = scan_live_offsets(path)?;
     let keys_retained = scan.by_key.len() as u64;
-    let mut offsets = scan.by_key.into_values().collect::<Vec<_>>();
+    let mut offsets = scan.by_key.values().copied().collect::<Vec<_>>();
     offsets.sort_unstable();
 
     let file = File::open(path)
@@ -355,11 +389,9 @@ pub fn analyze_aof(path: &Path) -> MapletResult<AofCompactionReport> {
             break;
         }
         if offsets.binary_search(&byte_offset).is_ok() {
-            output_bytes += read as u64;
-            if !line.ends_with('\n') {
-                output_bytes += 1;
-            }
-            records_written += 1;
+            let (records, written) = compacted_line(&line, byte_offset, &scan.by_key)?;
+            output_bytes += records.len() as u64;
+            records_written += written;
         }
         byte_offset += read as u64;
     }
@@ -375,7 +407,12 @@ pub fn analyze_aof(path: &Path) -> MapletResult<AofCompactionReport> {
 }
 
 #[allow(clippy::cast_possible_truncation)] // AOF line lengths fit u64 on every supported target
-fn copy_live_entries(path: &Path, temp_path: &Path, offsets: &[u64]) -> MapletResult<(u64, u64)> {
+fn copy_live_entries(
+    path: &Path,
+    temp_path: &Path,
+    surviving: &HashMap<String, u64>,
+    offsets: &[u64],
+) -> MapletResult<(u64, u64)> {
     let input = File::open(path)
         .map_err(|e| MapletError::Internal(format!("Failed to reopen AOF for copying: {e}")))?;
     let output = File::create(temp_path)
@@ -395,15 +432,11 @@ fn copy_live_entries(path: &Path, temp_path: &Path, offsets: &[u64]) -> MapletRe
             break;
         }
         if offsets.binary_search(&offset).is_ok() {
-            writer.write_all(line.as_bytes()).map_err(|e| {
+            let (records, written) = compacted_line(&line, offset, surviving)?;
+            writer.write_all(&records).map_err(|e| {
                 MapletError::Internal(format!("Failed to write compacted AOF entry: {e}"))
             })?;
-            if !line.ends_with('\n') {
-                writer.write_all(b"\n").map_err(|e| {
-                    MapletError::Internal(format!("Failed to terminate compacted AOF entry: {e}"))
-                })?;
-            }
-            records_written += 1;
+            records_written += written;
         }
         offset += read as u64;
     }
@@ -436,19 +469,20 @@ fn sync_parent_dir(path: &Path) -> MapletResult<()> {
 
 /// Compact an AOF in place with bounded memory.
 ///
-/// The first pass keeps only the byte offset of the last `Set` for each key;
-/// values are parsed as `IgnoredAny`, so a 4 KiB vector does not become a
-/// resident `Vec<u8>`. The second pass copies only surviving lines into a temp
-/// file in the same directory, syncs it, hard-links a backup of the original,
-/// and atomically renames the temp file over the AOF. A concurrent append is
-/// detected by comparing the byte count of the second pass with the original
-/// size; in that case the original is left untouched.
+/// The first pass keeps only the byte offset of the last `Set` for each key.
+/// The second pass rewrites each surviving line as just the records that are
+/// still part of the final state, into a temp file in the same directory,
+/// syncs it, hard-links a backup of the original, and atomically renames the
+/// temp file over the AOF. A concurrent append is detected by comparing the
+/// byte count of the second pass with the original size; in that case the
+/// original is left untouched.
 ///
 /// This is offline-only. Stop every writer before calling it.
 ///
 /// # Errors
 /// Returns an error if the AOF changes while being copied or the
-/// backup/rename cannot be completed. Malformed lines are skipped.
+/// backup/rename cannot be completed. Malformed lines are skipped, exactly as
+/// replay skips them.
 pub fn compact_aof(
     path: impl AsRef<Path>,
     options: CompactOptions,
@@ -459,7 +493,7 @@ pub fn compact_aof(
     let input_bytes = metadata.len();
 
     let live = scan_live_offsets(path)?;
-    let mut offsets: Vec<u64> = live.by_key.into_values().collect();
+    let mut offsets: Vec<u64> = live.by_key.values().copied().collect();
     offsets.sort_unstable();
 
     let file_name = path
@@ -477,13 +511,14 @@ pub fn compact_aof(
         .unwrap_or_else(|| Path::new("."));
     let temp_path = parent.join(format!(".{file_name}.compact-{nonce}-{nanos}.tmp"));
 
-    let (records_written, rescanned_bytes) = match copy_live_entries(path, &temp_path, &offsets) {
-        Ok(result) => result,
-        Err(e) => {
-            let _ = std::fs::remove_file(&temp_path);
-            return Err(e);
-        }
-    };
+    let (records_written, rescanned_bytes) =
+        match copy_live_entries(path, &temp_path, &live.by_key, &offsets) {
+            Ok(result) => result,
+            Err(e) => {
+                let _ = std::fs::remove_file(&temp_path);
+                return Err(e);
+            }
+        };
     if rescanned_bytes != input_bytes {
         let _ = std::fs::remove_file(&temp_path);
         return Err(MapletError::Internal(format!(

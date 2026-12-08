@@ -1,0 +1,8 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc 5f9cf9de65127422b2e6ee0da669b17e8651f59ce040582f454a68ade421b49f # shrinks to first = Set { key: "b", value: [] }, tail = "¡", second = Delete { key: "a" }
+cc efe7eeef0c26bcf5e010625f0ca35015d2180a13b1576c3b31578249218a8611 # shrinks to lines = ["{\"Set\":{\"key\":\"a\",\"value\":[]}}{\"Set\":{\"key\":\"a\",\"value\":[]}}"]
