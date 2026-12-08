@@ -22,7 +22,7 @@
 
 use anyhow::Context as _;
 use async_net::unix::UnixListener;
-use futures_lite::io::{AsyncBufReadExt, AsyncReadExt, AsyncWriteExt, BufReader};
+use futures_lite::io::{AsyncBufReadExt, AsyncRead, AsyncReadExt, AsyncWriteExt, BufReader};
 use mappy_core::types::MapletConfig;
 use mappy_core::{Engine, EngineConfig, PersistenceMode};
 use std::os::unix::fs::PermissionsExt as _;
@@ -110,9 +110,9 @@ async fn handle_command(
     match verb {
         "PING" => write_line(writer, "PONG").await,
 
-        "SET" => handle_set(&mut parts, reader, writer, engine).await,
+        "SET" => return handle_set(&mut parts, reader, writer, engine).await,
 
-        "SETEX" => handle_setex(&mut parts, reader, writer, engine).await,
+        "SETEX" => return handle_setex(&mut parts, reader, writer, engine).await,
 
         "GET" => handle_get(&mut parts, writer, engine).await,
 
@@ -132,53 +132,59 @@ async fn handle_command(
 }
 
 /// `SET <key> <len>` followed by `<len>` value bytes.
+///
+/// Returns `false` when the connection must close: a refused or truncated
+/// value leaves the stream out of sync with the protocol.
 async fn handle_set(
     parts: &mut impl Iterator<Item = &str>,
     reader: &mut ClientReader,
     writer: &mut ClientWriter,
     engine: &Arc<Engine>,
-) {
+) -> bool {
     let Some((key, len)) = next_key_len(parts) else {
         write_line(writer, "ERR usage: SET <key> <len>").await;
-        return;
+        return true;
     };
     let val = match read_value(reader, len).await {
         Ok(v) => v,
         Err(e) => {
             write_line(writer, &format!("ERR read value: {e}")).await;
-            return;
+            return false;
         }
     };
     match engine.set(key.to_string(), val).await {
         Ok(()) => write_line(writer, "OK").await,
         Err(e) => write_line(writer, &format!("ERR {e}")).await,
     }
+    true
 }
 
 /// `SETEX <key> <ttl> <len>` followed by `<len>` value bytes.
+///
+/// Returns `false` when the connection must close, as in [`handle_set`].
 async fn handle_setex(
     parts: &mut impl Iterator<Item = &str>,
     reader: &mut ClientReader,
     writer: &mut ClientWriter,
     engine: &Arc<Engine>,
-) {
+) -> bool {
     let Some(key) = parts.next().filter(|k| !k.is_empty()) else {
         write_line(writer, "ERR usage: SETEX <key> <ttl> <len>").await;
-        return;
+        return true;
     };
     let Some(ttl) = parts.next().and_then(|s| s.parse::<u64>().ok()) else {
         write_line(writer, "ERR bad ttl").await;
-        return;
+        return true;
     };
     let Some(len) = parts.next().and_then(|s| s.parse::<usize>().ok()) else {
         write_line(writer, "ERR bad len").await;
-        return;
+        return true;
     };
     let val = match read_value(reader, len).await {
         Ok(v) => v,
         Err(e) => {
             write_line(writer, &format!("ERR read value: {e}")).await;
-            return;
+            return false;
         }
     };
     match engine.set(key.to_string(), val).await {
@@ -189,6 +195,7 @@ async fn handle_setex(
         }
         Err(e) => write_line(writer, &format!("ERR {e}")).await,
     }
+    true
 }
 
 /// `GET <key>`
@@ -283,9 +290,41 @@ async fn write_line(w: &mut async_net::unix::UnixStream, s: &str) {
     let _ = w.write_all(b"\n").await;
 }
 
+/// Largest value frame the line protocol accepts, in bytes.
+///
+/// Values live in memory (a GET copies one again for its response) and the
+/// daemon's default capacity is 100k keys, so a client-supplied length must
+/// not dictate the allocation. 64 MiB is far beyond any legitimate single
+/// value over a local Unix socket while keeping one frame's memory bounded.
+const MAX_VALUE_LEN: usize = 64 * 1024 * 1024;
+
 /// Read `<len>` value bytes followed by a trailing `\n`.
-async fn read_value(reader: &mut ClientReader, len: usize) -> std::io::Result<Vec<u8>> {
-    let mut buf = vec![0u8; len];
+async fn read_value<R: AsyncRead + Unpin>(reader: &mut R, len: usize) -> std::io::Result<Vec<u8>> {
+    read_value_limited(reader, len, MAX_VALUE_LEN).await
+}
+
+/// Read a length-framed value, refusing lengths above `max` before allocating.
+async fn read_value_limited<R: AsyncRead + Unpin>(
+    reader: &mut R,
+    len: usize,
+    max: usize,
+) -> std::io::Result<Vec<u8>> {
+    if len > max {
+        return Err(std::io::Error::new(
+            std::io::ErrorKind::InvalidData,
+            format!("value length {len} exceeds maximum {max}"),
+        ));
+    }
+    let mut buf = Vec::new();
+    // Even under the cap the client's length is only an upper bound on what
+    // we can afford, so reserve fallibly instead of aborting on failure.
+    buf.try_reserve_exact(len).map_err(|e| {
+        std::io::Error::new(
+            std::io::ErrorKind::OutOfMemory,
+            format!("cannot allocate {len} bytes for value: {e}"),
+        )
+    })?;
+    buf.resize(len, 0);
     reader.read_exact(&mut buf).await?;
     // Consume the trailing newline (best-effort).
     let mut nl = [0u8; 1];
@@ -417,4 +456,43 @@ fn main() -> anyhow::Result<()> {
             }
         }
     })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use futures_lite::future::block_on;
+    use futures_lite::io::Cursor;
+
+    #[test]
+    fn read_value_rejects_len_over_cap_without_reading() {
+        // 11 bytes are available, so a reader that ignored the cap would
+        // happily return them; the cap must refuse before touching the stream.
+        let mut reader = Cursor::new(b"0123456789\n".to_vec());
+        let err = block_on(read_value_limited(&mut reader, 11, 8)).unwrap_err();
+        assert_eq!(err.kind(), std::io::ErrorKind::InvalidData);
+        assert!(err.to_string().contains("exceeds maximum 8"));
+    }
+
+    #[test]
+    fn read_value_rejects_usize_max_without_allocating() {
+        // If this test ever reached the allocation it would abort the process.
+        let mut reader = Cursor::new(Vec::new());
+        let err = block_on(read_value_limited(&mut reader, usize::MAX, 8)).unwrap_err();
+        assert_eq!(err.kind(), std::io::ErrorKind::InvalidData);
+    }
+
+    #[test]
+    fn read_value_accepts_len_at_cap() {
+        let mut reader = Cursor::new(b"12345678\n".to_vec());
+        let value = block_on(read_value_limited(&mut reader, 8, 8)).unwrap();
+        assert_eq!(value, b"12345678");
+    }
+
+    #[test]
+    fn read_value_default_cap_allows_normal_values() {
+        let mut reader = Cursor::new(b"hello\n".to_vec());
+        let value = block_on(read_value(&mut reader, 5)).unwrap();
+        assert_eq!(value, b"hello");
+    }
 }
