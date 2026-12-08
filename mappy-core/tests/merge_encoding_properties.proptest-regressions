@@ -1,0 +1,11 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc 3886d67ec3f8d9c5ba7bcad09a1870bf4f73401e3cc57dc42f2b28e10925bdfc # shrinks to a = [], b = [0]
+cc 5e45528894917a8b079dfc005a1af315e1ba2f1af7eff81465ad3a3343602f85 # shrinks to a = 1, b = -2697580530792832057, c = -6525791506061943752
+cc 47308870130eb892e172fd781b0bc35915517cef86f9f2af19a937f458f3cc71 # shrinks to a = NaN, b = NaN, c = NaN
+cc 6aba462a61946e1d462bb71e68e5afea53da000d6e57da872030612a1b868344 # shrinks to data = [128, 128, 128, 128, 128, 128, 128, 128, 128, 2]
+cc a4f7ef48aa3dd8f97aaf0709c1987176c8fbb328d022e6cd6278f5354327c00f # shrinks to left = [0.0], right = []

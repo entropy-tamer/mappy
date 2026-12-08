@@ -11,6 +11,14 @@ use std::collections::BTreeMap;
 use std::sync::Arc;
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
+/// Seconds since the Unix epoch, or 0 if the clock is before it.
+fn now_secs() -> u64 {
+    SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .unwrap_or_default()
+        .as_secs()
+}
+
 /// TTL configuration
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct TTLConfig {
@@ -44,18 +52,44 @@ pub struct TTLEntry {
 }
 
 impl TTLEntry {
+    /// Expiration timestamp for a TTL of `ttl_seconds` starting at `now`.
+    ///
+    /// Saturates at `u64::MAX`. A plain `now + ttl_seconds` can overflow, and
+    /// the wrapped timestamp lies in the past, expiring the key immediately.
+    #[must_use]
+    pub const fn expiry_from(now: u64, ttl_seconds: u64) -> u64 {
+        now.saturating_add(ttl_seconds)
+    }
+
+    /// Whether `expires_at` has been reached at `now`.
+    #[must_use]
+    pub const fn expired_at(expires_at: u64, now: u64) -> bool {
+        now >= expires_at
+    }
+
+    /// Remaining TTL for `expires_at` at `now`, in seconds.
+    ///
+    /// Positive before expiry, zero at it, negative after it. The result is
+    /// clamped to the `i64` range, so a timestamp past `i64::MAX` cannot wrap
+    /// the sign.
+    #[must_use]
+    pub fn remaining_at(expires_at: u64, now: u64) -> i64 {
+        let remaining = i128::from(expires_at) - i128::from(now);
+        i64::try_from(remaining).unwrap_or_else(|_| {
+            if remaining.is_negative() {
+                i64::MIN
+            } else {
+                i64::MAX
+            }
+        })
+    }
+
     /// Create a new TTL entry
     #[must_use]
     pub fn new(key: String, db_id: u8, ttl_seconds: u64) -> Self {
-        let expires_at = SystemTime::now()
-            .duration_since(UNIX_EPOCH)
-            .unwrap_or_default()
-            .as_secs()
-            + ttl_seconds;
-
         Self {
             key,
-            expires_at,
+            expires_at: Self::expiry_from(now_secs(), ttl_seconds),
             db_id,
         }
     }
@@ -63,24 +97,13 @@ impl TTLEntry {
     /// Check if this entry has expired
     #[must_use]
     pub fn is_expired(&self) -> bool {
-        let now = SystemTime::now()
-            .duration_since(UNIX_EPOCH)
-            .unwrap_or_default()
-            .as_secs();
-        now >= self.expires_at
+        Self::expired_at(self.expires_at, now_secs())
     }
 
     /// Get remaining TTL in seconds
     #[must_use]
     pub fn remaining_ttl(&self) -> i64 {
-        let now = SystemTime::now()
-            .duration_since(UNIX_EPOCH)
-            .unwrap_or_default()
-            .as_secs();
-        #[allow(clippy::cast_possible_wrap)]
-        {
-            self.expires_at as i64 - now as i64
-        }
+        Self::remaining_at(self.expires_at, now_secs())
     }
 }
 
@@ -111,10 +134,7 @@ async fn run_cleanup_batch<F>(
 ) where
     F: FnMut(Vec<TTLEntry>) -> MapletResult<()>,
 {
-    let now = SystemTime::now()
-        .duration_since(UNIX_EPOCH)
-        .unwrap_or_default()
-        .as_secs();
+    let now = now_secs();
 
     let mut expired_entries = Vec::new();
     {
@@ -204,12 +224,7 @@ impl TTLManager {
     {
         let key_map = self.key_to_expiration.read().await;
         if let Some(&expires_at) = key_map.get(&key) {
-            let now = SystemTime::now()
-                .duration_since(UNIX_EPOCH)
-                .unwrap_or_default()
-                .as_secs();
-            #[allow(clippy::cast_possible_wrap)]
-            let remaining = expires_at as i64 - now as i64;
+            let remaining = TTLEntry::remaining_at(expires_at, now_secs());
             Ok(Some(remaining.max(0)))
         } else {
             Ok(None)
@@ -250,11 +265,7 @@ impl TTLManager {
     {
         let key_map = self.key_to_expiration.read().await;
         if let Some(&expires_at) = key_map.get(&key) {
-            let now = SystemTime::now()
-                .duration_since(UNIX_EPOCH)
-                .unwrap_or_default()
-                .as_secs();
-            Ok(now >= expires_at)
+            Ok(TTLEntry::expired_at(expires_at, now_secs()))
         } else {
             Ok(false)
         }
@@ -268,10 +279,7 @@ impl TTLManager {
     where
         Self: Send + Sync,
     {
-        let now = SystemTime::now()
-            .duration_since(UNIX_EPOCH)
-            .unwrap_or_default()
-            .as_secs();
+        let now = now_secs();
 
         let mut expired_entries = Vec::new();
         let expired_times: Vec<u64> = {
@@ -436,10 +444,7 @@ impl TTLManager {
     where
         Self: Send + Sync,
     {
-        let now = SystemTime::now()
-            .duration_since(UNIX_EPOCH)
-            .unwrap_or_default()
-            .as_secs();
+        let now = now_secs();
 
         let (total_keys, expired_count, next_expiration) = {
             let expiration_map = self.expiration_map.read().await;

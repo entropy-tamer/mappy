@@ -33,17 +33,22 @@ impl VarIntEncoder {
             return Err(MapletError::SerializationError("Empty data".to_string()));
         }
 
-        let mut result = 0u64;
+        // Accumulate in `u128` so a ten-byte encoding whose last byte carries
+        // more than one bit at shift 63 is detected as out of range instead of
+        // being silently truncated to a plausible `u64`.
+        let mut result = 0u128;
         let mut shift = 0;
         let mut bytes_read = 0;
 
         for &byte in data {
             bytes_read += 1;
-            result |= u64::from(byte & 0x7F) << shift;
+            result |= u128::from(byte & 0x7F) << shift;
 
             if (byte & 0x80) == 0 {
                 // Last byte
-                return Ok((result, bytes_read));
+                let value = u64::try_from(result)
+                    .map_err(|_| MapletError::SerializationError("Value too large".to_string()))?;
+                return Ok((value, bytes_read));
             }
 
             shift += 7;

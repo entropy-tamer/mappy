@@ -17,6 +17,10 @@ pub trait MergeOperator<V>: Clone + Send + Sync {
     fn merge(&self, left: V, right: V) -> MapletResult<V>;
 
     /// Get the identity element for this operator
+    ///
+    /// `merge(identity(), x)` returns `x`. Operators with right-biased
+    /// (replacement) semantics only have a left identity: `merge(x,
+    /// identity())` keeps the replacement value instead.
     fn identity(&self) -> V;
 
     /// Check if the operator is associative
@@ -62,6 +66,13 @@ impl MergeOperator<i64> for CounterOperator {
     fn identity(&self) -> i64 {
         0
     }
+
+    fn is_associative(&self) -> bool {
+        // Saturating addition is associative for unsigned counters, but a
+        // signed sum that saturated at `i64::MIN` can move away from it on
+        // the next add, so regrouping changes the result.
+        false
+    }
 }
 
 /// Set operator for set-valued maps (union)
@@ -91,6 +102,11 @@ impl MergeOperator<String> for StringOperator {
 
     fn identity(&self) -> String {
         String::new()
+    }
+
+    fn is_commutative(&self) -> bool {
+        // Replacement keeps the right operand, so order matters.
+        false
     }
 }
 
@@ -168,6 +184,11 @@ impl MergeOperator<String> for StringConcatOperator {
     fn identity(&self) -> String {
         String::new()
     }
+
+    fn is_commutative(&self) -> bool {
+        // Concatenation keeps the order of its operands.
+        false
+    }
 }
 
 /// Vector concatenation operator
@@ -182,6 +203,11 @@ impl<T: Clone> MergeOperator<Vec<T>> for VectorConcatOperator {
 
     fn identity(&self) -> Vec<T> {
         Vec::new()
+    }
+
+    fn is_commutative(&self) -> bool {
+        // Concatenation keeps the order of its operands.
+        false
     }
 }
 
@@ -206,6 +232,11 @@ impl MergeOperator<Vec<u8>> for ByteArrayOperator {
     fn identity(&self) -> Vec<u8> {
         Vec::new()
     }
+
+    fn is_commutative(&self) -> bool {
+        // Replacement keeps the right operand, so order matters.
+        false
+    }
 }
 
 /// Vector addition operator for element-wise addition of numeric vectors
@@ -214,6 +245,12 @@ pub struct VectorOperator;
 
 impl MergeOperator<Vec<f64>> for VectorOperator {
     fn merge(&self, left: Vec<f64>, right: Vec<f64>) -> MapletResult<Vec<f64>> {
+        if left.is_empty() {
+            return Ok(right);
+        }
+        if right.is_empty() {
+            return Ok(left);
+        }
         if left.len() != right.len() {
             return Err(crate::MapletError::Internal(format!(
                 "Vector length mismatch: {} != {}",
@@ -227,10 +264,21 @@ impl MergeOperator<Vec<f64>> for VectorOperator {
     fn identity(&self) -> Vec<f64> {
         Vec::new()
     }
+
+    fn is_associative(&self) -> bool {
+        // Floating-point addition rounds, so regrouping can change the sum.
+        false
+    }
 }
 
 impl MergeOperator<Vec<f32>> for VectorOperator {
     fn merge(&self, left: Vec<f32>, right: Vec<f32>) -> MapletResult<Vec<f32>> {
+        if left.is_empty() {
+            return Ok(right);
+        }
+        if right.is_empty() {
+            return Ok(left);
+        }
         if left.len() != right.len() {
             return Err(crate::MapletError::Internal(format!(
                 "Vector length mismatch: {} != {}",
@@ -243,6 +291,11 @@ impl MergeOperator<Vec<f32>> for VectorOperator {
 
     fn identity(&self) -> Vec<f32> {
         Vec::new()
+    }
+
+    fn is_associative(&self) -> bool {
+        // Floating-point addition rounds, so regrouping can change the sum.
+        false
     }
 }
 
@@ -546,14 +599,15 @@ mod tests {
         assert!(<SetOperator as MergeOperator<HashSet<String>>>::is_associative(&set_op));
         assert!(<SetOperator as MergeOperator<HashSet<String>>>::is_commutative(&set_op));
 
-        // String and vector concat use default (true) unless overridden
+        // Concatenation and replacement preserve operand order, so they are
+        // associative but not commutative.
         let string_concat = StringConcatOperator;
         assert!(<StringConcatOperator as MergeOperator<String>>::is_associative(&string_concat));
-        assert!(<StringConcatOperator as MergeOperator<String>>::is_commutative(&string_concat)); // Default is true
+        assert!(!<StringConcatOperator as MergeOperator<String>>::is_commutative(&string_concat));
 
         let vector_concat = VectorConcatOperator;
         assert!(<VectorConcatOperator as MergeOperator<Vec<i32>>>::is_associative(&vector_concat));
-        assert!(<VectorConcatOperator as MergeOperator<Vec<i32>>>::is_commutative(&vector_concat)); // Default is true
+        assert!(!<VectorConcatOperator as MergeOperator<Vec<i32>>>::is_commutative(&vector_concat));
     }
 
     #[test]
