@@ -15,7 +15,7 @@ dependencies = [
 [[package]]
 name = "aho-corasick"
 version = "1.1.4"
-source = "git+https://git.sly.so/kade/aho-corasick#461b392bb9e9315b943de881335c3b33e863c0b3"
+source = "git+https://git.sly.so/kade/aho-corasick#b57f762dd69b2fc228152a1c7ffdb966f8e34263"
 dependencies = [
  "memchr",
 ]
@@ -23,7 +23,7 @@ dependencies = [
 [[package]]
 name = "alloca"
 version = "0.4.0"
-source = "git+https://git.sly.so/kade/alloca#92a8b987af6d5c0a084a2354e098f48a3e526acd"
+source = "git+https://git.sly.so/kade/alloca#39a82881071b4094ca011c04ff3bcc73067f4e1c"
 dependencies = [
  "cc",
 ]
@@ -31,22 +31,22 @@ dependencies = [
 [[package]]
 name = "anes"
 version = "0.2.1"
-source = "git+https://git.sly.so/kade/anes#0e0cdbe80efdf8055e81f892a91cbea0e42dff1a"
+source = "git+https://git.sly.so/kade/anes#85972c46991db7d08c85afabf4d9b39e956119bf"
 
 [[package]]
 name = "anstyle"
 version = "1.0.14"
-source = "git+https://git.sly.so/kade/anstyle#dd9daf1f807690639cc816ca81183ded817b53da"
+source = "git+https://git.sly.so/kade/anstyle#eeab1db3a7f9b8ac9ab2f432321fc423d797f8e9"
 
 [[package]]
 name = "anyhow"
 version = "1.0.104"
-source = "git+https://git.sly.so/kade/anyhow#8509c9d2cffec7257e3015b90b507b8d1d493372"
+source = "git+https://git.sly.so/kade/anyhow#8234d938a0cebd35ba8c1c6cc0752b0c6da46e63"
 
 [[package]]
 name = "arrayvec"
 version = "0.7.6"
-source = "git+https://git.sly.so/kade/arrayvec#254f5e2c89bb0b152742ad6c221d0930c82db70b"
+source = "git+https://git.sly.so/kade/arrayvec#3322560bc8a766bd615d738588042969acb98660"
 
 [[package]]
 name = "async-channel"
@@ -75,7 +75,7 @@ dependencies = [
 [[package]]
 name = "async-fs"
 version = "2.2.0"
-source = "git+https://git.sly.so/kade/async-fs#7c71300daee3610c4a878cee0deb77cb90b2f3d7"
+source = "git+https://git.sly.so/kade/async-fs#cd7c8c360b219fee4eb125dc62fd2e3db3236bc2"
 dependencies = [
  "async-lock",
  "blocking",
@@ -121,7 +121,7 @@ dependencies = [
 [[package]]
 name = "async-process"
 version = "2.5.0"
-source = "git+https://git.sly.so/kade/async-process#69c019fd381f291610c35abcc1d064744e05fd0f"
+source = "git+https://git.sly.so/kade/async-process#82f79926c9e3a55e83f4096237fcbf6e67fce3ee"
 dependencies = [
  "async-channel",
  "async-io",
@@ -137,7 +137,7 @@ dependencies = [
 [[package]]
 name = "async-signal"
 version = "0.2.14"
-source = "git+https://git.sly.so/kade/async-signal#1280557f252ae30c6b83d366ff1fe749c86f70d8"
+source = "git+https://git.sly.so/kade/async-signal#9cd351802cead413911786516d9febffa3e7953d"
 dependencies = [
  "async-io",
  "async-lock",
@@ -188,7 +188,7 @@ dependencies = [
 [[package]]
 name = "atomic-maybe-uninit"
 version = "0.3.21"
-source = "git+https://git.sly.so/kade/atomic-maybe-uninit#9278779e24dede85146c6cacefb4e7515d364f97"
+source = "git+https://git.sly.so/kade/atomic-maybe-uninit#614ea8acb76a08214aec9e84a09df973b4b03400"
 
 [[package]]
 name = "atomic-waker"
@@ -198,12 +198,12 @@ source = "git+https://git.sly.so/kade/atomic-waker#75278c1d188a865c27d64c78e96c5
 [[package]]
 name = "autocfg"
 version = "1.5.1"
-source = "git+https://git.sly.so/kade/autocfg#ebc0192e61019c178acb1b082d031bd5ae1dc5c3"
+source = "git+https://git.sly.so/kade/autocfg#02263a6c5dec7e320c5fb8ba387b69d681c53704"
 
 [[package]]
 name = "axum"
 version = "0.8.9"
-source = "git+https://git.sly.so/kade/axum#d117485451151dad48034a92c68ec76c347b387a"
+source = "git+https://git.sly.so/kade/axum#f0984e485dfbd6ea755c0d4d84034b2ce3718f17"
 dependencies = [
  "axum-core",
  "axum-macros",
@@ -237,7 +237,7 @@ dependencies = [
 [[package]]
 name = "axum-core"
 version = "0.5.6"
-source = "git+https://git.sly.so/kade/axum#d117485451151dad48034a92c68ec76c347b387a"
+source = "git+https://git.sly.so/kade/axum#f0984e485dfbd6ea755c0d4d84034b2ce3718f17"
 dependencies = [
  "bytes",
  "futures-core",
@@ -255,7 +255,7 @@ dependencies = [
 [[package]]
 name = "axum-macros"
 version = "0.5.1"
-source = "git+https://git.sly.so/kade/axum#d117485451151dad48034a92c68ec76c347b387a"
+source = "git+https://git.sly.so/kade/axum#f0984e485dfbd6ea755c0d4d84034b2ce3718f17"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -265,12 +265,12 @@ dependencies = [
 [[package]]
 name = "base64"
 version = "0.22.1"
-source = "git+https://git.sly.so/kade/base64#57fdceb7bbd5e49a77654f78e85752cd4bfea5cc"
+source = "git+https://git.sly.so/kade/base64#9c53717ac91a7401ca1a2a3774807b31e516f3e8"
 
 [[package]]
 name = "bit-set"
 version = "0.11.1"
-source = "git+https://git.sly.so/kade/bit-vec#86b947ade3f977145a4ce74065e6c351e2077fce"
+source = "git+https://git.sly.so/kade/bit-vec#d7b0f912bf9b7ef91460a63c18fa739d53db571f"
 dependencies = [
  "bit-vec",
 ]
@@ -278,7 +278,7 @@ dependencies = [
 [[package]]
 name = "bit-vec"
 version = "0.10.1"
-source = "git+https://git.sly.so/kade/bit-vec#86b947ade3f977145a4ce74065e6c351e2077fce"
+source = "git+https://git.sly.so/kade/bit-vec#d7b0f912bf9b7ef91460a63c18fa739d53db571f"
 dependencies = [
  "borsh",
  "serde",
@@ -298,7 +298,7 @@ dependencies = [
 [[package]]
 name = "bitflags"
 version = "2.13.2"
-source = "git+https://git.sly.so/kade/bitflags#5662afa4dd5125dbb491cab857fcf3dc08223dce"
+source = "git+https://git.sly.so/kade/bitflags#4fcc291b27332604ab82c73ad8b467722b799cd7"
 
 [[package]]
 name = "blocking"
@@ -337,12 +337,12 @@ dependencies = [
 [[package]]
 name = "bumpalo"
 version = "3.21.0"
-source = "git+https://git.sly.so/kade/bumpalo#af433addec73507a5cdc1b1ebff689b6b95fb78c"
+source = "git+https://git.sly.so/kade/bumpalo#aed31017eebc4270630db6c0362126cbd95fd579"
 
 [[package]]
 name = "bytemuck"
 version = "1.25.0"
-source = "git+https://git.sly.so/kade/bytemuck#82d386e39836d03cd9c2ad949844ea8b8c026a6e"
+source = "git+https://git.sly.so/kade/bytemuck#d41cfebeca8ca7255a0acc20ea95e14188d1b450"
 
 [[package]]
 name = "bytes"
@@ -364,12 +364,12 @@ source = "git+https://git.sly.so/kade/cast#886c0b5ddd581871d92c6f9b80123d0f924c5
 
 [[package]]
 name = "cc"
-version = "1.5.1"
-source = "git+https://git.sly.so/kade/cc#fb71be7f898e3ba7bd825a1986ce6a8995be0473"
+version = "1.13.0"
+source = "git+https://git.sly.so/kade/cc-rs#c8c9f481e40bcddc34d7973b1be4f281b76b93d1"
 dependencies = [
  "find-msvc-tools",
  "jobserver",
- "libc 0.2.190",
+ "libc 1.0.0-alpha.3",
  "shlex",
 ]
 
@@ -390,7 +390,7 @@ dependencies = [
 [[package]]
 name = "ciborium"
 version = "0.2.2"
-source = "git+https://git.sly.so/kade/ciborium#41fd6d9f74429789edbb29bc83b226b74885b523"
+source = "git+https://git.sly.so/kade/ciborium#68bc8638d502f4407c37defba6c659677cfc16f7"
 dependencies = [
  "ciborium-io",
  "ciborium-ll",
@@ -400,12 +400,12 @@ dependencies = [
 [[package]]
 name = "ciborium-io"
 version = "0.2.2"
-source = "git+https://git.sly.so/kade/ciborium#41fd6d9f74429789edbb29bc83b226b74885b523"
+source = "git+https://git.sly.so/kade/ciborium#68bc8638d502f4407c37defba6c659677cfc16f7"
 
 [[package]]
 name = "ciborium-ll"
 version = "0.2.2"
-source = "git+https://git.sly.so/kade/ciborium#41fd6d9f74429789edbb29bc83b226b74885b523"
+source = "git+https://git.sly.so/kade/ciborium#68bc8638d502f4407c37defba6c659677cfc16f7"
 dependencies = [
  "ciborium-io",
  "half",
@@ -414,7 +414,7 @@ dependencies = [
 [[package]]
 name = "clap"
 version = "4.6.7"
-source = "git+https://git.sly.so/kade/clap#1d51b91032fc3057eeb8962a6651ddd605fbbbf7"
+source = "git+https://git.sly.so/kade/clap#e5f0b997fc5c693a6636322ebbdf88f783971c84"
 dependencies = [
  "clap_builder",
 ]
@@ -422,7 +422,7 @@ dependencies = [
 [[package]]
 name = "clap_builder"
 version = "4.6.7"
-source = "git+https://git.sly.so/kade/clap#1d51b91032fc3057eeb8962a6651ddd605fbbbf7"
+source = "git+https://git.sly.so/kade/clap#e5f0b997fc5c693a6636322ebbdf88f783971c84"
 dependencies = [
  "anstyle",
  "clap_lex",
@@ -431,7 +431,7 @@ dependencies = [
 [[package]]
 name = "clap_lex"
 version = "1.1.1"
-source = "git+https://git.sly.so/kade/clap#1d51b91032fc3057eeb8962a6651ddd605fbbbf7"
+source = "git+https://git.sly.so/kade/clap#e5f0b997fc5c693a6636322ebbdf88f783971c84"
 
 [[package]]
 name = "concurrent-map"
@@ -454,21 +454,21 @@ dependencies = [
 [[package]]
 name = "core-foundation"
 version = "0.10.1"
-source = "git+https://git.sly.so/kade/core-foundation-sys#5f417a812d55de439fb5a4a5594f2881fa34f9b7"
+source = "git+https://git.sly.so/kade/core-foundation-sys#29529d3f832bb62274d5ac89e7749920c35cfe1c"
 dependencies = [
  "core-foundation-sys",
- "libc 0.2.190",
+ "libc 1.0.0-alpha.3",
 ]
 
 [[package]]
 name = "core-foundation-sys"
 version = "0.8.7"
-source = "git+https://git.sly.so/kade/core-foundation-sys#5f417a812d55de439fb5a4a5594f2881fa34f9b7"
+source = "git+https://git.sly.so/kade/core-foundation-sys#29529d3f832bb62274d5ac89e7749920c35cfe1c"
 
 [[package]]
 name = "cpufeatures"
 version = "0.3.1"
-source = "git+https://git.sly.so/kade/crypto-utils#d78310fcf0aa959a9cb90380787dfb788937b22c"
+source = "git+https://git.sly.so/kade/crypto-utils#2052bd24bcc699807337e3cf80302a7301931d8f"
 dependencies = [
  "libc 0.2.190",
 ]
@@ -481,7 +481,7 @@ source = "git+https://git.sly.so/kade/crc32fast#499679a6a7039c93c02e0e67a642cd01
 [[package]]
 name = "criterion"
 version = "0.8.2"
-source = "git+https://git.sly.so/kade/criterion#f9d9e47f41ff4daa40023cb8c5ec52774d2d250a"
+source = "git+https://git.sly.so/kade/criterion#648a9a292612d93e7014092f70330dbd524b8e08"
 dependencies = [
  "alloca",
  "anes",
@@ -509,7 +509,7 @@ dependencies = [
 [[package]]
 name = "criterion-plot"
 version = "0.8.2"
-source = "git+https://git.sly.so/kade/criterion#f9d9e47f41ff4daa40023cb8c5ec52774d2d250a"
+source = "git+https://git.sly.so/kade/criterion#648a9a292612d93e7014092f70330dbd524b8e08"
 dependencies = [
  "cast",
  "itertools",
@@ -518,7 +518,7 @@ dependencies = [
 [[package]]
 name = "crossbeam-channel"
 version = "0.5.17"
-source = "git+https://git.sly.so/kade/crossbeam#9778d18a63103579665bf62a11d0293cdb090a96"
+source = "git+https://git.sly.so/kade/crossbeam#38353c0736b5dd625b7be0cc8a9041a720aa1dcc"
 dependencies = [
  "crossbeam-utils",
 ]
@@ -526,7 +526,7 @@ dependencies = [
 [[package]]
 name = "crossbeam-deque"
 version = "0.8.8"
-source = "git+https://git.sly.so/kade/crossbeam#9778d18a63103579665bf62a11d0293cdb090a96"
+source = "git+https://git.sly.so/kade/crossbeam#38353c0736b5dd625b7be0cc8a9041a720aa1dcc"
 dependencies = [
  "crossbeam-epoch",
  "crossbeam-utils",
@@ -535,7 +535,7 @@ dependencies = [
 [[package]]
 name = "crossbeam-epoch"
 version = "0.9.21"
-source = "git+https://git.sly.so/kade/crossbeam#9778d18a63103579665bf62a11d0293cdb090a96"
+source = "git+https://git.sly.so/kade/crossbeam#38353c0736b5dd625b7be0cc8a9041a720aa1dcc"
 dependencies = [
  "crossbeam-utils",
 ]
@@ -543,7 +543,7 @@ dependencies = [
 [[package]]
 name = "crossbeam-queue"
 version = "0.3.14"
-source = "git+https://git.sly.so/kade/crossbeam#9778d18a63103579665bf62a11d0293cdb090a96"
+source = "git+https://git.sly.so/kade/crossbeam#38353c0736b5dd625b7be0cc8a9041a720aa1dcc"
 dependencies = [
  "crossbeam-utils",
 ]
@@ -551,7 +551,7 @@ dependencies = [
 [[package]]
 name = "crossbeam-utils"
 version = "0.8.23"
-source = "git+https://git.sly.so/kade/crossbeam#9778d18a63103579665bf62a11d0293cdb090a96"
+source = "git+https://git.sly.so/kade/crossbeam#38353c0736b5dd625b7be0cc8a9041a720aa1dcc"
 dependencies = [
  "atomic-maybe-uninit",
 ]
@@ -559,12 +559,12 @@ dependencies = [
 [[package]]
 name = "crunchy"
 version = "0.2.4"
-source = "git+https://git.sly.so/kade/crunchy#ea7f4e77844b0cb9cba6438686c034d59df7e445"
+source = "git+https://git.sly.so/kade/crunchy#0eb77f61651734cd4f13febbecf26852d52c3e90"
 
 [[package]]
 name = "dashmap"
 version = "7.0.0-rc2"
-source = "git+https://git.sly.so/kade/dashmap#d0e5b2534e5e93df1ea66dd2b3c969dc5a1e6acc"
+source = "git+https://git.sly.so/kade/dashmap#04416fb721852b271376c368dbb5ad08ae5918e2"
 dependencies = [
  "crossbeam-utils",
  "equivalent",
@@ -576,7 +576,7 @@ dependencies = [
 [[package]]
 name = "displaydoc"
 version = "0.2.7"
-source = "git+https://git.sly.so/kade/displaydoc#0da58eb4c1e0385cbf322dee38100862b822cb76"
+source = "git+https://git.sly.so/kade/displaydoc#67267e6dea432c813131d0372c186d78bc78fb77"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -609,7 +609,7 @@ source = "git+https://git.sly.so/kade/encoding_rs#a9d308a6ecefb125dd70de147cf66a
 [[package]]
 name = "env_filter"
 version = "1.0.1"
-source = "git+https://git.sly.so/kade/env_logger#ae5bedb944c014377ca42c50e1dda87cfb13d57f"
+source = "git+https://git.sly.so/kade/env_logger#f57b024ca414e75c70c148235a96116c501dfe58"
 dependencies = [
  "log",
  "regex",
@@ -618,7 +618,7 @@ dependencies = [
 [[package]]
 name = "env_logger"
 version = "0.11.10"
-source = "git+https://git.sly.so/kade/env_logger#ae5bedb944c014377ca42c50e1dda87cfb13d57f"
+source = "git+https://git.sly.so/kade/env_logger#f57b024ca414e75c70c148235a96116c501dfe58"
 dependencies = [
  "env_filter",
  "log",
@@ -627,12 +627,12 @@ dependencies = [
 [[package]]
 name = "equivalent"
 version = "1.0.2"
-source = "git+https://git.sly.so/kade/equivalent#c6efccfaaadd9e44f81b58e62529c02a9142fff6"
+source = "git+https://git.sly.so/kade/equivalent#700d051af330a63a9323a381aac7ef8d82743130"
 
 [[package]]
 name = "errno"
 version = "0.3.14"
-source = "git+https://git.sly.so/kade/errno#8530bde1dce8b43d3b7b51ae0f1f474fb2ad8daa"
+source = "git+https://git.sly.so/kade/errno#ad2d423120c5d409aa8b40b57451729009c4da2f"
 dependencies = [
  "libc 0.2.190",
  "windows-sys",
@@ -659,17 +659,17 @@ dependencies = [
 [[package]]
 name = "fastrand"
 version = "2.4.0"
-source = "git+https://git.sly.so/kade/fastrand#fb0ed1ee0b0f0960ed1f7d7550080434b15d6759"
+source = "git+https://git.sly.so/kade/fastrand#7c18ef35ad02fb4a10855ef90a168accfac5c1e3"
 
 [[package]]
 name = "fault-injection"
 version = "1.0.10"
-source = "git+https://git.sly.so/kade/fault-injection#9ebfb9c763799a13ab56a9c4667e5f532672a138"
+source = "git+https://git.sly.so/kade/fault-injection#d024a00304c675ac0de7eb7bc6bbdce9407b1e6f"
 
 [[package]]
 name = "find-msvc-tools"
-version = "0.1.15"
-source = "git+https://git.sly.so/kade/cc-rs#a7072d4f7e9c8d041bf65b3728f5a2d811cd1913"
+version = "0.1.17"
+source = "git+https://git.sly.so/kade/cc-rs#c8c9f481e40bcddc34d7973b1be4f281b76b93d1"
 
 [[package]]
 name = "fnv"
@@ -687,7 +687,7 @@ dependencies = [
 [[package]]
 name = "fs2"
 version = "0.4.3"
-source = "git+https://git.sly.so/kade/fs2#22e6d4d4202bb920fddfbfcc382d78194a18e4e8"
+source = "git+https://git.sly.so/kade/fs2#f418a49eeaf926984d7ad7f52fb03658bd6523ba"
 dependencies = [
  "libc 0.2.190",
  "winapi",
@@ -696,7 +696,7 @@ dependencies = [
 [[package]]
 name = "futures"
 version = "0.4.0-alpha.0"
-source = "git+https://git.sly.so/kade/futures-rs#5e326d53cccb7c8f1ea826aad89e32b11451dc03"
+source = "git+https://git.sly.so/kade/futures-rs#bb436c8cfecce50b77459b644dc51d5cfc379adf"
 dependencies = [
  "futures-channel",
  "futures-core",
@@ -710,7 +710,7 @@ dependencies = [
 [[package]]
 name = "futures-channel"
 version = "0.4.0-alpha.0"
-source = "git+https://git.sly.so/kade/futures-rs#5e326d53cccb7c8f1ea826aad89e32b11451dc03"
+source = "git+https://git.sly.so/kade/futures-rs#bb436c8cfecce50b77459b644dc51d5cfc379adf"
 dependencies = [
  "futures-core",
  "futures-sink",
@@ -719,12 +719,12 @@ dependencies = [
 [[package]]
 name = "futures-core"
 version = "1.0.0-alpha.0"
-source = "git+https://git.sly.so/kade/futures-rs#5e326d53cccb7c8f1ea826aad89e32b11451dc03"
+source = "git+https://git.sly.so/kade/futures-rs#bb436c8cfecce50b77459b644dc51d5cfc379adf"
 
 [[package]]
 name = "futures-executor"
 version = "0.4.0-alpha.0"
-source = "git+https://git.sly.so/kade/futures-rs#5e326d53cccb7c8f1ea826aad89e32b11451dc03"
+source = "git+https://git.sly.so/kade/futures-rs#bb436c8cfecce50b77459b644dc51d5cfc379adf"
 dependencies = [
  "futures-core",
  "futures-task",
@@ -734,7 +734,7 @@ dependencies = [
 [[package]]
 name = "futures-io"
 version = "0.3.34"
-source = "git+https://git.sly.so/kade/futures-rs#5e326d53cccb7c8f1ea826aad89e32b11451dc03"
+source = "git+https://git.sly.so/kade/futures-rs#bb436c8cfecce50b77459b644dc51d5cfc379adf"
 
 [[package]]
 name = "futures-lite"
@@ -751,7 +751,7 @@ dependencies = [
 [[package]]
 name = "futures-macro"
 version = "0.4.0-alpha.0"
-source = "git+https://git.sly.so/kade/futures-rs#5e326d53cccb7c8f1ea826aad89e32b11451dc03"
+source = "git+https://git.sly.so/kade/futures-rs#bb436c8cfecce50b77459b644dc51d5cfc379adf"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -761,17 +761,17 @@ dependencies = [
 [[package]]
 name = "futures-sink"
 version = "0.4.0-alpha.0"
-source = "git+https://git.sly.so/kade/futures-rs#5e326d53cccb7c8f1ea826aad89e32b11451dc03"
+source = "git+https://git.sly.so/kade/futures-rs#bb436c8cfecce50b77459b644dc51d5cfc379adf"
 
 [[package]]
 name = "futures-task"
 version = "0.4.0-alpha.0"
-source = "git+https://git.sly.so/kade/futures-rs#5e326d53cccb7c8f1ea826aad89e32b11451dc03"
+source = "git+https://git.sly.so/kade/futures-rs#bb436c8cfecce50b77459b644dc51d5cfc379adf"
 
 [[package]]
 name = "futures-util"
 version = "0.4.0-alpha.0"
-source = "git+https://git.sly.so/kade/futures-rs#5e326d53cccb7c8f1ea826aad89e32b11451dc03"
+source = "git+https://git.sly.so/kade/futures-rs#bb436c8cfecce50b77459b644dc51d5cfc379adf"
 dependencies = [
  "futures-channel",
  "futures-core",
@@ -787,7 +787,7 @@ dependencies = [
 [[package]]
 name = "getrandom"
 version = "0.4.3"
-source = "git+https://git.sly.so/kade/getrandom#b421f6930c5628a82487e92eca33b2f06083fbf6"
+source = "git+https://git.sly.so/kade/getrandom#6852ec5cae4a2e1bfc0c5699d550dfc00a423977"
 dependencies = [
  "libc 0.2.190",
  "r-efi",
@@ -830,7 +830,7 @@ dependencies = [
 [[package]]
 name = "hashbrown"
 version = "0.17.1"
-source = "git+https://git.sly.so/kade/hashbrown#7790d5968c511a25c9f07f6f29bd76487c472796"
+source = "git+https://git.sly.so/kade/hashbrown#2a2dc47399a4d4f2135c78dd668dc9bd712ae6e9"
 
 [[package]]
 name = "heck"
@@ -840,7 +840,7 @@ source = "git+https://git.sly.so/kade/heck#69d2a813420d7ffaad94d83891c8dc5589b9b
 [[package]]
 name = "hermit-abi"
 version = "0.5.2"
-source = "git+https://git.sly.so/kade/hermit-abi#9dc3d8d2bbd397524bc8ce98367bc2ba2ee76152"
+source = "git+https://git.sly.so/kade/hermit-abi#0d850956e9e29c92799b0c85f8a1c7df7ec7f776"
 
 [[package]]
 name = "http"
@@ -854,7 +854,7 @@ dependencies = [
 [[package]]
 name = "http-body"
 version = "1.0.1"
-source = "git+https://git.sly.so/kade/http-body#e54c55c902059c492d0c4f9d6d09d5df9323f90d"
+source = "git+https://git.sly.so/kade/http-body#dcbe565d04c2cb254c9a704355964b35bbfe004b"
 dependencies = [
  "bytes",
  "http",
@@ -863,7 +863,7 @@ dependencies = [
 [[package]]
 name = "http-body-util"
 version = "0.1.3"
-source = "git+https://git.sly.so/kade/http-body#e54c55c902059c492d0c4f9d6d09d5df9323f90d"
+source = "git+https://git.sly.so/kade/http-body#dcbe565d04c2cb254c9a704355964b35bbfe004b"
 dependencies = [
  "bytes",
  "futures-core",
@@ -875,17 +875,17 @@ dependencies = [
 [[package]]
 name = "http-range-header"
 version = "0.4.1"
-source = "git+https://git.sly.so/kade/http-range-header#27d3daec785c3e11d55e42cc4af0bb9580e31e71"
+source = "git+https://git.sly.so/kade/http-range-header#16db2d0a12861b8f7bfce59ede6593d9467d3a77"
 
 [[package]]
 name = "httparse"
 version = "1.10.1"
-source = "git+https://git.sly.so/kade/httparse#3394311e014cda8b76b576f0f7afb096cc3609e2"
+source = "git+https://git.sly.so/kade/httparse#7152112b19ce9e8f19bab74701a2fc99521f441d"
 
 [[package]]
 name = "httpdate"
 version = "1.0.3"
-source = "git+https://git.sly.so/kade/httpdate#1db12a50297e5a1c53c8452e2c9e56731bb17fd0"
+source = "git+https://git.sly.so/kade/httpdate#b88bad0f63ecec5499d03835fe55cc0065e82c2e"
 
 [[package]]
 name = "hyper"
@@ -911,7 +911,7 @@ dependencies = [
 [[package]]
 name = "hyper-rustls"
 version = "0.27.7"
-source = "git+https://git.sly.so/kade/hyper-rustls#ccfa46d5fda445c925426d386309fd4fbd9251f4"
+source = "git+https://git.sly.so/kade/hyper-rustls#f50317632a4421880ad7c2b951a368e338381dc0"
 dependencies = [
  "http",
  "hyper",
@@ -926,7 +926,7 @@ dependencies = [
 [[package]]
 name = "hyper-util"
 version = "0.1.20"
-source = "git+https://git.sly.so/kade/hyper-util#70361b14d479a28e32c333ea70a635b62170a99d"
+source = "git+https://git.sly.so/kade/hyper-util#1dc2f140fcf8e6414b8f6741509763f4f89a5a00"
 dependencies = [
  "base64",
  "bytes",
@@ -936,7 +936,7 @@ dependencies = [
  "http-body",
  "hyper",
  "ipnet",
- "libc 0.2.190",
+ "libc 1.0.0-alpha.3",
  "percent-encoding",
  "pin-project-lite",
  "socket2",
@@ -951,7 +951,7 @@ dependencies = [
 [[package]]
 name = "icu_collections"
 version = "2.3.0"
-source = "git+https://git.sly.so/kade/icu4x#966210d853ef35740fd1f294afbe4640f2d6b7a5"
+source = "git+https://git.sly.so/kade/icu4x#8bee47e213e86215ed128d0c8eec0d9a34a837c1"
 dependencies = [
  "displaydoc",
  "potential_utf",
@@ -964,7 +964,7 @@ dependencies = [
 [[package]]
 name = "icu_locale_core"
 version = "2.3.0"
-source = "git+https://git.sly.so/kade/icu4x#966210d853ef35740fd1f294afbe4640f2d6b7a5"
+source = "git+https://git.sly.so/kade/icu4x#8bee47e213e86215ed128d0c8eec0d9a34a837c1"
 dependencies = [
  "displaydoc",
  "litemap",
@@ -976,7 +976,7 @@ dependencies = [
 [[package]]
 name = "icu_normalizer"
 version = "2.3.0"
-source = "git+https://git.sly.so/kade/icu4x#966210d853ef35740fd1f294afbe4640f2d6b7a5"
+source = "git+https://git.sly.so/kade/icu4x#8bee47e213e86215ed128d0c8eec0d9a34a837c1"
 dependencies = [
  "icu_collections",
  "icu_normalizer_data",
@@ -989,12 +989,12 @@ dependencies = [
 [[package]]
 name = "icu_normalizer_data"
 version = "2.3.0"
-source = "git+https://git.sly.so/kade/icu4x#966210d853ef35740fd1f294afbe4640f2d6b7a5"
+source = "git+https://git.sly.so/kade/icu4x#8bee47e213e86215ed128d0c8eec0d9a34a837c1"
 
 [[package]]
 name = "icu_properties"
 version = "2.3.0"
-source = "git+https://git.sly.so/kade/icu4x#966210d853ef35740fd1f294afbe4640f2d6b7a5"
+source = "git+https://git.sly.so/kade/icu4x#8bee47e213e86215ed128d0c8eec0d9a34a837c1"
 dependencies = [
  "displaydoc",
  "icu_collections",
@@ -1008,12 +1008,12 @@ dependencies = [
 [[package]]
 name = "icu_properties_data"
 version = "2.3.0"
-source = "git+https://git.sly.so/kade/icu4x#966210d853ef35740fd1f294afbe4640f2d6b7a5"
+source = "git+https://git.sly.so/kade/icu4x#8bee47e213e86215ed128d0c8eec0d9a34a837c1"
 
 [[package]]
 name = "icu_provider"
 version = "2.3.1"
-source = "git+https://git.sly.so/kade/icu4x#966210d853ef35740fd1f294afbe4640f2d6b7a5"
+source = "git+https://git.sly.so/kade/icu4x#8bee47e213e86215ed128d0c8eec0d9a34a837c1"
 dependencies = [
  "displaydoc",
  "icu_locale_core",
@@ -1046,7 +1046,7 @@ dependencies = [
 [[package]]
 name = "indexmap"
 version = "2.13.0"
-source = "git+https://git.sly.so/kade/indexmap#8a15e2fc68469e33c45dc193bf67096f18b6ed79"
+source = "git+https://git.sly.so/kade/indexmap#675c8bc7fc8edd1a288b0129ec26ddfefaf6f44c"
 dependencies = [
  "equivalent",
  "hashbrown",
@@ -1069,7 +1069,7 @@ source = "git+https://git.sly.so/kade/ipnet#05d62e996371706ce8c3f84c831e23ea1825
 [[package]]
 name = "itertools"
 version = "0.14.0"
-source = "git+https://git.sly.so/kade/itertools#47a92af5460f33bc915b86ecb7d1814de1e2751a"
+source = "git+https://git.sly.so/kade/itertools#fc7c0f8849e61be46931c3793f9428bfb9cbcb93"
 dependencies = [
  "either",
 ]
@@ -1077,12 +1077,12 @@ dependencies = [
 [[package]]
 name = "itoa"
 version = "1.0.18"
-source = "git+https://git.sly.so/kade/itoa#112643d381ce3e125ac86363f2d65361b4b6c1f6"
+source = "git+https://git.sly.so/kade/itoa#e616b0604ff3f299de232a83bc250d0965cb9a84"
 
 [[package]]
 name = "jobserver"
 version = "0.1.35"
-source = "git+https://git.sly.so/kade/jobserver#fbad9e65b22ee669ceaa582dfa0f1c53ef24800d"
+source = "git+https://git.sly.so/kade/jobserver#e438c1a8c87dda52265f9057dc3b3b49b43112b0"
 dependencies = [
  "getrandom",
  "libc 0.2.190",
@@ -1105,12 +1105,12 @@ source = "git+https://git.sly.so/kade/lazy_static#692eed0206affd95948121171fb44d
 [[package]]
 name = "libc"
 version = "0.2.190"
-source = "git+https://git.sly.so/kade/libc#514fc4db6e10fd2b54d2d92c7a77800f75e92243"
+source = "git+https://git.sly.so/kade/rust-libc#9433c635bae2ce504e3f5c74b84b862d0a936132"
 
 [[package]]
 name = "libc"
 version = "1.0.0-alpha.3"
-source = "git+https://git.sly.so/kade/libc-rs#c525cd992809b6cd49a762a85a098205aa1d9b75"
+source = "git+https://git.sly.so/kade/libc-rs#5787d0b45557bf5090f0c3d7f160376348ad0b85"
 
 [[package]]
 name = "linux-raw-sys"
@@ -1120,12 +1120,12 @@ source = "git+https://git.sly.so/kade/linux-raw-sys#6f1be916c888cd534b107b9eec98
 [[package]]
 name = "litemap"
 version = "0.8.3"
-source = "git+https://git.sly.so/kade/icu4x#966210d853ef35740fd1f294afbe4640f2d6b7a5"
+source = "git+https://git.sly.so/kade/icu4x#8bee47e213e86215ed128d0c8eec0d9a34a837c1"
 
 [[package]]
 name = "lock_api"
 version = "0.5.0"
-source = "git+https://git.sly.so/kade/parking_lot#d04249db3eb998d42694fb838c071bd852a16075"
+source = "git+https://git.sly.so/kade/parking_lot#361f55e42311ff8a988ec3585d685b775c34de96"
 dependencies = [
  "scopeguard",
 ]
@@ -1133,7 +1133,7 @@ dependencies = [
 [[package]]
 name = "log"
 version = "0.4.29"
-source = "git+https://git.sly.so/kade/log#1ba9ccc3555c64361a22300c79bfc6e3c67f01b4"
+source = "git+https://git.sly.so/kade/log#2e4e98c8cb89b03eb3cdbd8b8458e02d32b03620"
 
 [[package]]
 name = "mappy-aof-compact"
@@ -1189,7 +1189,7 @@ dependencies = [
 [[package]]
 name = "mappy-core"
 version = "0.3.2"
-source = "git+https://git.sly.so/kade/mappy#90387526a7be76bccaff5d92d813c434323c549f"
+source = "git+https://git.sly.so/kade/mappy#4c07e7d742725dd20abb2f406d0995f99ca98810"
 dependencies = [
  "ahash",
  "async-channel",
@@ -1281,12 +1281,12 @@ dependencies = [
 [[package]]
 name = "matchit"
 version = "0.9.1"
-source = "git+https://git.sly.so/kade/matchit#310ac30561e97faff990464837d0ef10a240a6d4"
+source = "git+https://git.sly.so/kade/matchit#1acf811b11aa6ee29bd3498e9500e37f44c7aa50"
 
 [[package]]
 name = "memchr"
 version = "2.8.0"
-source = "git+https://git.sly.so/kade/memchr#29e411e804afa0912594dbe49ef9a38f9fb1f162"
+source = "git+https://git.sly.so/kade/memchr#ea964d85574cd1dc3f5ffab7d0a7edb444b6241c"
 
 [[package]]
 name = "mime"
@@ -1314,9 +1314,9 @@ dependencies = [
 [[package]]
 name = "mio"
 version = "1.2.0"
-source = "git+https://git.sly.so/kade/mio#b293eda2ef1307b82f50addbf25c29c618310a9a"
+source = "git+https://git.sly.so/kade/mio#a63c2cfa8297c195aaf645a8309667b48fab29fa"
 dependencies = [
- "libc 0.2.190",
+ "libc 1.0.0-alpha.3",
  "wasi",
  "windows-sys",
 ]
@@ -1324,7 +1324,7 @@ dependencies = [
 [[package]]
 name = "nu-ansi-term"
 version = "0.50.3"
-source = "git+https://git.sly.so/kade/nu-ansi-term#c1ff23f4581477986d51ced9cbe5f5f66aeb842d"
+source = "git+https://git.sly.so/kade/nu-ansi-term#d537f0bb038f1b9ffde251543413dca6feb26080"
 dependencies = [
  "windows-sys",
 ]
@@ -1345,31 +1345,31 @@ source = "git+https://git.sly.so/kade/once_cell#47d155c1e0245d6c499e08588347d8c0
 [[package]]
 name = "oorandom"
 version = "11.1.5"
-source = "git+https://git.sly.so/kade/oorandom#5b7a3b32ebeb312da32ff2a2d8bcb0c908cc0b4c"
+source = "git+https://git.sly.so/kade/oorandom#04b18def73e2fb7f5ae0028feb6b61c176ad6cc9"
 
 [[package]]
 name = "page_size"
 version = "0.6.0"
-source = "git+https://git.sly.so/kade/page_size#df1c8fb851e577c801da6ec3ffc205de7f397dfa"
+source = "git+https://git.sly.so/kade/page_size#d2fd1df1c3e1e82e716cd5e6b1adaa60fd9815a0"
 dependencies = [
- "libc 0.2.190",
+ "libc 1.0.0-alpha.3",
  "winapi",
 ]
 
 [[package]]
 name = "pagetable"
 version = "0.4.6"
-source = "git+https://git.sly.so/kade/pagetable#2481931ae4ef56199cb98b47f38e264f8fb4b8ed"
+source = "git+https://git.sly.so/kade/pagetable#7bb22a3b6353df9011f9f3253aeacd40cbd3f98d"
 
 [[package]]
 name = "parking"
 version = "2.2.1"
-source = "git+https://git.sly.so/kade/parking#0402240b980077b11326e1a6313ad29023117372"
+source = "git+https://git.sly.so/kade/parking#930846971f9963d205dcdfe43371240b78fc7e03"
 
 [[package]]
 name = "parking_lot"
 version = "0.13.0"
-source = "git+https://git.sly.so/kade/parking_lot#d04249db3eb998d42694fb838c071bd852a16075"
+source = "git+https://git.sly.so/kade/parking_lot#361f55e42311ff8a988ec3585d685b775c34de96"
 dependencies = [
  "lock_api",
  "parking_lot_core",
@@ -1378,7 +1378,7 @@ dependencies = [
 [[package]]
 name = "parking_lot_core"
 version = "0.10.0"
-source = "git+https://git.sly.so/kade/parking_lot#d04249db3eb998d42694fb838c071bd852a16075"
+source = "git+https://git.sly.so/kade/parking_lot#361f55e42311ff8a988ec3585d685b775c34de96"
 dependencies = [
  "libc 1.0.0-alpha.3",
  "redox_syscall",
@@ -1394,7 +1394,7 @@ source = "git+https://git.sly.so/kade/rust-url#e8af098990808132cd5ecb7444b1510af
 [[package]]
 name = "pin-project-lite"
 version = "0.2.17"
-source = "git+https://git.sly.so/kade/pin-project-lite#5edc3382143ae640c235f321f9828d3ba0a8da26"
+source = "git+https://git.sly.so/kade/pin-project-lite#2ef2c7b48699cb2ce68d4cf7fd3cf091b97f1b80"
 
 [[package]]
 name = "piper"
@@ -1409,7 +1409,7 @@ dependencies = [
 [[package]]
 name = "pkg-config"
 version = "0.3.34"
-source = "git+https://git.sly.so/kade/pkg-config#9dc06f4e96d49e51ba549e382ff22aac3058102d"
+source = "git+https://git.sly.so/kade/pkg-config#c6dfd1fc94c40a9ff8686074ee6f24b4397c5bb6"
 
 [[package]]
 name = "plotters"
@@ -1439,7 +1439,7 @@ dependencies = [
 [[package]]
 name = "polling"
 version = "3.11.0"
-source = "git+https://git.sly.so/kade/polling#384f1077e6d28ceb6f3e77cd8db6a98da06174b0"
+source = "git+https://git.sly.so/kade/polling#afd8da654c45eb498674a4663b7028bb8fa57cf6"
 dependencies = [
  "concurrent-queue",
  "hermit-abi",
@@ -1451,12 +1451,12 @@ dependencies = [
 [[package]]
 name = "portable-atomic"
 version = "1.15.0"
-source = "git+https://git.sly.so/kade/portable-atomic#25ce6da4c38eaf02a113f98d2b2ff9e87b284ee1"
+source = "git+https://git.sly.so/kade/portable-atomic#87c7d4468152c95dd0711d1c68e5848a9aece9e3"
 
 [[package]]
 name = "portable-atomic-util"
 version = "0.2.7"
-source = "git+https://git.sly.so/kade/portable-atomic-util#91516a3041d2dd929e3ca3873ea384961d73070a"
+source = "git+https://git.sly.so/kade/portable-atomic-util#76f2cfb1f14b836a2fb6be1ce525f83c0b985318"
 dependencies = [
  "portable-atomic",
 ]
@@ -1464,7 +1464,7 @@ dependencies = [
 [[package]]
 name = "potential_utf"
 version = "0.1.6"
-source = "git+https://git.sly.so/kade/icu4x#966210d853ef35740fd1f294afbe4640f2d6b7a5"
+source = "git+https://git.sly.so/kade/icu4x#8bee47e213e86215ed128d0c8eec0d9a34a837c1"
 dependencies = [
  "zerovec",
 ]
@@ -1472,7 +1472,7 @@ dependencies = [
 [[package]]
 name = "ppv-lite86"
 version = "0.2.21"
-source = "git+https://git.sly.so/kade/ppv-lite86#33c105ab0e9042f2eed511d8c9463b0a3998d479"
+source = "git+https://git.sly.so/kade/ppv-lite86#6d39b5fbc0e8304fcf3eec2813917e58b697798f"
 dependencies = [
  "zerocopy",
 ]
@@ -1480,7 +1480,7 @@ dependencies = [
 [[package]]
 name = "proc-macro-crate"
 version = "3.5.0"
-source = "git+https://git.sly.so/kade/proc-macro-crate#6074902074db1e6fa9f7c0fca86fa3b3e2d52b0a"
+source = "git+https://git.sly.so/kade/proc-macro-crate#d62497d8bd41c355c64a0d554cdccdc9d31e1de9"
 dependencies = [
  "toml_edit",
 ]
@@ -1488,7 +1488,7 @@ dependencies = [
 [[package]]
 name = "proc-macro2"
 version = "1.0.107"
-source = "git+https://git.sly.so/kade/proc-macro2#9710103d2ddc66b710e5b0cb9419481d4a453472"
+source = "git+https://git.sly.so/kade/proc-macro2#79919058313a369c8621546aede519d6d3c915c3"
 dependencies = [
  "unicode-ident",
 ]
@@ -1496,7 +1496,7 @@ dependencies = [
 [[package]]
 name = "proptest"
 version = "1.11.0"
-source = "git+https://git.sly.so/kade/proptest#d0b245c602c991453c53226fc2698a17df487e59"
+source = "git+https://git.sly.so/kade/proptest#0078d91545454822acb6a77dd3b573f3f32e2b45"
 dependencies = [
  "bit-set",
  "bit-vec",
@@ -1514,9 +1514,9 @@ dependencies = [
 [[package]]
 name = "pyo3"
 version = "0.28.3"
-source = "git+https://git.sly.so/kade/pyo3#5b3d02ac9c9f38f442a0d142c811f08cabc28a74"
+source = "git+https://git.sly.so/kade/pyo3#49f76899c1d7880be5a3adfb2b6a2e74b2d891bc"
 dependencies = [
- "libc 0.2.190",
+ "libc 1.0.0-alpha.3",
  "once_cell",
  "portable-atomic",
  "pyo3-build-config",
@@ -1527,7 +1527,7 @@ dependencies = [
 [[package]]
 name = "pyo3-build-config"
 version = "0.28.3"
-source = "git+https://git.sly.so/kade/pyo3#5b3d02ac9c9f38f442a0d142c811f08cabc28a74"
+source = "git+https://git.sly.so/kade/pyo3#49f76899c1d7880be5a3adfb2b6a2e74b2d891bc"
 dependencies = [
  "target-lexicon",
 ]
@@ -1535,16 +1535,16 @@ dependencies = [
 [[package]]
 name = "pyo3-ffi"
 version = "0.28.3"
-source = "git+https://git.sly.so/kade/pyo3#5b3d02ac9c9f38f442a0d142c811f08cabc28a74"
+source = "git+https://git.sly.so/kade/pyo3#49f76899c1d7880be5a3adfb2b6a2e74b2d891bc"
 dependencies = [
- "libc 0.2.190",
+ "libc 1.0.0-alpha.3",
  "pyo3-build-config",
 ]
 
 [[package]]
 name = "pyo3-macros"
 version = "0.28.3"
-source = "git+https://git.sly.so/kade/pyo3#5b3d02ac9c9f38f442a0d142c811f08cabc28a74"
+source = "git+https://git.sly.so/kade/pyo3#49f76899c1d7880be5a3adfb2b6a2e74b2d891bc"
 dependencies = [
  "proc-macro2",
  "pyo3-macros-backend",
@@ -1555,7 +1555,7 @@ dependencies = [
 [[package]]
 name = "pyo3-macros-backend"
 version = "0.28.3"
-source = "git+https://git.sly.so/kade/pyo3#5b3d02ac9c9f38f442a0d142c811f08cabc28a74"
+source = "git+https://git.sly.so/kade/pyo3#49f76899c1d7880be5a3adfb2b6a2e74b2d891bc"
 dependencies = [
  "heck",
  "proc-macro2",
@@ -1566,12 +1566,12 @@ dependencies = [
 [[package]]
 name = "quick-error"
 version = "1.2.3"
-source = "git+https://git.sly.so/kade/quick-error#a9e41b5a6905e0a1073a6f1700bffaec7d36e26a"
+source = "git+https://git.sly.so/kade/quick-error#3f43d040e150d6a567b542e4fdca5ee4df08a0bd"
 
 [[package]]
 name = "quickcheck"
 version = "1.1.0"
-source = "git+https://git.sly.so/kade/quickcheck#cba9ceed2413da6c9e87bbf89b35ae1762bf808f"
+source = "git+https://git.sly.so/kade/quickcheck#0de01fe4c25a8c67c43107f9cd87e4d770cc99c1"
 dependencies = [
  "env_logger",
  "log",
@@ -1581,7 +1581,7 @@ dependencies = [
 [[package]]
 name = "quote"
 version = "1.0.47"
-source = "git+https://git.sly.so/kade/quote#38a691e5e3f3298c15228861b446b95bb3d81893"
+source = "git+https://git.sly.so/kade/quote#cda913775c7827212d96cc9502dfbb44082acfbe"
 dependencies = [
  "proc-macro2",
 ]
@@ -1589,17 +1589,17 @@ dependencies = [
 [[package]]
 name = "quoted-string"
 version = "0.6.1"
-source = "git+https://git.sly.so/kade/quoted-string#5595e7882d72f2f66bfc21c1395760136f0fb882"
+source = "git+https://git.sly.so/kade/quoted-string#35e47ef6664c7dace005c07ea0ffdd17cae320d9"
 
 [[package]]
 name = "r-efi"
 version = "6.0.0"
-source = "git+https://git.sly.so/kade/r-efi#4fdaa546571c3fa90a66edd3e0b924f14542593b"
+source = "git+https://git.sly.so/kade/r-efi#7011dbf8266099b934e125c8aa74c2407075e0c2"
 
 [[package]]
 name = "rand"
 version = "0.10.3"
-source = "git+https://git.sly.so/kade/rand#03c46a5d84f36ad3c615b074d819d50ecb3ad32c"
+source = "git+https://git.sly.so/kade/rand#61f6e031f329c08a16c2a01d777acd082e624e03"
 dependencies = [
  "chacha20",
  "getrandom",
@@ -1609,7 +1609,7 @@ dependencies = [
 [[package]]
 name = "rand_chacha"
 version = "0.10.0"
-source = "git+https://git.sly.so/kade/rngs#5058ef4ff9414a8437c72119012408bd999a8cda"
+source = "git+https://git.sly.so/kade/rngs#46590dbbfabd85cf0c9665d23091bd8bc70f8efc"
 dependencies = [
  "ppv-lite86",
  "rand_core",
@@ -1623,7 +1623,7 @@ source = "git+https://git.sly.so/kade/rand_core#c2977b9584d0611d52b83f95d3d413ba
 [[package]]
 name = "rand_xorshift"
 version = "0.5.0"
-source = "git+https://git.sly.so/kade/rngs#5058ef4ff9414a8437c72119012408bd999a8cda"
+source = "git+https://git.sly.so/kade/rngs#46590dbbfabd85cf0c9665d23091bd8bc70f8efc"
 dependencies = [
  "rand_core",
 ]
@@ -1631,7 +1631,7 @@ dependencies = [
 [[package]]
 name = "rayon"
 version = "1.12.0"
-source = "git+https://git.sly.so/kade/rayon#a2deb36bdb4bca4c7e11f5b80250e6833f6231e0"
+source = "git+https://git.sly.so/kade/rayon#38de32dde371f4949bb55e82863323bb963280d1"
 dependencies = [
  "either",
  "rayon-core",
@@ -1640,7 +1640,7 @@ dependencies = [
 [[package]]
 name = "rayon-core"
 version = "1.13.0"
-source = "git+https://git.sly.so/kade/rayon#a2deb36bdb4bca4c7e11f5b80250e6833f6231e0"
+source = "git+https://git.sly.so/kade/rayon#38de32dde371f4949bb55e82863323bb963280d1"
 dependencies = [
  "crossbeam-deque",
  "crossbeam-utils",
@@ -1649,7 +1649,7 @@ dependencies = [
 [[package]]
 name = "redox_syscall"
 version = "0.5.18"
-source = "git+https://git.sly.so/kade/redox_syscall#a41827956b520718aeb5926209e739c2f0781251"
+source = "git+https://git.sly.so/kade/redox_syscall#2503bd229272740da54526e7e38735fa48c0d3d3"
 dependencies = [
  "bitflags",
 ]
@@ -1657,7 +1657,7 @@ dependencies = [
 [[package]]
 name = "regex"
 version = "1.13.1"
-source = "git+https://git.sly.so/kade/regex#7355ef75ed5a0f980e2ac5345166d158729835d1"
+source = "git+https://git.sly.so/kade/regex#2a692e187705393760de41320d39e1954130b5b1"
 dependencies = [
  "aho-corasick",
  "memchr",
@@ -1668,7 +1668,7 @@ dependencies = [
 [[package]]
 name = "regex-automata"
 version = "0.4.18"
-source = "git+https://git.sly.so/kade/regex#7355ef75ed5a0f980e2ac5345166d158729835d1"
+source = "git+https://git.sly.so/kade/regex#2a692e187705393760de41320d39e1954130b5b1"
 dependencies = [
  "aho-corasick",
  "memchr",
@@ -1678,12 +1678,12 @@ dependencies = [
 [[package]]
 name = "regex-syntax"
 version = "0.8.11"
-source = "git+https://git.sly.so/kade/regex#7355ef75ed5a0f980e2ac5345166d158729835d1"
+source = "git+https://git.sly.so/kade/regex#2a692e187705393760de41320d39e1954130b5b1"
 
 [[package]]
 name = "reqwest"
 version = "0.13.2"
-source = "git+https://git.sly.so/kade/reqwest#c2816a0ec5db118da580fd02704db460b5408b28"
+source = "git+https://git.sly.so/kade/reqwest#1df07b5bd544631c5f362254c57fab86a607a5cd"
 dependencies = [
  "base64",
  "bytes",
@@ -1722,7 +1722,7 @@ dependencies = [
 [[package]]
 name = "ring"
 version = "0.17.16000"
-source = "git+https://git.sly.so/kade/ring#1e2239a911b36573cf7c58cd7373c7c8de0fb642"
+source = "git+https://git.sly.so/kade/ring#cb331e78e2f13a95bd0fb086386c9547ca3b0968"
 dependencies = [
  "cc",
  "getrandom",
@@ -1734,7 +1734,7 @@ dependencies = [
 [[package]]
 name = "rustix"
 version = "1.1.6"
-source = "git+https://git.sly.so/kade/rustix#7d7693a2ad7c5452e0e0e94ceedf2ddf6a6d0741"
+source = "git+https://git.sly.so/kade/rustix#56f9d28d6f402200794529b7bff7593df78f0c1a"
 dependencies = [
  "bitflags",
  "errno",
@@ -1758,7 +1758,7 @@ dependencies = [
 [[package]]
 name = "rustls-pki-types"
 version = "1.15.1"
-source = "git+https://git.sly.so/kade/rustls-pki-types#a56d97af6c7061e370a088482aad4cce7915baee"
+source = "git+https://git.sly.so/kade/rustls-pki-types#ff9cf998084ef2682f8b11a26ffdd306023bfc24"
 dependencies = [
  "zeroize",
 ]
@@ -1786,7 +1786,7 @@ dependencies = [
 [[package]]
 name = "rustversion"
 version = "1.0.22"
-source = "git+https://git.sly.so/kade/rustversion#6aa05377982c8ad56d0c05c0a039abf63c9d0361"
+source = "git+https://git.sly.so/kade/rustversion#cda35e268590f811a1fc58df60b541b661afc693"
 
 [[package]]
 name = "rusty-fork"
@@ -1815,7 +1815,7 @@ source = "git+https://git.sly.so/kade/scopeguard#e756a2d479dfe8b587d86cf1247d390
 [[package]]
 name = "serde"
 version = "1.0.229"
-source = "git+https://git.sly.so/kade/serde#31648d4edc69a1793f0ebd8b96670ed90c029cc9"
+source = "git+https://git.sly.so/kade/serde#17014056f5e6c547ac1a02b47afd9d54ed4886d8"
 dependencies = [
  "serde_core",
  "serde_derive",
@@ -1824,7 +1824,7 @@ dependencies = [
 [[package]]
 name = "serde_core"
 version = "1.0.229"
-source = "git+https://git.sly.so/kade/serde#31648d4edc69a1793f0ebd8b96670ed90c029cc9"
+source = "git+https://git.sly.so/kade/serde#17014056f5e6c547ac1a02b47afd9d54ed4886d8"
 dependencies = [
  "serde_derive",
 ]
@@ -1832,7 +1832,7 @@ dependencies = [
 [[package]]
 name = "serde_derive"
 version = "1.0.229"
-source = "git+https://git.sly.so/kade/serde#31648d4edc69a1793f0ebd8b96670ed90c029cc9"
+source = "git+https://git.sly.so/kade/serde#17014056f5e6c547ac1a02b47afd9d54ed4886d8"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -1842,7 +1842,7 @@ dependencies = [
 [[package]]
 name = "serde_html_form"
 version = "0.4.0"
-source = "git+https://git.sly.so/kade/serde-html-form#7fdee61c5d47240b3273dc3fd547c486695a2e87"
+source = "git+https://git.sly.so/kade/serde-html-form#0351e13ae2fb8ffbef93fb178559e69ce4bf328d"
 dependencies = [
  "form_urlencoded",
  "indexmap",
@@ -1854,7 +1854,7 @@ dependencies = [
 [[package]]
 name = "serde_json"
 version = "1.0.151"
-source = "git+https://git.sly.so/kade/serde_json#5ab8723478ea5d9a2dee12fc09fbdd2da8317e43"
+source = "git+https://git.sly.so/kade/serde_json#088db3097c58932f918dd59c885b298a5f3c4c13"
 dependencies = [
  "itoa",
  "memchr",
@@ -1897,21 +1897,21 @@ source = "git+https://git.sly.so/kade/shlex#96c9a08cd1e6fc636fc2f3c899114e1172b7
 [[package]]
 name = "signal-hook-registry"
 version = "1.4.8"
-source = "git+https://git.sly.so/kade/signal-hook-registry#533514024356fba8fcbb4d150795711658baab6c"
+source = "git+https://git.sly.so/kade/signal-hook-registry#8ab3f589bb2a16483c61d914c10895047ae8ebb1"
 dependencies = [
  "errno",
- "libc 0.2.190",
+ "libc 1.0.0-alpha.3",
 ]
 
 [[package]]
 name = "slab"
 version = "0.4.12"
-source = "git+https://git.sly.so/kade/slab#66b110d47ade8dd0e599a91fe521aad6713706b1"
+source = "git+https://git.sly.so/kade/slab#16c0dbd8e0be3f30c819d1b31ec863269323200a"
 
 [[package]]
 name = "sled"
 version = "1.0.0-alpha.124"
-source = "git+https://git.sly.so/kade/sled#18208a3d9fa788c38036499bcae7be324fc9dd1b"
+source = "git+https://git.sly.so/kade/sled#13cd8789c9783416575d80fe1e52d4105c8cc4b2"
 dependencies = [
  "bitcode",
  "cache-advisor",
@@ -1958,16 +1958,16 @@ dependencies = [
 [[package]]
 name = "socket2"
 version = "0.6.3"
-source = "git+https://git.sly.so/kade/socket2#0aad09784e30cbe0144125c7271894f5a9fddb1d"
+source = "git+https://git.sly.so/kade/socket2#1effc345aac6a90a3dc76459e0f71d55791df638"
 dependencies = [
- "libc 0.2.190",
+ "libc 1.0.0-alpha.3",
  "windows-sys",
 ]
 
 [[package]]
 name = "stable_deref_trait"
 version = "1.2.1"
-source = "git+https://git.sly.so/kade/stable_deref_trait#240a949c8e3e21b2efe1a350ff37340027cb1196"
+source = "git+https://git.sly.so/kade/stable_deref_trait#13f3fb0297cf00fa37c8de6e1333f5a24f64004d"
 
 [[package]]
 name = "stack-map"
@@ -1980,7 +1980,7 @@ dependencies = [
 [[package]]
 name = "subtle"
 version = "2.6.1"
-source = "git+https://git.sly.so/kade/subtle#4839a1799c4bb9b9f5e5bfd458dab0da56ff17ba"
+source = "git+https://git.sly.so/kade/subtle#a934f453730a0066e96f30c889839e562f82d63c"
 
 [[package]]
 name = "syn"
@@ -2013,7 +2013,7 @@ dependencies = [
 [[package]]
 name = "system-configuration"
 version = "0.8.0"
-source = "git+https://git.sly.so/kade/system-configuration#6ef33607a0b102935fdb6c8c115c8f21b6fb99c0"
+source = "git+https://git.sly.so/kade/system-configuration#d099a4cd2be01064050c46c9ce0e0ea6386b16af"
 dependencies = [
  "bitflags",
  "core-foundation",
@@ -2023,24 +2023,23 @@ dependencies = [
 [[package]]
 name = "system-configuration-sys"
 version = "0.6.0"
-source = "git+https://git.sly.so/kade/system-configuration#6ef33607a0b102935fdb6c8c115c8f21b6fb99c0"
+source = "git+https://git.sly.so/kade/system-configuration#d099a4cd2be01064050c46c9ce0e0ea6386b16af"
 dependencies = [
  "core-foundation-sys",
- "libc 0.2.190",
+ "libc 1.0.0-alpha.3",
 ]
 
 [[package]]
 name = "target-lexicon"
 version = "0.13.5"
-source = "git+https://git.sly.so/kade/target-lexicon#a541971818dc1f75f97767e4315fbcde01a7fae4"
+source = "git+https://git.sly.so/kade/target-lexicon#07227a55456271626d5f3fbd552cafa1ee0a9188"
 
 [[package]]
 name = "tempfile"
 version = "3.27.0"
-source = "git+https://git.sly.so/kade/tempfile#bfd7d2b6c56c4ab06aad96097ce15dfe3902ba77"
+source = "git+https://git.sly.so/kade/tempfile#eed80abd187ce03a3eda7958d6240f6e4728ab12"
 dependencies = [
  "fastrand",
- "getrandom",
  "once_cell",
  "rustix",
  "windows-sys",
@@ -2067,12 +2066,12 @@ dependencies = [
 [[package]]
 name = "thread_local"
 version = "1.1.9"
-source = "git+https://git.sly.so/kade/thread_local-rs#51f374c342db6b4fa38a5612dea4dbf700373b0b"
+source = "git+https://git.sly.so/kade/thread_local-rs#44b81c877d84655d6dce3386c553b4629a457468"
 
 [[package]]
 name = "tinystr"
 version = "0.8.4"
-source = "git+https://git.sly.so/kade/icu4x#966210d853ef35740fd1f294afbe4640f2d6b7a5"
+source = "git+https://git.sly.so/kade/icu4x#8bee47e213e86215ed128d0c8eec0d9a34a837c1"
 dependencies = [
  "displaydoc",
  "zerovec",
@@ -2081,7 +2080,7 @@ dependencies = [
 [[package]]
 name = "tinytemplate"
 version = "1.2.1"
-source = "git+https://git.sly.so/kade/tinytemplate#5e8de7bb2dd8de9dea96686cd970f39fcf5b43e0"
+source = "git+https://git.sly.so/kade/tinytemplate#20a2efe75895735a6b5e7bb33fc6c4f81f14be02"
 dependencies = [
  "serde",
  "serde_json",
@@ -2090,7 +2089,7 @@ dependencies = [
 [[package]]
 name = "tokio"
 version = "1.52.2"
-source = "git+https://git.sly.so/kade/tokio#5d3035d960f5c75b611e07ece59ede54316f9c90"
+source = "git+https://git.sly.so/kade/tokio#8d29d120de5eb1d5eb777520458e2e4b19d2706a"
 dependencies = [
  "bytes",
  "libc 0.2.190",
@@ -2106,7 +2105,7 @@ dependencies = [
 [[package]]
 name = "tokio-macros"
 version = "2.7.0"
-source = "git+https://git.sly.so/kade/tokio#5d3035d960f5c75b611e07ece59ede54316f9c90"
+source = "git+https://git.sly.so/kade/tokio#8d29d120de5eb1d5eb777520458e2e4b19d2706a"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -2126,7 +2125,7 @@ dependencies = [
 [[package]]
 name = "tokio-util"
 version = "0.7.18"
-source = "git+https://git.sly.so/kade/tokio#5d3035d960f5c75b611e07ece59ede54316f9c90"
+source = "git+https://git.sly.so/kade/tokio#8d29d120de5eb1d5eb777520458e2e4b19d2706a"
 dependencies = [
  "bytes",
  "futures-core",
@@ -2138,7 +2137,7 @@ dependencies = [
 [[package]]
 name = "toml_datetime"
 version = "1.1.0+spec-1.1.0"
-source = "git+https://git.sly.so/kade/toml#6c89b7bdbb8c8fd0c7a618e2c2c132c7562fb8ab"
+source = "git+https://git.sly.so/kade/toml#d69e58e7adb3360458a421f381ed1fb2fe525741"
 dependencies = [
  "serde_core",
 ]
@@ -2146,7 +2145,7 @@ dependencies = [
 [[package]]
 name = "toml_edit"
 version = "0.25.8+spec-1.1.0"
-source = "git+https://git.sly.so/kade/toml#6c89b7bdbb8c8fd0c7a618e2c2c132c7562fb8ab"
+source = "git+https://git.sly.so/kade/toml#d69e58e7adb3360458a421f381ed1fb2fe525741"
 dependencies = [
  "indexmap",
  "toml_datetime",
@@ -2157,7 +2156,7 @@ dependencies = [
 [[package]]
 name = "toml_parser"
 version = "1.1.0+spec-1.1.0"
-source = "git+https://git.sly.so/kade/toml#6c89b7bdbb8c8fd0c7a618e2c2c132c7562fb8ab"
+source = "git+https://git.sly.so/kade/toml#d69e58e7adb3360458a421f381ed1fb2fe525741"
 dependencies = [
  "winnow",
 ]
@@ -2165,7 +2164,7 @@ dependencies = [
 [[package]]
 name = "tower"
 version = "0.5.3"
-source = "git+https://git.sly.so/kade/tower#0adb270efe3afa93b13ffb37c0d550c24e1b040a"
+source = "git+https://git.sly.so/kade/tower#98dc48f227239448ed048fcf9f4f9a7c07aadaf8"
 dependencies = [
  "futures-core",
  "futures-util",
@@ -2180,7 +2179,7 @@ dependencies = [
 [[package]]
 name = "tower-http"
 version = "0.6.8"
-source = "git+https://git.sly.so/kade/tower-http#ceab9f858a48d0bc92d2e54b0e2909ac1baa3760"
+source = "git+https://git.sly.so/kade/tower-http#5ff2e5df37aed57fad1c94bc1da372d232543b39"
 dependencies = [
  "bitflags",
  "bytes",
@@ -2207,17 +2206,17 @@ dependencies = [
 [[package]]
 name = "tower-layer"
 version = "0.3.3"
-source = "git+https://git.sly.so/kade/tower#0adb270efe3afa93b13ffb37c0d550c24e1b040a"
+source = "git+https://git.sly.so/kade/tower#98dc48f227239448ed048fcf9f4f9a7c07aadaf8"
 
 [[package]]
 name = "tower-service"
 version = "0.3.3"
-source = "git+https://git.sly.so/kade/tower#0adb270efe3afa93b13ffb37c0d550c24e1b040a"
+source = "git+https://git.sly.so/kade/tower#98dc48f227239448ed048fcf9f4f9a7c07aadaf8"
 
 [[package]]
 name = "tracing"
 version = "0.2.0"
-source = "git+https://git.sly.so/kade/tracing#a6e68097754c900e2413ce7ad7eee33edc0e0ca4"
+source = "git+https://git.sly.so/kade/tracing#f95e90d61a0612092fe5b37e47ac8d60115dee45"
 dependencies = [
  "log",
  "pin-project-lite",
@@ -2229,7 +2228,7 @@ dependencies = [
 [[package]]
 name = "tracing-attributes"
 version = "0.2.0"
-source = "git+https://git.sly.so/kade/tracing#a6e68097754c900e2413ce7ad7eee33edc0e0ca4"
+source = "git+https://git.sly.so/kade/tracing#f95e90d61a0612092fe5b37e47ac8d60115dee45"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -2239,7 +2238,7 @@ dependencies = [
 [[package]]
 name = "tracing-core"
 version = "0.2.0"
-source = "git+https://git.sly.so/kade/tracing#a6e68097754c900e2413ce7ad7eee33edc0e0ca4"
+source = "git+https://git.sly.so/kade/tracing#f95e90d61a0612092fe5b37e47ac8d60115dee45"
 dependencies = [
  "once_cell",
  "portable-atomic",
@@ -2249,7 +2248,7 @@ dependencies = [
 [[package]]
 name = "tracing-log"
 version = "0.2.0"
-source = "git+https://git.sly.so/kade/tracing#a6e68097754c900e2413ce7ad7eee33edc0e0ca4"
+source = "git+https://git.sly.so/kade/tracing#f95e90d61a0612092fe5b37e47ac8d60115dee45"
 dependencies = [
  "log",
  "once_cell",
@@ -2259,7 +2258,7 @@ dependencies = [
 [[package]]
 name = "tracing-subscriber"
 version = "0.3.0"
-source = "git+https://git.sly.so/kade/tracing#a6e68097754c900e2413ce7ad7eee33edc0e0ca4"
+source = "git+https://git.sly.so/kade/tracing#f95e90d61a0612092fe5b37e47ac8d60115dee45"
 dependencies = [
  "matchers",
  "nu-ansi-term",
@@ -2277,12 +2276,12 @@ dependencies = [
 [[package]]
 name = "try-lock"
 version = "0.2.5"
-source = "git+https://git.sly.so/kade/try-lock#4f5197e4b1c25194f7877bd98bad287e0f5991e5"
+source = "git+https://git.sly.so/kade/try-lock#c5945f8a85b7d5d591f5ddde3278bbb9aa8d8c71"
 
 [[package]]
 name = "twox-hash"
 version = "2.1.2"
-source = "git+https://git.sly.so/kade/twox-hash#b0c7192ee850e133798bdd190989119b2d0090da"
+source = "git+https://git.sly.so/kade/twox-hash#16b1b09cbd12497be6c7941328a98fc93f85fd7e"
 dependencies = [
  "rand",
 ]
@@ -2290,7 +2289,7 @@ dependencies = [
 [[package]]
 name = "unarray"
 version = "0.1.4"
-source = "git+https://git.sly.so/kade/unarray#83cd471cb7a65a010ed0befbf10bf78a2210c2cf"
+source = "git+https://git.sly.so/kade/unarray#b8e7da9c65b1ffbd9da430a53033e249d759e4c2"
 
 [[package]]
 name = "unicase"
@@ -2300,12 +2299,12 @@ source = "git+https://git.sly.so/kade/unicase#003be49720914e65bbfd84816748c2112c
 [[package]]
 name = "unicode-ident"
 version = "1.0.26"
-source = "git+https://git.sly.so/kade/unicode-ident#33e2f0a0b9d371d5e4f89f679d1553b2e7ac53ba"
+source = "git+https://git.sly.so/kade/unicode-ident#0f5ed2dbb51b5c0b846581a1659907f1f44d266a"
 
 [[package]]
 name = "untrusted"
 version = "0.9.0"
-source = "git+https://git.sly.so/kade/untrusted#2671b040c4db2189240531365af41eeddcf1663f"
+source = "git+https://git.sly.so/kade/untrusted#ca27aef72284b243e4e6648b90bb32c995ae1767"
 
 [[package]]
 name = "url"
@@ -2321,7 +2320,7 @@ dependencies = [
 [[package]]
 name = "urlencoding"
 version = "2.1.4"
-source = "git+https://git.sly.so/kade/urlencoding#4686c5e5d2d9d4c8072bd1705597064157868375"
+source = "git+https://git.sly.so/kade/urlencoding#4a75c8514d95e8a3b61ff938672bec7efc2ae690"
 
 [[package]]
 name = "utf8_iter"
@@ -2336,9 +2335,9 @@ source = "git+https://git.sly.so/kade/version_check#afc73536736c491dc024fa11127a
 [[package]]
 name = "wait-timeout"
 version = "0.2.1"
-source = "git+https://git.sly.so/kade/wait-timeout#93e2c311d17c0002c6a98eafe0dafc520eb43961"
+source = "git+https://git.sly.so/kade/wait-timeout#e4115887b9f50b601db6711120b50057ec1db82f"
 dependencies = [
- "libc 0.2.190",
+ "libc 1.0.0-alpha.3",
 ]
 
 [[package]]
@@ -2353,7 +2352,7 @@ dependencies = [
 [[package]]
 name = "want"
 version = "0.3.2"
-source = "git+https://git.sly.so/kade/want#7e27bb608d21fa94ec93a1ce751d861304f1fe06"
+source = "git+https://git.sly.so/kade/want#151fcf290ad6014033d7717c212ffed1198808f0"
 dependencies = [
  "try-lock",
 ]
@@ -2361,7 +2360,7 @@ dependencies = [
 [[package]]
 name = "wasi"
 version = "0.14.7+wasi-0.2.4"
-source = "git+https://git.sly.so/kade/wasi-rs#14f4ec90e2c7ef619d425394b01d6a25a8d2965b"
+source = "git+https://git.sly.so/kade/wasi-rs#8debfb7c668ab6d7f4d1409dfd4f33b05eb20032"
 dependencies = [
  "wasip2",
 ]
@@ -2369,7 +2368,7 @@ dependencies = [
 [[package]]
 name = "wasip2"
 version = "1.0.3+wasi-0.2.9"
-source = "git+https://git.sly.so/kade/wasi-rs#14f4ec90e2c7ef619d425394b01d6a25a8d2965b"
+source = "git+https://git.sly.so/kade/wasi-rs#8debfb7c668ab6d7f4d1409dfd4f33b05eb20032"
 dependencies = [
  "wit-bindgen",
 ]
@@ -2426,7 +2425,7 @@ dependencies = [
 [[package]]
 name = "watch"
 version = "0.2.3"
-source = "git+https://git.sly.so/kade/watch#3281ff697c38e5d423a62b909ff26dd743d9dc9a"
+source = "git+https://git.sly.so/kade/watch#9ba218b530f54c71e0b82b2c6e9ee342aab6271f"
 
 [[package]]
 name = "web-sys"
@@ -2530,12 +2529,12 @@ dependencies = [
 [[package]]
 name = "writeable"
 version = "0.6.4"
-source = "git+https://git.sly.so/kade/icu4x#966210d853ef35740fd1f294afbe4640f2d6b7a5"
+source = "git+https://git.sly.so/kade/icu4x#8bee47e213e86215ed128d0c8eec0d9a34a837c1"
 
 [[package]]
 name = "yoke"
 version = "0.8.3"
-source = "git+https://git.sly.so/kade/icu4x#966210d853ef35740fd1f294afbe4640f2d6b7a5"
+source = "git+https://git.sly.so/kade/icu4x#8bee47e213e86215ed128d0c8eec0d9a34a837c1"
 dependencies = [
  "stable_deref_trait",
  "yoke-derive",
@@ -2545,7 +2544,7 @@ dependencies = [
 [[package]]
 name = "yoke-derive"
 version = "0.8.4"
-source = "git+https://git.sly.so/kade/icu4x#966210d853ef35740fd1f294afbe4640f2d6b7a5"
+source = "git+https://git.sly.so/kade/icu4x#8bee47e213e86215ed128d0c8eec0d9a34a837c1"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -2574,7 +2573,7 @@ dependencies = [
 [[package]]
 name = "zerofrom"
 version = "0.1.8"
-source = "git+https://git.sly.so/kade/icu4x#966210d853ef35740fd1f294afbe4640f2d6b7a5"
+source = "git+https://git.sly.so/kade/icu4x#8bee47e213e86215ed128d0c8eec0d9a34a837c1"
 dependencies = [
  "zerofrom-derive",
 ]
@@ -2582,7 +2581,7 @@ dependencies = [
 [[package]]
 name = "zerofrom-derive"
 version = "0.1.8"
-source = "git+https://git.sly.so/kade/icu4x#966210d853ef35740fd1f294afbe4640f2d6b7a5"
+source = "git+https://git.sly.so/kade/icu4x#8bee47e213e86215ed128d0c8eec0d9a34a837c1"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -2593,12 +2592,12 @@ dependencies = [
 [[package]]
 name = "zeroize"
 version = "1.9.0"
-source = "git+https://git.sly.so/kade/crypto-utils#d78310fcf0aa959a9cb90380787dfb788937b22c"
+source = "git+https://git.sly.so/kade/crypto-utils#2052bd24bcc699807337e3cf80302a7301931d8f"
 
 [[package]]
 name = "zerotrie"
 version = "0.2.5"
-source = "git+https://git.sly.so/kade/icu4x#966210d853ef35740fd1f294afbe4640f2d6b7a5"
+source = "git+https://git.sly.so/kade/icu4x#8bee47e213e86215ed128d0c8eec0d9a34a837c1"
 dependencies = [
  "displaydoc",
  "yoke",
@@ -2608,7 +2607,7 @@ dependencies = [
 [[package]]
 name = "zerovec"
 version = "0.11.8"
-source = "git+https://git.sly.so/kade/icu4x#966210d853ef35740fd1f294afbe4640f2d6b7a5"
+source = "git+https://git.sly.so/kade/icu4x#8bee47e213e86215ed128d0c8eec0d9a34a837c1"
 dependencies = [
  "yoke",
  "zerofrom",
@@ -2618,7 +2617,7 @@ dependencies = [
 [[package]]
 name = "zerovec-derive"
 version = "0.11.6"
-source = "git+https://git.sly.so/kade/icu4x#966210d853ef35740fd1f294afbe4640f2d6b7a5"
+source = "git+https://git.sly.so/kade/icu4x#8bee47e213e86215ed128d0c8eec0d9a34a837c1"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -2633,7 +2632,7 @@ source = "git+https://git.sly.so/kade/zmij#0aadaa5233c9c74d166b928204529b903333a
 [[package]]
 name = "zstd"
 version = "0.13.3"
-source = "git+https://git.sly.so/kade/zstd#ff26be292c7639636a108e7139854a2a84aa8f73"
+source = "git+https://git.sly.so/kade/zstd#6b92ff2ae1eb686c7125c279aefd7a2038bfea2f"
 dependencies = [
  "zstd-safe",
 ]
@@ -2641,7 +2640,7 @@ dependencies = [
 [[package]]
 name = "zstd-safe"
 version = "7.2.4"
-source = "git+https://git.sly.so/kade/zstd#ff26be292c7639636a108e7139854a2a84aa8f73"
+source = "git+https://git.sly.so/kade/zstd#6b92ff2ae1eb686c7125c279aefd7a2038bfea2f"
 dependencies = [
  "zstd-sys",
 ]
@@ -2649,7 +2648,7 @@ dependencies = [
 [[package]]
 name = "zstd-sys"
 version = "2.0.16+zstd.1.5.7"
-source = "git+https://git.sly.so/kade/zstd#ff26be292c7639636a108e7139854a2a84aa8f73"
+source = "git+https://git.sly.so/kade/zstd#6b92ff2ae1eb686c7125c279aefd7a2038bfea2f"
 dependencies = [
  "cc",
  "pkg-config",
