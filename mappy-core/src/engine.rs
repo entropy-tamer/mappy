@@ -29,6 +29,18 @@ impl MergeOperator<Vec<u8>> for ReplaceOperator {
     }
 }
 
+/// Merge operator for the engine's membership-only maplet: unit values have nothing to merge.
+#[derive(Debug, Clone, Default)]
+struct MembershipOperator;
+
+impl MergeOperator<()> for MembershipOperator {
+    fn merge(&self, _existing: (), _new: ()) -> MapletResult<()> {
+        Ok(())
+    }
+
+    fn identity(&self) {}
+}
+
 /// Engine configuration
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct EngineConfig {
@@ -73,8 +85,8 @@ pub struct EngineStats {
 
 /// Main engine that combines maplet with storage
 pub struct Engine {
-    /// The maplet for approximate key-value operations (Maplet is already thread-safe with internal Arc<RwLock> fields)
-    maplet: Arc<Maplet<String, Vec<u8>, ReplaceOperator>>,
+    /// Membership index; values live only in storage (Maplet is already thread-safe with internal Arc<RwLock> fields)
+    maplet: Arc<Maplet<String, (), MembershipOperator>>,
     /// The storage backend
     storage: Arc<dyn Storage>,
     /// TTL manager
@@ -93,7 +105,7 @@ impl Engine {
     /// # Errors
     /// Returns an error if the engine cannot be created with the given configuration.
     pub async fn new(config: EngineConfig) -> MapletResult<Self> {
-        let maplet = Arc::new(Maplet::<String, Vec<u8>, ReplaceOperator>::with_config(
+        let maplet = Arc::new(Maplet::<String, (), MembershipOperator>::with_config(
             config.maplet.clone(),
         )?);
 
@@ -116,8 +128,8 @@ impl Engine {
         if config.persistence_mode != PersistenceMode::Memory {
             let stored_keys = storage.keys().await?;
             for key in stored_keys {
-                if let Some(value) = storage.get(&key).await? {
-                    Arc::clone(&maplet).insert(key, value).await?;
+                if storage.exists(&key).await? {
+                    Arc::clone(&maplet).insert(key, ()).await?;
                 }
             }
         }
@@ -214,9 +226,7 @@ impl Engine {
         let key = key.into();
 
         // Store in the maplet for approximate membership
-        Arc::clone(&self.maplet)
-            .insert(key.clone(), value.clone())
-            .await?;
+        Arc::clone(&self.maplet).insert(key.clone(), ()).await?;
 
         // Store in the actual storage backend
         self.storage.set(key, value).await?;
@@ -493,6 +503,41 @@ mod tests {
         let deleted = engine.delete("key1".to_string()).await.unwrap();
         assert!(deleted);
         assert!(!engine.exists("key1".to_string()).await.unwrap());
+    }
+
+    #[tokio::test]
+    async fn test_engine_maplet_keeps_membership_only() {
+        let engine = Engine::new(EngineConfig::default()).await.unwrap();
+        let value = vec![7u8; 64 * 1024];
+        engine.set("big", value.clone()).await.unwrap();
+
+        // Compile-time pin: a `()` payload cannot hold a second copy of the value.
+        fn membership_only(_: &Maplet<String, (), MembershipOperator>) {}
+        membership_only(engine.maplet.as_ref());
+
+        assert_eq!(
+            Arc::clone(&engine.maplet).query("big".to_string()).await,
+            Some(())
+        );
+        assert_eq!(engine.get("big").await.unwrap(), Some(value));
+    }
+
+    #[tokio::test]
+    async fn test_engine_aof_replay_keeps_values_in_storage() {
+        let temp_dir = TempDir::new().unwrap();
+        let config = EngineConfig {
+            persistence_mode: PersistenceMode::AOF,
+            data_dir: Some(temp_dir.path().to_string_lossy().into_owned()),
+            ..Default::default()
+        };
+        {
+            let engine = Engine::new(config.clone()).await.unwrap();
+            engine.set("key", b"value".to_vec()).await.unwrap();
+            engine.close().await.unwrap();
+        }
+
+        let reopened = Engine::new(config).await.unwrap();
+        assert_eq!(reopened.get("key").await.unwrap(), Some(b"value".to_vec()));
     }
 
     #[tokio::test]
