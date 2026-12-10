@@ -69,7 +69,6 @@ steps:
     environment:
       CARGO_NET_OFFLINE: "false"
       CARGO_NET_GIT_FETCH_WITH_CLI: "true"
-      CARGO_UNSTABLE_HEADSTART: "true"
 
   test:
     image: localhost/kade-rust:stable
@@ -80,7 +79,6 @@ steps:
     environment:
       CARGO_NET_OFFLINE: "false"
       CARGO_NET_GIT_FETCH_WITH_CLI: "true"
-      CARGO_UNSTABLE_HEADSTART: "true"
 
   # The lint debt that made this step advisory is gone: as of 2026-10-21 the
   # workspace has zero clippy pedantic or nursery sites and no new #[allow]
@@ -102,7 +100,6 @@ steps:
     environment:
       CARGO_NET_OFFLINE: "false"
       CARGO_NET_GIT_FETCH_WITH_CLI: "true"
-      CARGO_UNSTABLE_HEADSTART: "true"
 
   # The nursery lint set is unstable by design: its members change between
   # rustc releases. It is reported, not enforced, so a toolchain bump does
@@ -117,7 +114,6 @@ steps:
     environment:
       CARGO_NET_OFFLINE: "false"
       CARGO_NET_GIT_FETCH_WITH_CLI: "true"
-      CARGO_UNSTABLE_HEADSTART: "true"
 
   fmt:
     image: localhost/kade-rust:stable
@@ -128,4 +124,3 @@ steps:
     environment:
       CARGO_NET_OFFLINE: "false"
       CARGO_NET_GIT_FETCH_WITH_CLI: "true"
-      CARGO_UNSTABLE_HEADSTART: "true"
