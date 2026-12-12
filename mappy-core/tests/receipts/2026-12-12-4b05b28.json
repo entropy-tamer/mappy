@@ -1,0 +1,61 @@
+{
+  "schema": "project-receipt/v1",
+  "receipt_id": "mappy-4b05b28-properties-2026-12-12",
+  "project": "mappy",
+  "repo": "kade/mappy",
+  "commit": "4b05b287ed6d32baa0055c50eedda786c7e670b9",
+  "dirty": false,
+  "date": "2026-12-12",
+  "command": [
+    "cargo",
+    "test",
+    "-p",
+    "mappy-core",
+    "--test",
+    "properties"
+  ],
+  "cwd": ".",
+  "command_path": "mappy-core/tests/properties.rs",
+  "scratch": false,
+  "arm": {
+    "runner": "cargo test",
+    "runner_version": "1.102.0",
+    "generator": "proptest",
+    "generator_version": "1.11.0",
+    "seed": "checked-in: mappy-core/tests/properties.proptest-regressions",
+    "toolchain": "rustc 1.102.0 (9edf30879 2026-11-19) (Arch Linux rust 2:1.102.0-2)",
+    "model": "none",
+    "quantization": "none",
+    "config_hash": "sha256:963cd1013ef805431e038a0a69dcdcad53d2fe5f7c8dd7e4daa2b030a713ec33"
+  },
+  "denominator": {
+    "unit": "case",
+    "n": 60000,
+    "accepted": 60000,
+    "counted": "generated cases across 6 properties (CASES=10000 each, all passed)"
+  },
+  "result": {
+    "class": "pass",
+    "oracle": "proptest property assertions in mappy-core/tests/properties.rs",
+    "canary": "absent",
+    "artifact_paths": [],
+    "duration_ms": 43252
+  },
+  "extensions": {
+    "receipt_path": "target/mappy-receipts/2026-12-12-4b05b28.json",
+    "log_path": "target/mappy-receipts/2026-12-12-4b05b28.log",
+    "cases_per_property": 10000,
+    "properties_run": 6,
+    "properties_passed": 6,
+    "properties_failed": 0,
+    "properties_ignored": 0,
+    "cargo_summary": "ok. 6 passed; 0 failed; 0 ignored",
+    "config_hash_inputs": [
+      "Cargo.toml",
+      "Cargo.lock",
+      "mappy-core/Cargo.toml",
+      "mappy-core/tests/properties.rs",
+      "mappy-core/tests/properties.proptest-regressions"
+    ]
+  }
+}
