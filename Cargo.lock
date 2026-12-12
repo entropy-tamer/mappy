@@ -1110,7 +1110,7 @@ source = "git+https://git.sly.so/kade/rust-libc#9433c635bae2ce504e3f5c74b84b862d
 [[package]]
 name = "libc"
 version = "1.0.0-alpha.3"
-source = "git+https://git.sly.so/kade/libc-rs#5787d0b45557bf5090f0c3d7f160376348ad0b85"
+source = "git+https://git.sly.so/kade/libc-rs#e873f149e052bf4b9b7f55d96977b893d87c6dbf"
 
 [[package]]
 name = "linux-raw-sys"
