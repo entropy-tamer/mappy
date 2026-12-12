@@ -11,14 +11,31 @@ use std::collections::{BTreeMap, HashMap};
 use std::fs::{File, OpenOptions};
 use std::io::{BufRead, BufReader, BufWriter, Write};
 use std::path::{Path, PathBuf};
-use std::sync::Arc;
+use std::sync::atomic::{AtomicU64, Ordering};
+use std::sync::{Arc, Mutex, PoisonError};
 use std::time::Duration;
 use std::time::Instant;
+
+/// One cached AOF value with its last-access stamp.
+struct CachedValue {
+    value: Vec<u8>,
+    /// Monotonic access stamp; the lowest stamp is evicted first.
+    stamp: AtomicU64,
+}
+
+impl CachedValue {
+    const fn new(value: Vec<u8>, stamp: u64) -> Self {
+        Self {
+            value,
+            stamp: AtomicU64::new(stamp),
+        }
+    }
+}
 
 /// AOF storage backend
 pub struct AOFStorage {
     /// In-memory cache
-    cache: Arc<DashMap<String, Vec<u8>>>,
+    cache: Arc<DashMap<String, CachedValue>>,
     /// AOF file path
     aof_path: std::path::PathBuf,
     /// Configuration
@@ -30,6 +47,12 @@ pub struct AOFStorage {
     start_time: Instant,
     /// Background sync task handle
     sync_handle: Option<std::pin::Pin<Box<dyn std::future::Future<Output = ()> + Send + Sync>>>,
+    /// Last-access clock for LRU eviction
+    access_clock: AtomicU64,
+    /// Bytes held by `cache` (key plus value lengths)
+    cached_bytes: AtomicU64,
+    /// Serializes cache mutations with eviction so the byte count stays exact
+    cache_write: Mutex<()>,
 }
 
 #[derive(serde::Serialize, serde::Deserialize)]
@@ -62,6 +85,27 @@ fn apply_entries(
     }
 }
 
+/// Feed every intact entry on one AOF line to the matching callback.
+fn visit_aof_entries(
+    line: &str,
+    mut on_set: impl FnMut(String, Vec<u8>),
+    mut on_delete: impl FnMut(&str),
+) -> (usize, Option<serde_json::Error>) {
+    apply_entries(line, |entry| match entry {
+        AOFEntry::Set { key, value } => on_set(key, value),
+        AOFEntry::Delete { key } => on_delete(&key),
+    })
+}
+
+fn warn_skipped_entries(applied: usize, error: Option<serde_json::Error>) {
+    if let Some(error) = error {
+        tracing::warn!(error = %error, "skipping malformed AOF entry");
+    }
+    if applied == 0 {
+        tracing::warn!("skipping unparseable AOF line");
+    }
+}
+
 /// Replay every intact entry on one AOF line.
 ///
 /// A concurrent appender can leave two complete JSON objects on one line when
@@ -69,20 +113,16 @@ fn apply_entries(
 /// replays both. A genuinely broken line is skipped with a warning: one bad
 /// record must not make the whole log unavailable.
 pub(crate) fn apply_aof_line(cache: &DashMap<String, Vec<u8>>, line: &str) {
-    let (applied, error) = apply_entries(line, |entry| match entry {
-        AOFEntry::Set { key, value } => {
+    let (applied, error) = visit_aof_entries(
+        line,
+        |key, value| {
             cache.insert(key, value);
-        }
-        AOFEntry::Delete { key } => {
-            cache.remove(&key);
-        }
-    });
-    if let Some(error) = error {
-        tracing::warn!(error = %error, "skipping malformed AOF entry");
-    }
-    if applied == 0 {
-        tracing::warn!("skipping unparseable AOF line");
-    }
+        },
+        |key| {
+            cache.remove(key);
+        },
+    );
+    warn_skipped_entries(applied, error);
 }
 
 impl AOFStorage {
@@ -104,6 +144,9 @@ impl AOFStorage {
             stats: Arc::new(RwLock::new(StorageStats::default())),
             start_time: Instant::now(),
             sync_handle: None,
+            access_clock: AtomicU64::new(0),
+            cached_bytes: AtomicU64::new(0),
+            cache_write: Mutex::new(()),
         };
 
         // Load existing data from AOF file
@@ -133,10 +176,22 @@ impl AOFStorage {
                 continue;
             }
 
-            apply_aof_line(&self.cache, &line);
+            self.apply_line(&line);
         }
 
         Ok(())
+    }
+
+    /// Replay one AOF line into the cache, enforcing the memory budget per entry.
+    fn apply_line(&self, line: &str) {
+        let (applied, error) = visit_aof_entries(
+            line,
+            |key, value| self.cache_insert(&key, value),
+            |key| {
+                self.cache_remove(key);
+            },
+        );
+        warn_skipped_entries(applied, error);
     }
 
     /// Append entry to AOF file
@@ -221,11 +276,109 @@ impl AOFStorage {
 
     /// Calculate memory usage
     fn calculate_memory_usage(&self) -> u64 {
-        let mut total = 0;
-        for entry in self.cache.iter() {
-            total += entry.key().len() + entry.value().len();
+        self.cached_bytes.load(Ordering::Relaxed)
+    }
+
+    fn next_stamp(&self) -> u64 {
+        self.access_clock.fetch_add(1, Ordering::Relaxed)
+    }
+
+    const fn entry_cost(key: &str, value: &[u8]) -> u64 {
+        (key.len() + value.len()) as u64
+    }
+
+    fn lock_cache(&self) -> std::sync::MutexGuard<'_, ()> {
+        self.cache_write
+            .lock()
+            .unwrap_or_else(PoisonError::into_inner)
+    }
+
+    /// Insert a value, update the byte count and evict down to the budget.
+    fn cache_insert(&self, key: &str, value: Vec<u8>) {
+        let _guard = self.lock_cache();
+        let stamp = self.next_stamp();
+        let cost = Self::entry_cost(key, &value);
+        if let Some(old) = self
+            .cache
+            .insert(key.to_owned(), CachedValue::new(value, stamp))
+        {
+            self.cached_bytes
+                .fetch_sub(Self::entry_cost(key, &old.value), Ordering::Relaxed);
         }
-        total as u64
+        self.cached_bytes.fetch_add(cost, Ordering::Relaxed);
+        self.evict_to_limit(Some(key));
+    }
+
+    /// Remove a key and its bytes from the cache.
+    fn cache_remove(&self, key: &str) -> bool {
+        let _guard = self.lock_cache();
+        let Some((stored_key, stored)) = self.cache.remove(key) else {
+            return false;
+        };
+        self.cached_bytes.fetch_sub(
+            Self::entry_cost(&stored_key, &stored.value),
+            Ordering::Relaxed,
+        );
+        true
+    }
+
+    /// Read a cached value and mark it most recently used.
+    fn cache_get(&self, key: &str) -> Option<Vec<u8>> {
+        let entry = self.cache.get(key)?;
+        if self.config.max_memory.is_some() {
+            entry
+                .value()
+                .stamp
+                .store(self.next_stamp(), Ordering::Relaxed);
+        }
+        Some(entry.value().value.clone())
+    }
+
+    /// Evict least-recently-used entries until the cache fits `max_memory`.
+    ///
+    /// Eviction runs in batches down to 90% of the budget, so one O(n) scan is
+    /// amortized over many inserts instead of running on every key.
+    fn evict_to_limit(&self, protect: Option<&str>) {
+        let Some(max_memory) = self.config.max_memory else {
+            return;
+        };
+        let target = max_memory - max_memory / 10;
+        loop {
+            if self.cached_bytes.load(Ordering::Relaxed) <= max_memory {
+                return;
+            }
+            let mut candidates: Vec<(u64, String)> = self
+                .cache
+                .iter()
+                .filter(|entry| Some(entry.key().as_str()) != protect)
+                .map(|entry| {
+                    (
+                        entry.value().stamp.load(Ordering::Relaxed),
+                        entry.key().clone(),
+                    )
+                })
+                .collect();
+            if candidates.is_empty() {
+                return;
+            }
+            candidates.sort_unstable();
+            let mut evicted = 0_usize;
+            for (_, key) in candidates {
+                if self.cached_bytes.load(Ordering::Relaxed) <= target {
+                    break;
+                }
+                if let Some((stored_key, stored)) = self.cache.remove(&key) {
+                    self.cached_bytes.fetch_sub(
+                        Self::entry_cost(&stored_key, &stored.value),
+                        Ordering::Relaxed,
+                    );
+                    evicted += 1;
+                }
+            }
+            if evicted == 0 {
+                return;
+            }
+        }
     }
 
     /// Calculate disk usage
@@ -582,7 +735,7 @@ pub fn compact_aof(
 impl Storage for AOFStorage {
     async fn get(&self, key: &str) -> MapletResult<Option<Vec<u8>>> {
         let start = Instant::now();
-        let result = self.cache.get(key).map(|entry| entry.value().clone());
+        let result = self.cache_get(key);
         #[allow(clippy::cast_possible_truncation)] // Microseconds won't exceed u64
         let latency = start.elapsed().as_micros() as u64;
 
@@ -599,7 +752,7 @@ impl Storage for AOFStorage {
         let start = Instant::now();
 
         // Update cache
-        self.cache.insert(key.clone(), value.clone());
+        self.cache_insert(&key, value.clone());
 
         // Append to AOF
         let entry = AOFEntry::Set { key, value };
@@ -622,9 +775,11 @@ impl Storage for AOFStorage {
 
     async fn delete(&self, key: &str) -> MapletResult<bool> {
         let start = Instant::now();
-        let existed = self.cache.remove(key).is_some();
+        let existed = self.cache_remove(key);
 
-        if existed {
+        // A bounded cache may have evicted the key, so a cache miss does not
+        // prove the AOF never saw it: tombstone whenever a budget is configured.
+        if existed || self.config.max_memory.is_some() {
             // Append delete to AOF
             let entry = AOFEntry::Delete {
                 key: key.to_string(),
@@ -679,7 +834,11 @@ impl Storage for AOFStorage {
 
     async fn clear_database(&self) -> MapletResult<()> {
         let start = Instant::now();
-        self.cache.clear();
+        {
+            let _guard = self.lock_cache();
+            self.cache.clear();
+            self.cached_bytes.store(0, Ordering::Relaxed);
+        }
 
         // Clear AOF file
         std::fs::write(&self.aof_path, "")
@@ -1212,5 +1371,155 @@ mod tests {
 
         // No writes: AOF file may not exist yet. Flush should be a no-op.
         storage.flush().await.unwrap();
+    }
+
+    fn bounded_config(data_dir: &TempDir, max_memory: u64) -> StorageConfig {
+        StorageConfig {
+            data_dir: data_dir.path().to_string_lossy().to_string(),
+            max_memory: Some(max_memory),
+            sync_interval: 1,
+            ..Default::default()
+        }
+    }
+
+    #[tokio::test]
+    async fn test_aof_max_memory_evicts_and_evicted_keys_miss() {
+        let temp_dir = TempDir::new().unwrap();
+        let max_memory = 4096;
+        let storage = AOFStorage::new(bounded_config(&temp_dir, max_memory)).unwrap();
+
+        let value = vec![7_u8; 1024];
+        for i in 0..8 {
+            storage.set(format!("key{i}"), value.clone()).await.unwrap();
+            let stats = storage.stats().await.unwrap();
+            assert!(
+                stats.memory_usage <= max_memory,
+                "usage {} exceeds budget {max_memory}",
+                stats.memory_usage
+            );
+            assert!(stats.total_keys < 8, "nothing was evicted");
+        }
+
+        // An evicted key is an honest miss, not a stale or wrong value.
+        assert_eq!(storage.get("key0").await.unwrap(), None);
+        assert_eq!(storage.get("key7").await.unwrap(), Some(value));
+    }
+
+    #[tokio::test]
+    async fn test_aof_max_memory_evicts_least_recently_used() {
+        let temp_dir = TempDir::new().unwrap();
+        let storage = AOFStorage::new(bounded_config(&temp_dir, 4096)).unwrap();
+        let value = vec![7_u8; 1024];
+
+        for i in 0..3 {
+            storage.set(format!("key{i}"), value.clone()).await.unwrap();
+        }
+
+        // key0 is read before every insert, so it stays the hottest key while
+        // the untouched key1 and key2 age out.
+        for i in 3..8 {
+            assert_eq!(storage.get("key0").await.unwrap(), Some(value.clone()));
+            storage.set(format!("key{i}"), value.clone()).await.unwrap();
+        }
+
+        assert_eq!(storage.get("key0").await.unwrap(), Some(value.clone()));
+        assert_eq!(storage.get("key1").await.unwrap(), None);
+        assert_eq!(storage.get("key7").await.unwrap(), Some(value));
+    }
+
+    #[tokio::test]
+    async fn test_aof_max_memory_overwrite_after_eviction_is_not_stale() {
+        let temp_dir = TempDir::new().unwrap();
+        let storage = AOFStorage::new(bounded_config(&temp_dir, 4096)).unwrap();
+
+        storage
+            .set("key0".to_string(), vec![1_u8; 1024])
+            .await
+            .unwrap();
+        for i in 1..8 {
+            storage
+                .set(format!("key{i}"), vec![2_u8; 1024])
+                .await
+                .unwrap();
+        }
+        assert_eq!(storage.get("key0").await.unwrap(), None);
+
+        storage
+            .set("key0".to_string(), vec![3_u8; 16])
+            .await
+            .unwrap();
+        assert_eq!(storage.get("key0").await.unwrap(), Some(vec![3_u8; 16]));
+    }
+
+    #[tokio::test]
+    async fn test_aof_max_memory_bounds_replay() {
+        let temp_dir = TempDir::new().unwrap();
+        let aof_path = temp_dir.path().join("mappy.aof");
+        let mut body = String::new();
+        for i in 0..32 {
+            let entry = AOFEntry::Set {
+                key: format!("replay{i}"),
+                value: vec![1_u8; 512],
+            };
+            body.push_str(&serde_json::to_string(&entry).unwrap());
+            body.push('\n');
+        }
+        std::fs::write(&aof_path, body).unwrap();
+
+        let storage = AOFStorage::new(bounded_config(&temp_dir, 4096)).unwrap();
+        let stats = storage.stats().await.unwrap();
+        assert!(stats.memory_usage <= 4096);
+        assert!(stats.total_keys < 32);
+        assert_eq!(storage.get("replay0").await.unwrap(), None);
+        assert_eq!(
+            storage.get("replay31").await.unwrap(),
+            Some(vec![1_u8; 512])
+        );
+    }
+
+    #[tokio::test]
+    async fn test_aof_max_memory_delete_after_eviction_survives_reopen() {
+        let temp_dir = TempDir::new().unwrap();
+        let bounded = bounded_config(&temp_dir, 4096);
+        {
+            let storage = AOFStorage::new(bounded).unwrap();
+            storage
+                .set("gone".to_string(), vec![1_u8; 1024])
+                .await
+                .unwrap();
+            for i in 0..8 {
+                storage
+                    .set(format!("key{i}"), vec![2_u8; 1024])
+                    .await
+                    .unwrap();
+            }
+            assert_eq!(storage.get("gone").await.unwrap(), None);
+            // The cache miss is eviction, not proof of absence: the tombstone
+            // must still reach the AOF so a replay cannot resurrect the key.
+            storage.delete("gone").await.unwrap();
+            storage.flush().await.unwrap();
+        }
+
+        let unbounded = StorageConfig {
+            data_dir: temp_dir.path().to_string_lossy().to_string(),
+            sync_interval: 1,
+            ..Default::default()
+        };
+        let reopened = AOFStorage::new(unbounded).unwrap();
+        assert_eq!(reopened.get("gone").await.unwrap(), None);
+        assert_eq!(reopened.get("key7").await.unwrap(), Some(vec![2_u8; 1024]));
+    }
+
+    #[tokio::test]
+    async fn test_aof_max_memory_keeps_a_value_larger_than_the_budget() {
+        let temp_dir = TempDir::new().unwrap();
+        let storage = AOFStorage::new(bounded_config(&temp_dir, 1024)).unwrap();
+        let value = vec![9_u8; 4096];
+
+        storage.set("big".to_string(), value.clone()).await.unwrap();
+
+        // The just-written key is protected, so one oversized value still
+        // reads back exactly instead of being evicted under its own write.
+        assert_eq!(storage.get("big").await.unwrap(), Some(value));
     }
 }
