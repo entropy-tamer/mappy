@@ -151,6 +151,7 @@ impl AOFStorage {
 
         // Load existing data from AOF file
         storage.load_from_aof()?;
+        storage.shrink_cache_if_sparse();
 
         // Start background sync task
         storage.start_sync_task();
@@ -283,8 +284,21 @@ impl AOFStorage {
         self.access_clock.fetch_add(1, Ordering::Relaxed)
     }
 
+    /// Bytes one cache entry really holds, not just its payload.
+    ///
+    /// A bounded cache that charges only `key.len() + value.len()` undercounts
+    /// every entry by its container overhead: the `String` and the map's copy
+    /// of the key, the `Vec` header, the `CachedValue` with its stamp, and the
+    /// hash table's bucket plus load-factor slack. With small embedding
+    /// vectors the payload is a fraction of the footprint, so a "256 MB"
+    /// budget admits hundreds of MB and the excess gets swapped out while the
+    /// process is idle. Charging a flat allowance per entry keeps the budget
+    /// an upper bound on the resident set instead of on payload alone.
     const fn entry_cost(key: &str, value: &[u8]) -> u64 {
-        (key.len() + value.len()) as u64
+        // Container and table overhead per entry: both key copies, the Vec
+        // header, the CachedValue with its stamp, and the bucket slack.
+        const ENTRY_OVERHEAD: u64 = 128;
+        (key.len() + value.len()) as u64 + ENTRY_OVERHEAD
     }
 
     fn lock_cache(&self) -> std::sync::MutexGuard<'_, ()> {
@@ -378,6 +392,20 @@ impl AOFStorage {
             if evicted == 0 {
                 return;
             }
+        }
+    }
+
+    /// Give back the hash table capacity eviction left behind.
+    ///
+    /// Removing entries never shrinks a sharded map's buckets, so after a
+    /// large replay is trimmed to the budget the table still holds room for
+    /// every key it ever saw. That slack is invisible to `cached_bytes` and
+    /// stays resident (or in swap) long after the values are gone.
+    fn shrink_cache_if_sparse(&self) {
+        let _guard = self.lock_cache();
+        let capacity = self.cache.capacity();
+        if capacity > 1024 && capacity > self.cache.len().saturating_mul(4) {
+            self.cache.shrink_to_fit();
         }
     }
 
@@ -1474,6 +1502,52 @@ mod tests {
         assert_eq!(
             storage.get("replay31").await.unwrap(),
             Some(vec![1_u8; 512])
+        );
+    }
+
+    #[tokio::test]
+    async fn test_aof_budget_charges_entry_overhead() {
+        // Eight 16-byte values with 2-byte keys are 144 payload bytes; a
+        // budget of 1000 fits all eight only if the per-entry overhead is
+        // ignored. Charging it (146 bytes each), the cache holds six.
+        let temp_dir = TempDir::new().unwrap();
+        let storage = AOFStorage::new(bounded_config(&temp_dir, 1000)).unwrap();
+        for i in 0..8 {
+            storage.set(format!("k{i}"), vec![7_u8; 16]).await.unwrap();
+        }
+        let stats = storage.stats().await.unwrap();
+        assert!(stats.memory_usage <= 1000);
+        assert!(
+            stats.total_keys < 8,
+            "payload alone fits; overhead must evict, got {}",
+            stats.total_keys
+        );
+    }
+
+    #[tokio::test]
+    async fn test_aof_replay_shrinks_sparse_table() {
+        // A long replay trimmed to a small budget must not leave the table's
+        // peak capacity resident.
+        let temp_dir = TempDir::new().unwrap();
+        let aof_path = temp_dir.path().join("mappy.aof");
+        let mut body = String::new();
+        for i in 0..20_000 {
+            let entry = AOFEntry::Set {
+                key: format!("wide{i}"),
+                value: vec![1_u8; 64],
+            };
+            body.push_str(&serde_json::to_string(&entry).unwrap());
+            body.push('\n');
+        }
+        std::fs::write(&aof_path, body).unwrap();
+
+        let storage = AOFStorage::new(bounded_config(&temp_dir, 4096)).unwrap();
+        let stats = storage.stats().await.unwrap();
+        assert!(stats.total_keys < 64);
+        assert!(
+            storage.cache.capacity() < 20_000,
+            "table kept its peak capacity: {}",
+            storage.cache.capacity()
         );
     }
 
