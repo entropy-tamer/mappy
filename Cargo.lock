@@ -1140,7 +1140,7 @@ name = "mappy-aof-compact"
 version = "0.3.2"
 dependencies = [
  "anyhow",
- "mappy-core 0.3.2",
+ "mappy-core",
  "tempfile",
  "tokio",
 ]
@@ -1150,7 +1150,7 @@ name = "mappy-client"
 version = "0.3.2"
 dependencies = [
  "anyhow",
- "mappy-core 0.3.2 (git+https://git.sly.so/kade/mappy)",
+ "mappy-core",
  "reqwest",
  "serde",
  "serde_json",
@@ -1187,35 +1187,13 @@ dependencies = [
 ]
 
 [[package]]
-name = "mappy-core"
-version = "0.3.2"
-source = "git+https://git.sly.so/kade/mappy#4c07e7d742725dd20abb2f406d0995f99ca98810"
-dependencies = [
- "ahash",
- "async-channel",
- "async-lock",
- "async-trait",
- "bytemuck",
- "dashmap",
- "futures-lite",
- "rayon",
- "serde",
- "serde_json",
- "sled",
- "smol",
- "thiserror",
- "tracing",
- "twox-hash",
-]
-
-[[package]]
 name = "mappy-daemon"
 version = "0.3.2"
 dependencies = [
  "anyhow",
  "async-net",
  "futures-lite",
- "mappy-core 0.3.2 (git+https://git.sly.so/kade/mappy)",
+ "mappy-core",
  "serde_json",
  "smol",
  "tracing",
@@ -1238,7 +1216,7 @@ dependencies = [
 name = "mappy-python"
 version = "0.3.2"
 dependencies = [
- "mappy-core 0.3.2 (git+https://git.sly.so/kade/mappy)",
+ "mappy-core",
  "pyo3",
  "serde",
  "serde_json",
@@ -1258,7 +1236,7 @@ dependencies = [
  "futures",
  "hyper",
  "hyper-util",
- "mappy-core 0.3.2 (git+https://git.sly.so/kade/mappy)",
+ "mappy-core",
  "serde",
  "serde_json",
  "thiserror",

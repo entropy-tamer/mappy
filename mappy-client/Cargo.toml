@@ -13,7 +13,7 @@ rust-version = "1.102.0"
 
 [dependencies]
 # Workspace dependencies
-mappy-core = { git = "https://git.sly.so/kade/mappy", package = "mappy-core" }
+mappy-core = { path = "../mappy-core" }
 serde.workspace = true
 serde_json.workspace = true
 anyhow.workspace = true
