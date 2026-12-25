@@ -1,0 +1,34 @@
+[package]
+name = "fuzz"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+mappy-core = { path = "../mappy-core" }
+tempfile = { git = "https://git.sly.so/kade/tempfile", default-features = false }
+
+[[bin]]
+name = "aof_analyze"
+path = "fuzz_targets/aof_analyze.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "aof_roundtrip"
+path = "fuzz_targets/aof_roundtrip.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "varint_decode"
+path = "fuzz_targets/varint_decode.rs"
+test = false
+doc = false
+bench = false

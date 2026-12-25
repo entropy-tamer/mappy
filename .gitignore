@@ -147,3 +147,6 @@ coverage/
 *.bak
 *.backup
 *.old
+
+# Profiling output from fuzz/coverage runs
+*.profraw

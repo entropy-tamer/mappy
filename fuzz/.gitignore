@@ -1,0 +1,6 @@
+# Generated fuzz corpus, crash artifacts, logs and build output
+artifacts/
+corpus/
+fuzz-out/
+target/
+*.profraw
